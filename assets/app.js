@@ -1,15 +1,21 @@
-/* UniSmart Admits enquiry page.
- * Every number typed is saved to the Enquiry Log (Google Apps Script web app below):
- * - a row is saved the moment the number is complete ("Partial (left form)"), and updated when they submit ("New")
- * - every visit, and every different number in the same visit, gets its own row (nothing is overwritten)
+/* UniSmart Admits enquiry page, v8 (consent first, 3 Dec 2026).
+ * DPDP: the consent box sits at the TOP and every field stays locked until it is ticked, so nothing is typed or saved before consent.
+ * - after the tick, a row is saved as soon as the number is complete ("Partial (left form)") and updated on Submit ("New")
+ * - each saved row carries consent = Yes, the time it was given and the wording version (CONSENT_VER)
+ * - unticking the box stops any further saving
+ * - location: only when they tap "Find for me" (phone GPS), which also picks the nearest branch.
+ *   The rough city from the internet connection is looked up only after the tick.
  * - saves wait on the phone (outbox) when there's no network, and are sent later; nothing is dropped
- * - spam guard: max 10 different numbers a minute per phone (extras wait in the outbox), hidden bot trap
- * - a small line under the form shows how many entries this phone saved today, and says so when it's offline
+ * - spam guard: max 10 different numbers a minute per phone, hidden bot trap
+ * Change CONSENT_VER whenever the consent sentence in index.html changes.
  */
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbyAn6Qen6Fv8gFO_hShxO6vNw-QiLlLMx7Of1HcnGBABBVheT2uyEynhe9NlkbEso6Jog/exec';
-  var CONSENT = ''; /* notice now sits above the box (#notice) */
+  var CONSENT_VER = 'v2-03Dec2026'; // v2: consent box at the top, covers a call even if the form is not finished
   var RATE_MAX = 10, RATE_MS = 60000;
+  /* Rough branch spots, used only to pick the nearest one after "Find for me". Over 60 km away = Online. */
+  var BRANCHES = [['BKC (HQ)', 19.0653, 72.8655], ['Andheri', 19.1197, 72.8468], ['Ghatkopar', 19.0860, 72.9081],
+    ['Churchgate', 18.9353, 72.8270], ['Thane', 19.2183, 72.9781], ['Virar', 19.4559, 72.8114]];
 
   var Q = (function () { try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return ''; } }; } })();
   var SOURCE = (Q.get('src') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
@@ -20,17 +26,19 @@
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   var ID = newId(), savedNum = '', firstSent = false, done = false;
-  var sel = { course: [], country: [], intake: [], branch: [] }, timer = null, lastSent = '';
-  var LOC = '', GPS = '', geoAsked = false;
+  var countries = [], courses = [], intake = '', timer = null, lastSent = '';
+  var LOC = '', GPS = '', CONSENT_AT = '', ipAsked = false;
 
+  function agreed() { return $('consent').checked; }
   function cc() { return $('cc').value; }
   function lim() { return (cc() === '' || cc() === '91') ? 10 : 15; }
   function phone() { return $('phone').value.replace(/\D/g, ''); }
   function valid() { var n = phone().length; return lim() === 10 ? n === 10 : (n >= 6 && n <= 15); }
   function data(final) {
-    return { id: ID, cc: cc(), phone: phone(), name: $('name').value.trim(), city: $('city').value.trim(),
-      course: sel.course.join(', '), country: sel.country.join(', '), intake: sel.intake.join(', '), branch: sel.branch.join(', '),
-      source: SOURCE, loc: LOC, gps: GPS, hp: ($('hp') || {}).value || '', final: !!final };
+    return { id: ID, cc: cc(), phone: phone(), name: $('name').value.trim(), city: '',
+      course: courses.join(', '), country: countries.join(', '), intake: intake, branch: $('branch').value,
+      source: SOURCE, loc: LOC, gps: GPS, hp: ($('hp') || {}).value || '',
+      consent: agreed() ? 'Yes' : '', consent_at: CONSENT_AT, consent_ver: CONSENT_VER, final: !!final };
   }
 
   /* ---------- outbox: every save is kept on the phone until it has gone out ---------- */
@@ -38,7 +46,6 @@
   function put(p) { var o = outbox(); o[p.id] = p; store('usa_outbox', o); count(p.id); }
   function drop(p) { var o = outbox(); if (o[p.id] && o[p.id].t === p.t) { delete o[p.id]; store('usa_outbox', o); } status(); }
 
-  /* ---------- saved count: each new number saved on this phone today = +1 ---------- */
   var DAY = 'usa_saved_' + new Date().toISOString().slice(0, 10);
   function count(id) { var d = load(DAY, {}); if (!d[id]) { d[id] = 1; store(DAY, d); } status(); }
   function status() {
@@ -52,7 +59,6 @@
     el.style.display = 'block';
   }
   window.addEventListener('offline', status);
-  /* spam guard: a NEW number may go out only if fewer than RATE_MAX went out in the last minute */
   function admit(id) {
     var a = load('usa_admitted', {}), now = Date.now();
     if (a[id]) return true;
@@ -70,7 +76,8 @@
   var flushing = false;
   function flush() {
     if (flushing) return; var o = outbox(), list = [];
-    for (var k in o) list.push(o[k]);
+    for (var k in o) { if (o[k].consent === 'Yes') list.push(o[k]); else delete o[k]; } // old saves made before consent are never sent
+    store('usa_outbox', o);
     if (!list.length) return;
     flushing = true; list.sort(function (a, b) { return a.t - b.t; });
     var left = list.length;
@@ -83,21 +90,21 @@
   setInterval(flush, 15000);
 
   function send(final, cb) {
+    if (!agreed()) { cb && cb(false); return; }
     var d = data(final), key = JSON.stringify(d);
     if (!final && key === lastSent) return; lastSent = key;
     d.t = Date.now(); put(d);
-    if (!admit(d.id)) { cb && cb(true); return; } // waits in the outbox, flush() sends it later
-    post(d, function (ok) { if (!ok) lastSent = ''; cb && cb(true); }); // saved on the phone either way
+    if (!admit(d.id)) { cb && cb(true); return; }
+    post(d, function (ok) { if (!ok) lastSent = ''; cb && cb(true); });
   }
   function soon() {
-    if (!valid() || done) return; clearTimeout(timer); var k = phone();
-    // a different number in the same visit = a different person = a new row
+    if (!agreed() || !valid() || done) return; clearTimeout(timer); var k = phone();
     if (savedNum && k.indexOf(savedNum) !== 0 && savedNum.indexOf(k) !== 0) { ID = newId(); firstSent = false; lastSent = ''; }
-    if (!firstSent) { firstSent = true; savedNum = k; send(false); askGeo(); return; }
+    if (!firstSent) { firstSent = true; savedNum = k; send(false); return; }
     savedNum = k; timer = setTimeout(function () { send(false); }, 700);
   }
   function beacon() {
-    if (!valid() || done) return; clearTimeout(timer);
+    if (!agreed() || !valid() || done) return; clearTimeout(timer);
     var d = data(false), key = JSON.stringify(d); if (key === lastSent) return; lastSent = key;
     d.t = Date.now(); put(d);
     if (!admit(d.id)) return;
@@ -107,55 +114,134 @@
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') beacon(); });
   window.addEventListener('pagehide', beacon);
 
-  /* ---------- phone box ---------- */
+  /* ---------- consent box ---------- */
+  function istNow() {
+    try { return new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' IST'; }
+    catch (e) { return new Date().toISOString(); }
+  }
+  $('consent').addEventListener('change', function () {
+    var on = agreed();
+    $('go').disabled = !on;
+    $('fields').disabled = !on; $('lockw').classList.toggle('locked', !on);
+    $('tip').textContent = on ? 'Your consent is saved with the date and time' : 'Tick the box at the top to start';
+    if (on && !phone()) setTimeout(function () { try { $('phone').focus(); } catch (e) {} }, 50);
+    if (on) { CONSENT_AT = istNow(); lastSent = ''; roughArea(); soon(); }
+    else { clearTimeout(timer); CONSENT_AT = ''; }
+  });
+
+  /* tapping the locked fields points them to the box at the top */
+  $('lockw').addEventListener('click', function () {
+    if (agreed()) return; var w = $('ckw'); w.classList.remove('nudge'); void w.offsetWidth; w.classList.add('nudge'); setTimeout(function () { w.classList.remove('nudge'); }, 900);
+  });
+  if (agreed()) { $('fields').disabled = false; $('lockw').classList.remove('locked'); $('go').disabled = false; CONSENT_AT = istNow(); } // back button keeps the tick
+
+  /* ---------- phone ---------- */
   function check(e) {
     var p = $('phone'), c = p.value.replace(/\D/g, '');
-    if (c.length === 12 && c.indexOf('91') === 0 && cc() === '') { $('cc').value = '91'; c = c.slice(2); }
+    if (c.length === 12 && c.indexOf('91') === 0 && (cc() === '' || cc() === '91')) { $('cc').value = '91'; showCode(); c = c.slice(2); }
     if (c.length > lim() && !(e && e.inputType === 'insertFromPaste') && !p.classList.contains('over')) c = c.slice(0, lim());
     if (c !== p.value) p.value = c;
     var m = $('pmsg'), over = c.length > lim(); p.classList.toggle('over', over);
-    if (over) m.innerHTML = '<span class="err">Enter ' + lim() + ' digits only' + (lim() === 10 ? '' : ' (max)') + '.</span>';
-    else m.textContent = CONSENT;
+    m.innerHTML = over ? '<span class="err">Enter ' + lim() + ' digits only' + (lim() === 10 ? '' : ' (max)') + '.</span>' : '';
+    if (valid()) need('phw', false);
     soon();
   }
   $('phone').addEventListener('input', check);
-  $('cc').addEventListener('change', check);
-  ['phone', 'name', 'city'].forEach(function (i) { $(i).addEventListener('blur', soon); $(i).addEventListener('input', soon); });
-  document.querySelectorAll('.chips').forEach(function (g) {
-    g.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return; var k = g.dataset.k, v = b.textContent;
-      if (g.dataset.one) { g.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); }); sel[k] = [v]; b.classList.add('on'); }
-      else { b.classList.toggle('on'); sel[k] = [].map.call(g.querySelectorAll('.on'), function (x) { return x.textContent; }); }
-      soon();
-    });
+  function flagSrc(f) { return (window.FLAG_URIS && window.FLAG_URIS[f]) || 'assets/flags/' + f + '.svg'; }
+  function showCode() { // small flag pictures, because Windows browsers don't draw flag emoji
+    var o = $('cc').options[$('cc').selectedIndex]; if (!o) return;
+    $('ccflag').src = flagSrc(o.getAttribute('data-f')); $('cctxt').textContent = '+' + o.value;
+  }
+  showCode();
+  $('cc').addEventListener('change', function (e) { showCode(); check(e); });
+  $('name').addEventListener('input', function () { if ($('name').value.trim()) need('name', false); soon(); });
+  $('name').addEventListener('blur', soon);
+
+  /* ---------- branch dropdown ---------- */
+  function shade(s) { s.classList.toggle('empty', !s.value); }
+  shade($('branch'));
+  $('branch').addEventListener('change', function () { shade($('branch')); soon(); });
+
+  /* ---------- start year ---------- */
+  $('intake').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    [].forEach.call($('intake').querySelectorAll('button'), function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+    b.classList.add('on'); b.setAttribute('aria-checked', 'true'); intake = b.textContent;
+    need('intake', false); soon();
   });
 
-  /* ---------- location: rough guess from the connection; exact area only if they tap Yes ---------- */
-  (function () {
+  /* ---------- course + country: slide-up sheet with chips, pick any ---------- */
+  function picker(btnId, sheetId, chipsId, okId, list) {
+    function show() { $(btnId).textContent = list.length ? list.join(', ') : 'Choose'; $(btnId).classList.toggle('empty', !list.length); }
+    show();
+    $(btnId).addEventListener('click', function () { $(sheetId).hidden = false; });
+    $(chipsId).addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var notSure = b.textContent === 'Not sure yet';
+      [].forEach.call($(chipsId).querySelectorAll('button'), function (x) {
+        if (x !== b && (notSure || x.textContent === 'Not sure yet')) x.classList.remove('on');
+      });
+      b.classList.toggle('on');
+      list.length = 0;
+      [].forEach.call($(chipsId).querySelectorAll('.on'), function (x) { list.push(x.textContent); });
+    });
+    function close() { $(sheetId).hidden = true; show(); if (list.length) need(btnId, false); soon(); }
+    $(okId).addEventListener('click', close);
+    $(sheetId).addEventListener('click', function (e) { if (e.target === $(sheetId)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$(sheetId).hidden) close(); });
+  }
+  picker('course', 'csheet', 'courses', 'csheetok', courses);
+  picker('country', 'sheet', 'countries', 'sheetok', countries);
+
+  /* ---------- location ---------- */
+  function roughArea() { // only after the consent tick
+    if (ipAsked) return; ipAsked = true;
     function set(a) { var t = a.filter(function (x) { return x; }).join(', '); if (t) { LOC = t.slice(0, 120); soon(); } }
     fetch('https://ipapi.co/json/').then(function (r) { return r.json(); }).then(function (j) { if (j.error) throw 0; set([j.city, j.region, j.country_name]); })
       .catch(function () { fetch('https://get.geojs.io/v1/ip/geo.json').then(function (r) { return r.json(); }).then(function (j) { set([j.city, j.region, j.country]); }).catch(function () {}); });
-  })();
-  function askGeo() { if (geoAsked || !navigator.geolocation) return; geoAsked = true; $('geo').style.display = 'block'; }
-  function geoMsg(t) { $('geot').textContent = t; $('geob').style.display = 'none'; setTimeout(function () { $('geo').style.display = 'none'; }, 2500); }
-  $('geon').addEventListener('click', function () { $('geo').style.display = 'none'; });
-  $('geoy').addEventListener('click', function () {
-    $('geot').textContent = '📍 Getting your area...'; $('geob').style.display = 'none';
+  }
+  function km(a1, o1, a2, o2) {
+    var r = Math.PI / 180, x = (o2 - o1) * r * Math.cos((a1 + a2) / 2 * r), y = (a2 - a1) * r;
+    return Math.sqrt(x * x + y * y) * 6371;
+  }
+  function nearest(la, lo) {
+    var best = null, d = 1e9;
+    BRANCHES.forEach(function (b) { var k = km(la, lo, b[1], b[2]); if (k < d) { d = k; best = b[0]; } });
+    return d > 60 ? 'Online' : best;
+  }
+  var fb = $('findme');
+  if (!navigator.geolocation) fb.style.display = 'none';
+  fb.addEventListener('click', function () {
+    fb.disabled = true; fb.textContent = '📍 Finding...'; $('gmsg').textContent = '';
     navigator.geolocation.getCurrentPosition(function (pos) {
-      var la = pos.coords.latitude.toFixed(5), lo = pos.coords.longitude.toFixed(5), ll = ' (' + la + ', ' + lo + ')';
-      function fin(t) { GPS = ((t || '') + ll).trim(); lastSent = ''; soon(); geoMsg('📍 Thanks! ' + (t || 'Location saved') + '.'); }
-      fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + la + '&longitude=' + lo + '&localityLanguage=en')
+      var la = pos.coords.latitude, lo = pos.coords.longitude, ll = ' (' + la.toFixed(5) + ', ' + lo.toFixed(5) + ')';
+      $('branch').value = nearest(la, lo); shade($('branch'));
+      fb.disabled = false; fb.textContent = '✓ Found'; fb.classList.add('ok');
+      function fin(t) { GPS = ((t || '') + ll).trim(); lastSent = ''; soon(); }
+      fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + la.toFixed(5) + '&longitude=' + lo.toFixed(5) + '&localityLanguage=en')
         .then(function (r) { return r.json(); })
         .then(function (j) { fin([j.locality, j.city, j.principalSubdivision].filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join(', ')); })
         .catch(function () { fin(''); });
-    }, function () { geoMsg('No problem, you can continue.'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 300000 });
+    }, function () {
+      fb.disabled = false; fb.textContent = '📍 Find for me';
+      $('gmsg').textContent = 'Location is off. Please pick a branch from the list.';
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 300000 });
   });
 
   /* ---------- submit ---------- */
+  function need(id, on) { var el = $(id); while (el && !el.classList.contains('f')) el = el.parentNode; if (el) el.classList.toggle('need', on); }
   $('f').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!valid()) { $('pmsg').innerHTML = '<span class="err">' + (phone().length > lim() ? 'Enter ' + lim() + ' digits only.' : 'Please enter the full mobile number.') + '</span>'; $('phone').focus(); return; }
-    if (!$('name').value.trim()) { $('name').focus(); $('name').style.borderColor = '#AC070D'; return; }
+    if (!agreed()) return;
+    var first = null;
+    function miss(ok, id, focus) { need(id, !ok); if (!ok && !first) first = focus || id; }
+    miss(valid(), 'phw', 'phone');
+    miss(!!$('name').value.trim(), 'name');
+    miss(courses.length > 0, 'course');
+    miss(countries.length > 0, 'country');
+    miss(!!intake, 'intake');
+    if (!valid()) $('pmsg').innerHTML = '<span class="err">' + (phone().length > lim() ? 'Enter ' + lim() + ' digits only.' : 'Please enter the full mobile number.') + '</span>';
+    if (first) { var f = $(first); if (f.focus) f.focus(); if (f.scrollIntoView) f.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     clearTimeout(timer); $('go').disabled = true; $('go').textContent = 'Saving...';
     send(true, function () {
       done = true;
@@ -164,5 +250,31 @@
     });
   });
 
-  status(); flush(); // send anything left on this phone from earlier
+  /* ---------- slide-up pictures: changeable from the "Form Settings" tab in the Enquiry Log ----------
+   * Blank cells = the built-in faint cap and plane. Last settings are remembered on the phone so the sheet opens instantly. */
+  var LOOKS = null;
+  function bg(id, url, k) {
+    var sh = $(id).querySelector('.sh');
+    if (/^https:\/\//.test(url || '')) { sh.style.backgroundImage = 'url("' + url.replace(/["\\]/g, '') + '")'; sh.classList.add('custom'); }
+    else { sh.style.backgroundImage = ''; sh.classList.remove('custom'); }
+    k = Number(k); if (k >= 5 && k <= 60) sh.style.setProperty('--fade', String(1 - k / 100)); else sh.style.removeProperty('--fade');
+  }
+  /* Countries slide-up: picture of the last picked country that has one, else the general Countries picture, else the plane.
+   * A country's picture is only downloaded when that country is picked. */
+  function countryLook() {
+    var s = LOOKS || {}, pics = s.countryImages || {}, url = s.countryImage;
+    for (var i = countries.length - 1; i >= 0; i--) if (pics[countries[i]]) { url = pics[countries[i]]; break; }
+    bg('sheet', url, s.countryStrength || s.strength);
+  }
+  function looks(s) {
+    if (!s) return; LOOKS = s;
+    bg('csheet', s.courseImage, s.courseStrength || s.strength);
+    countryLook();
+  }
+  $('countries').addEventListener('click', function (e) { if (e.target.closest('button')) countryLook(); });
+  looks(load('usa_looks', null));
+  fetch(EXEC + '?settings=1', { credentials: 'omit' }).then(function (r) { return r.json(); })
+    .then(function (s) { if (s && s.ok) { store('usa_looks', s); looks(s); } }).catch(function () {});
+
+  status(); flush(); // send anything left on this phone from earlier (consented saves only)
 })();
