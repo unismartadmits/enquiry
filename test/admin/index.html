@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>UniSmart Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#AC070D;--ink:#1f1416;--mut:#8a7c7d;--line:#e6dcdc;--soft:#f6f1f1;--ok:#1b7f3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#fbf8f8;color:var(--ink);font-size:15px}
+header{background:var(--red);color:#fff;display:flex;align-items:center;gap:16px;padding:12px max(4vw,16px)}
+header b{font-size:18px;font-weight:800}
+nav{display:flex;gap:6px;flex:1}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.16)}
+#out,.hb{font:inherit;font-weight:700;font-size:13px;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;padding:6px 12px;cursor:pointer}
+.login{max-width:360px;margin:12vh auto 0;background:#fff;border-radius:18px;padding:26px 24px;box-shadow:0 8px 30px rgba(172,7,13,.08)}
+.login h1{font-size:22px;margin:0 0 4px}.login p{margin:0 0 18px;color:var(--mut);font-size:13.5px}
+.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:.6px;text-transform:uppercase;margin:12px 0 4px}
+.u{width:100%;font:inherit;font-size:16px;font-weight:600;color:var(--ink);-webkit-text-fill-color:var(--ink);background-color:transparent;border:0;border-bottom:1.5px solid var(--line);padding:6px 0 9px;outline:none;background:transparent}
+.u:focus{border-bottom-color:var(--red)}
+.go{display:block;width:100%;margin-top:20px;font:inherit;font-size:16px;font-weight:800;padding:13px;border:0;border-radius:99px;background:var(--red);color:#fff;cursor:pointer}
+.go:disabled{opacity:.6}
+.msg{font-size:13px;color:var(--mut);margin-top:10px;min-height:18px}.msg.ok{color:var(--ok);font-weight:700}.msg.err{color:var(--red);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+main h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}main>p{margin:0 0 20px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 1px 0 var(--line)}
+.card h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.thumb{width:120px;height:68px;border-radius:10px;background:var(--soft) center/cover no-repeat;border:1px solid var(--line);flex:0 0 auto}
+.thumb.def{background-size:contain;background-color:#fff}
+.btn{font:inherit;font-weight:800;font-size:13.5px;padding:9px 15px;border-radius:99px;cursor:pointer;border:1.5px solid var(--red);background:#fff;color:var(--red);display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--red);color:#fff}.btn input{display:none}
+.sl{display:flex;align-items:center;gap:12px;margin-top:14px}.sl span{font-weight:700;font-size:13px;color:var(--mut)}
+.sl input{flex:1;accent-color:var(--red);height:28px}.sl b{width:30px;text-align:right}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:6px}
+.cr{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.cr.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.cr .thumb{width:64px;height:40px;border-radius:7px}
+.cr .n{flex:1;font-weight:700;font-size:14px}.cr .s{font-size:11.5px;color:var(--mut);font-weight:500;display:block}
+.cr .btn{padding:6px 10px;font-size:12px}.cr .x{border-color:#ccc;color:#888}
+.pv{position:sticky;top:16px}
+.pv h3{font-size:13px;color:var(--mut);margin:0 0 8px;font-weight:700}
+.phone{border-radius:28px;border:8px solid #1f1416;background:#9b9696;overflow:hidden;height:520px;display:flex;flex-direction:column;justify-content:flex-end}
+.sh{position:relative;background:#fff no-repeat center/cover;border-radius:18px 18px 0 0;padding:18px 18px 20px}
+.sh:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,var(--fade,.78));border-radius:inherit}
+.sh>*{position:relative}
+.sh.def-course{background:#fff no-repeat right -16px bottom 60px/170px auto}
+.sh.def-country{background:#fff no-repeat right 6px top 4px/200px auto}
+.sht{font-weight:800;font-size:15px;margin-bottom:12px}.sht span{color:var(--mut);font-weight:500;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips i{font-style:normal;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:99px;background:var(--soft)}.chips i.on{background:var(--red);color:#fff}
+.done{margin-top:14px;text-align:center;font-weight:800;color:#fff;background:var(--red);border-radius:99px;padding:11px}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.5}
+.pw{position:relative}.pw .u{padding-right:40px}
+#eye{position:absolute;right:0;bottom:6px;border:0;background:transparent;color:var(--mut);cursor:pointer;padding:4px;line-height:0}#eye:hover,#eye.on{color:var(--red)}
+header{position:sticky;top:0;z-index:5}
+.dlg{position:fixed;inset:0;background:rgba(31,20,22,.5);z-index:9;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg[hidden]{display:none}.dlg .login{width:100%}
+.ckl{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--mut)}.ckl input{accent-color:var(--red);width:18px;height:18px}
+.lnk{display:block;margin:14px auto 0;border:0;background:none;color:var(--red);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:underline}
+.go.ghost{background:#fff;color:var(--red);border:1.5px solid var(--red);margin-top:10px}
+@media(max-width:480px){.hb{display:none}}
+@media(min-width:861px){
+html,body{height:100%}
+body.in{display:flex;flex-direction:column;overflow:hidden}
+body.in main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;padding-bottom:20px}
+body.in .grid{flex:1;min-height:0;align-items:stretch}
+body.in .grid>div:first-child{overflow-y:auto;padding-right:10px;margin-right:-10px}
+body.in .pv{position:static;display:flex;flex-direction:column;min-height:0}
+body.in .phone{height:auto;flex:1;max-height:600px;min-height:360px}
+}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.pv{position:static;order:-1}.phone{height:430px}}
+@media(max-width:480px){nav a{display:none}main h1{font-size:23px}}
+</style></head><body>
+<header><b>UniSmart Admin</b><nav><a href="#enquiry">Enquiry form</a></nav><button id="cp" class="hb" hidden>Change password</button><button id="out" hidden>Log out</button></header>
+
+<section id="login" class="login" hidden>
+<h1>Admin login</h1><p>For the UniSmart team only.</p>
+<form id="lf"><label class="lbl" for="user">Username</label><input class="u" id="user" autocomplete="username" value="admin">
+<label class="lbl" for="pass">Password</label><div class="pw"><input class="u" id="pass" type="password" autocomplete="current-password"><button type="button" id="eye" aria-label="Show password" title="Show password"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="eyex" d="M3 3l18 18" hidden/></svg></button></div>
+<button class="go" id="lb">Log in</button><div class="msg" id="lm"></div></form>
+<button type="button" class="lnk" id="fg">Forgot password?</button>
+</section>
+
+<section id="fgs" class="login" hidden>
+<h1>Forgot password?</h1><p>We'll send a one-time reset link to the team's reset email and Telegram. It works once and expires in 15 minutes.</p>
+<button class="go" id="fgb">Send reset link</button><button type="button" class="go ghost" id="fgx">Back to login</button><div class="msg" id="fgm"></div>
+</section>
+
+<section id="rs" class="login" hidden><form id="rsf">
+<h1>Set a new password</h1><p>At least 8 characters. Every device that was logged in will need the new one.</p>
+<label class="lbl" for="rp1">New password</label><input class="u" id="rp1" type="password" autocomplete="new-password">
+<label class="lbl" for="rp2">New password again</label><input class="u" id="rp2" type="password" autocomplete="new-password">
+<label class="ckl"><input type="checkbox" id="rps"> Show passwords</label>
+<button class="go" id="rsb">Save new password</button><div class="msg" id="rsm"></div></form>
+</section>
+
+<div id="cpd" class="dlg" hidden><form class="login" id="cpf" style="margin:0">
+<h1>Change password</h1><p>At least 8 characters. Other devices will need to log in again.</p>
+<label class="lbl" for="cur">Current password</label><input class="u" id="cur" type="password" autocomplete="current-password">
+<label class="lbl" for="np1">New password</label><input class="u" id="np1" type="password" autocomplete="new-password">
+<label class="lbl" for="np2">New password again</label><input class="u" id="np2" type="password" autocomplete="new-password">
+<label class="ckl"><input type="checkbox" id="cps"> Show passwords</label>
+<button class="go" id="cpb">Save new password</button><button type="button" class="go ghost" id="cpx">Cancel</button><div class="msg" id="cpm"></div></form></div>
+<main id="app" hidden>
+<h1>Enquiry form</h1><p>Pictures behind the Course and Country slide-ups. Changes show on the live form within a minute.</p>
+<div class="grid"><div>
+<div class="card"><h2>🎓 Courses slide-up</h2>
+<div class="row"><div class="thumb" id="t-course"></div><label class="btn p">⬆ Upload picture<input type="file" accept="image/jpeg,image/png,image/webp" id="f-course"></label><button class="btn" id="c-course">Use default</button></div>
+<div class="sl"><span>Strength</span><input type="range" min="5" max="60" id="s-course"><b id="v-course"></b></div><div class="msg" id="m-course"></div></div>
+<div class="card"><h2>✈️ Countries slide-up</h2>
+<div class="row"><div class="thumb" id="t-country"></div><label class="btn p">⬆ Upload picture<input type="file" accept="image/jpeg,image/png,image/webp" id="f-country"></label><button class="btn" id="c-country">Use default</button></div>
+<div class="sl"><span>Strength</span><input type="range" min="5" max="60" id="s-country"><b id="v-country"></b></div><div class="msg" id="m-country"></div>
+<h2 style="margin-top:18px;font-size:15px">Picture for each country</h2><p class="note" style="margin:0 0 8px">Shown when that country is picked. Without one, the Countries picture above is used. Tap a country to preview it.</p>
+<div class="cl" id="cl"></div><div class="msg" id="m-cl"></div></div>
+</div>
+<div class="pv"><h3 id="pvt">Live preview</h3><div class="phone"><div class="sh" id="sh"><div class="sht" id="pvh"></div><div class="chips" id="pvc"></div><div class="done">Done</div></div></div>
+<div class="note">Wide (landscape) pictures work best. Big photos are made smaller for phones before upload.</div></div>
+</div></main>
+
+<script>
+{
+const EXEC = 'https://script.google.com/macros/s/AKfycbyAn6Qen6Fv8gFO_hShxO6vNw-QiLlLMx7Of1HcnGBABBVheT2uyEynhe9NlkbEso6Jog/exec';
+const DEF = { course: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMTYwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNBQzA3MEQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTAwIDIwIDE5MCA1OCAxMDAgOTYgMTAgNThaIiBmaWxsPSIjQUMwNzBEIiBmaWxsLW9wYWNpdHk9Ii4zNSIvPjxwYXRoIGQ9Ik00OCA3NHYzNGMwIDE0IDI0IDI2IDUyIDI2czUyLTEyIDUyLTI2Vjc0Ii8+PHBhdGggZD0iTTE2OCA2NnY0NCIvPjxjaXJjbGUgY3g9IjE2OCIgY3k9IjExOCIgcj0iNyIgZmlsbD0iI0FDMDcwRCIvPjxwYXRoIGQ9Ik0xNjggMTI1bC02IDIyaDEyeiIgZmlsbD0iI0FDMDcwRCIvPjwvZz48L3N2Zz4K", country: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTYwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNBQzA3MEQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTMwIDEzMCBDIDEyMCAyMCwgMjYwIDEwLCAzNjAgNjAiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWRhc2hhcnJheT0iMiAxMiIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMTMwIiByPSI5IiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjEzMCIgcj0iMyIgZmlsbD0iI0FDMDcwRCIvPjwvZz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTIgNTgpIHJvdGF0ZSgyOCkgc2NhbGUoMS41KSIgZmlsbD0iI0FDMDcwRCIgZD0iTTAtMTRjMiAwIDMgMiAzIDR2OGwxMiA3djRMMyA1djdsNCAzdjNMMCAxNmwtNyAydi0zbDQtM1Y1bC0xMiA0VjVsMTItN3YtOGMwLTIgMS00IDMtNHoiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNBQzA3MEQiIHN0cm9rZS13aWR0aD0iNCI+PHBhdGggZD0iTTM3MiAxMjBjMC05IDctMTYgMTYtMTYiIG9wYWNpdHk9IjAiLz48L2c+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzYwIDExMikiIGZpbGw9IiNBQzA3MEQiIGZpbGwtb3BhY2l0eT0iLjUiIGQ9Ik0wLTIyYy05IDAtMTYgNy0xNiAxNiAwIDEyIDE2IDI2IDE2IDI2czE2LTE0IDE2LTI2YzAtOS03LTE2LTE2LTE2em0wIDIyYTYgNiAwIDEgMSAwLTEyIDYgNiAwIDAgMSAwIDEyeiIvPjwvc3ZnPgo=" };
+const COURSES = ['UG: Engineering', 'UG: MBBS', 'PG: MS', 'PG: MBA', 'PG: Other Masters', 'Not sure yet'];
+const COUNTRY_CHIPS = ['USA', 'UK', 'Canada', 'Germany', 'France', 'Italy', 'Ireland', 'Dubai', 'Australia'];
+const $ = (i) => document.getElementById(i);
+let token = '', S = null, view = { k: 'course', c: '' };
+try { token = sessionStorage.getItem('usa_admin') || ''; } catch (e) {}
+
+function api(op, extra) {
+  return fetch(EXEC, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ admin: 1, op: op, token: token }, extra || {})) })
+    .then(r => r.json()).then(j => { if (!j.ok && j.relogin) { logout(true); } if (!j.ok) throw new Error(j.error || 'Something went wrong'); return j; });
+}
+function msg(id, t, c) { const m = $(id); m.textContent = t; m.className = 'msg' + (c ? ' ' + c : ''); }
+function show(on) { $('fgs').hidden = true; $('rs').hidden = true; $('login').hidden = on; $('app').hidden = !on; $('out').hidden = !on; $('cp').hidden = !on; document.body.classList.toggle('in', on); }
+$('eye').onclick = () => { const p = $('pass'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; $('eye').classList.toggle('on', on); $('eyex').hidden = !on; $('eye').setAttribute('aria-label', on ? 'Hide password' : 'Show password'); p.focus(); };
+function logout(expired) {
+  if (token && !expired) api('logout').catch(() => {});
+  token = ''; try { sessionStorage.removeItem('usa_admin'); } catch (e) {}
+  show(false); if (expired) msg('lm', 'Your login expired. Please log in again.', 'err');
+}
+$('out').onclick = () => logout(false);
+$('cp').onclick = () => { $('cpd').hidden = false; msg('cpm', ''); $('cur').focus(); };
+$('cpx').onclick = () => { $('cpd').hidden = true; $('cpf').reset(); };
+$('cps').onchange = (e) => ['cur', 'np1', 'np2'].forEach(i => { $(i).type = e.target.checked ? 'text' : 'password'; });
+$('cpf').onsubmit = (e) => {
+  e.preventDefault();
+  if ($('np1').value.length < 8) return msg('cpm', 'New password must be at least 8 characters.', 'err');
+  if ($('np1').value !== $('np2').value) return msg('cpm', 'The two new passwords are not the same.', 'err');
+  $('cpb').disabled = true; msg('cpm', 'Saving...');
+  api('changepass', { current: $('cur').value, next: $('np1').value })
+    .then(() => { $('cpf').reset(); msg('cpm', '✓ Password changed. Use the new one next time.', 'ok'); setTimeout(() => { $('cpd').hidden = true; }, 1800); })
+    .catch(er => msg('cpm', er.message, 'err')).finally(() => { $('cpb').disabled = false; });
+};
+$('lf').onsubmit = (e) => {
+  e.preventDefault(); $('lb').disabled = true; msg('lm', 'Checking...');
+  api('login', { user: $('user').value, pass: $('pass').value }).then(j => {
+    token = j.token; try { sessionStorage.setItem('usa_admin', token); } catch (e) {}
+    $('pass').value = ''; msg('lm', ''); load();
+  }).catch(er => msg('lm', er.message, 'err')).finally(() => { $('lb').disabled = false; });
+};
+
+$('fg').onclick = () => { $('login').hidden = true; $('fgs').hidden = false; msg('fgm', ''); };
+$('fgx').onclick = () => { $('fgs').hidden = true; $('login').hidden = false; };
+$('fgb').onclick = () => {
+  $('fgb').disabled = true; msg('fgm', 'Sending...');
+  api('forgot', { page: location.origin + location.pathname })
+    .then(j => msg('fgm', '✓ Reset link sent by ' + j.sent + '. Open it within 15 minutes.', 'ok'))
+    .catch(er => msg('fgm', er.message, 'err')).finally(() => { $('fgb').disabled = false; });
+};
+$('rps').onchange = (e) => ['rp1', 'rp2'].forEach(i => { $(i).type = e.target.checked ? 'text' : 'password'; });
+$('rsf').onsubmit = (e) => {
+  e.preventDefault();
+  if ($('rp1').value.length < 8) return msg('rsm', 'New password must be at least 8 characters.', 'err');
+  if ($('rp1').value !== $('rp2').value) return msg('rsm', 'The two passwords are not the same.', 'err');
+  $('rsb').disabled = true; msg('rsm', 'Saving...');
+  api('reset', { code: resetCode, next: $('rp1').value }).then(j => {
+    resetCode = ''; token = j.token; try { sessionStorage.setItem('usa_admin', token); } catch (e) {}
+    $('rsf').reset(); msg('rsm', '✓ New password saved. Opening the admin page...', 'ok'); setTimeout(load, 1200);
+  }).catch(er => msg('rsm', er.message, 'err')).finally(() => { $('rsb').disabled = false; });
+};
+
+function load() { api('get').then(j => { S = j; show(true); draw(); }).catch(er => { show(false); msg('lm', er.message, 'err'); }); }
+function pic(o) { return String(o.preview || o.url || '').replace(/["<>'()\\]/g, ''); }
+function thumb(el, url, k) { el.className = 'thumb' + (url ? '' : ' def'); el.style.backgroundImage = 'url("' + (url || DEF[k]) + '")'; }
+function draw() {
+  ['course', 'country'].forEach(k => {
+    thumb($('t-' + k), pic(S[k]), k); $('s-' + k).value = S[k].strength; $('v-' + k).textContent = S[k].strength;
+    $('c-' + k).hidden = !S[k].url;
+  });
+  $('cl').innerHTML = S.countries.map((c, i) => '<div class="cr' + (view.c === c.name ? ' sel' : '') + '" data-i="' + i + '"><div class="thumb' + (c.url ? '' : ' def') + '" style="background-image:url(&quot;' + (pic(c) || DEF.country) + '&quot;)"></div>' +
+    '<div class="n">' + c.name + '<span class="s">' + (c.url ? 'Own picture' : 'Uses Countries picture') + '</span></div>' +
+    '<label class="btn">⬆<input type="file" accept="image/jpeg,image/png,image/webp" data-i="' + i + '"></label>' +
+    (c.url ? '<button class="btn x" data-x="' + i + '" title="Remove">✕</button>' : '') + '</div>').join('');
+  preview();
+}
+function preview() {
+  const k = view.k, sh = $('sh');
+  let url = pic(S[k]);
+  if (k === 'country' && view.c) { const c = S.countries.find(x => x.name === view.c); if (c && c.url) url = pic(c); }
+  sh.className = 'sh' + (url ? '' : ' def-' + k); sh.style.backgroundImage = 'url("' + (url || DEF[k]) + '")';
+  sh.style.setProperty('--fade', String(1 - S[k].strength / 100));
+  $('pvh').innerHTML = (k === 'course' ? '🎓 Courses you like' : '✈️ Countries you like') + ' <span>(pick any)</span>';
+  const chips = k === 'course' ? COURSES : COUNTRY_CHIPS.indexOf(view.c) >= 0 || !view.c ? COUNTRY_CHIPS : [view.c].concat(COUNTRY_CHIPS.slice(0, 8));
+  $('pvc').innerHTML = chips.map(c => '<i' + ((k === 'course' && c === 'PG: MS') || (k === 'country' && c === (view.c || 'USA')) ? ' class="on"' : '') + '>' + c + '</i>').join('');
+  $('pvt').textContent = 'Live preview: ' + (k === 'course' ? 'Courses' : 'Countries' + (view.c ? ' with ' + view.c + ' picked' : ''));
+}
+function shrink(file) {
+  return new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => { const img = new Image();
+    img.onload = () => { const w = Math.min(1200, img.width), h = Math.round(img.height * w / img.width), c = document.createElement('canvas');
+      c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h); ok(c.toDataURL('image/jpeg', .8)); };
+    img.onerror = () => bad(new Error('That file is not a picture')); img.src = r.result; }; r.readAsDataURL(file); });
+}
+function upload(kind, file, obj, m) {
+  msg(m, 'Making it lighter for phones...');
+  shrink(file).then(d => { obj.preview = d; draw(); msg(m, 'Uploading...'); return api('upload', { kind: kind, data: d }); })
+    .then(j => { obj.url = j.url; draw(); msg(m, '✓ Saved. Live on the form within a minute', 'ok'); })
+    .catch(er => { obj.preview = ''; draw(); msg(m, er.message, 'err'); });
+}
+['course', 'country'].forEach(k => {
+  $('f-' + k).onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) { view = { k: k, c: '' }; upload(k, f, S[k], 'm-' + k); } };
+  $('c-' + k).onclick = () => api('clear', { kind: k }).then(() => { S[k].url = ''; S[k].preview = ''; draw(); msg('m-' + k, '✓ Back to the default picture', 'ok'); }).catch(er => msg('m-' + k, er.message, 'err'));
+  let t = null;
+  $('s-' + k).oninput = (e) => { S[k].strength = Number(e.target.value); $('v-' + k).textContent = S[k].strength; view = { k: k, c: k === 'country' ? view.c : '' }; preview();
+    clearTimeout(t); msg('m-' + k, 'Saving...'); t = setTimeout(() => api('strength', { kind: k, value: S[k].strength }).then(() => msg('m-' + k, '✓ Strength saved', 'ok')).catch(er => msg('m-' + k, er.message, 'err')), 600); };
+  $('t-' + k).onclick = () => { view = { k: k, c: '' }; draw(); };
+});
+$('cl').addEventListener('change', (e) => { const i = e.target.dataset.i; if (i == null) return; const c = S.countries[i], f = e.target.files[0]; e.target.value = '';
+  if (f) { view = { k: 'country', c: c.name }; upload('c:' + c.name, f, c, 'm-cl'); } });
+$('cl').addEventListener('click', (e) => {
+  const x = e.target.closest('[data-x]');
+  if (x) { const c = S.countries[x.dataset.x]; api('clear', { kind: 'c:' + c.name }).then(() => { c.url = ''; c.preview = ''; draw(); msg('m-cl', '✓ ' + c.name + ' now uses the Countries picture', 'ok'); }).catch(er => msg('m-cl', er.message, 'err')); return; }
+  const r = e.target.closest('.cr'); if (!r || e.target.closest('label')) return;
+  view = { k: 'country', c: S.countries[r.dataset.i].name }; draw();
+});
+let resetCode = new URLSearchParams(location.search).get('reset') || '';
+if (resetCode) {
+  history.replaceState(null, '', location.pathname); // the code is not left in the address bar or history
+  token = ''; try { sessionStorage.removeItem('usa_admin'); } catch (e) {}
+  show(false); $('login').hidden = true; $('rs').hidden = false; $('rp1').focus();
+} else if (token) load(); else show(false);
+}
+</script></body></html>
