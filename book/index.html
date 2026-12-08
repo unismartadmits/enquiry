@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Book counselling · UniSmart Admits</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#AC070D;--red2:#d4252b;--soft:#fbeaea;--ink:#1c1c1e;--mut:#6b6b70;--line:#ececef;--bg:#f6f6f8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--red);color:#fff;padding:16px 18px 18px}
+header small{opacity:.8;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+header h1{margin:4px 0 2px;font-size:21px;font-weight:800}
+header p{margin:0;opacity:.92;font-size:14px}
+main{padding:12px 12px 110px;max-width:460px;margin:0 auto}
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.lbl{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 2px 10px}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mhead b{font-size:17px}
+.nav{width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);font-size:18px;color:var(--ink)}
+.nav:disabled{opacity:.3}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.wd{font-size:11px;font-weight:700;color:var(--mut);padding:4px 0}
+.d{position:relative;height:40px;border:0;background:none;border-radius:50%;font:600 15px Manrope,sans-serif;color:var(--ink)}
+.d:disabled{color:#c9c9ce}
+.d.today{box-shadow:inset 0 0 0 1.5px var(--red)}
+.d.sel{background:var(--red);color:#fff}
+.d.has::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--red2)}
+.d.sel.has::after{background:#fff}
+.digital{display:flex;align-items:center;justify-content:center;gap:4px;margin:2px 0 12px}
+.seg{border:0;background:var(--bg);border-radius:12px;font:800 40px Manrope,sans-serif;color:var(--ink);padding:4px 12px;min-width:76px}
+.seg.on{background:var(--soft);color:var(--red)}
+.colon{font:800 38px Manrope,sans-serif}
+.ampm{display:flex;flex-direction:column;gap:4px;margin-left:8px}
+.ampm button{border:1.5px solid var(--line);background:#fff;border-radius:9px;font:700 13px Manrope,sans-serif;padding:5px 10px;color:var(--mut)}
+.ampm button.on{border-color:var(--red);background:var(--soft);color:var(--red)}
+.dialw{display:flex;justify-content:center}
+svg.dial{width:260px;height:260px;touch-action:none;user-select:none}
+.hint{text-align:center;font-size:12.5px;color:var(--mut);margin-top:6px}
+.warn{color:#b26a00}
+.lens{display:flex;gap:8px}
+.lens button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 0;font:700 16px Manrope,sans-serif;color:var(--ink)}
+.lens button.on{border-color:var(--red);background:var(--soft);color:var(--red)}
+.lens small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.booked{font-size:13.5px;line-height:1.5}
+.booked div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:7px 2px}
+.booked div.clash{color:var(--red);font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+.bar button{width:100%;max-width:460px;display:block;margin:0 auto;border:0;border-radius:14px;background:var(--red);color:#fff;font:800 17px Manrope,sans-serif;padding:15px}
+.bar button:disabled{opacity:.5}
+.msg{text-align:center;padding:50px 24px}
+.msg .big{font-size:64px}
+.msg h2{margin:10px 0 6px}
+.msg p{color:var(--mut);line-height:1.5}
+.err{background:#fff2f2;color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px;display:none}
+</style></head>
+<body>
+<header><small>UniSmart Admits · Counselling</small><h1 id="who">Loading…</h1><p id="sub">&nbsp;</p></header>
+<main id="app">
+  <div class="err" id="err"></div>
+  <div class="card"><div class="lbl">1 · Pick the day</div>
+    <div class="mhead"><button class="nav" id="prev" aria-label="Previous month">‹</button><b id="month"></b><button class="nav" id="next" aria-label="Next month">›</button></div>
+    <div class="grid" id="cal"></div>
+  </div>
+  <div class="card"><div class="lbl">2 · Pick the time</div>
+    <div class="digital"><button class="seg on" id="hh">11</button><span class="colon">:</span><button class="seg" id="mm">00</button>
+      <div class="ampm"><button id="am" class="on">AM</button><button id="pm">PM</button></div></div>
+    <div class="dialw"><svg class="dial" id="dial" viewBox="0 0 260 260"></svg></div>
+    <div class="hint" id="hint">Tap an hour, then the minutes</div>
+  </div>
+  <div class="card"><div class="lbl">3 · How long</div><div class="lens" id="lens"></div></div>
+  <div class="card" id="bookedCard" style="display:none"><div class="lbl">Already booked that day</div><div class="booked" id="booked"></div></div>
+</main>
+<div class="bar" id="bar"><button id="go" disabled>Book</button></div>
+<script>
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbyAn6Qen6Fv8gFO_hShxO6vNw-QiLlLMx7Of1HcnGBABBVheT2uyEynhe9NlkbEso6Jog/exec';
+  var IST = 330 * 60000, DAY = 864e5;
+  var tg = window.Telegram && Telegram.WebApp, initData = tg ? tg.initData : '';
+  var key = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('k') || '';
+  var $ = function (id) { return document.getElementById(id); };
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var WD = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], WDS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  // all dates are handled as IST calendar parts {y,m,d}
+  function istParts(ms) { var t = new Date(ms + IST); return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate(), h: t.getUTCHours(), mi: t.getUTCMinutes(), wd: t.getUTCDay() }; }
+  function istMs(y, m, d, h, mi) { return Date.UTC(y, m, d, h || 0, mi || 0) - IST; }
+  function fmtTime(ms) { var p = istParts(ms), h = p.h % 12 || 12; return h + ':' + ('0' + p.mi).slice(-2) + ' ' + (p.h < 12 ? 'AM' : 'PM'); }
+  function dayKey(p) { return p.y + '-' + p.m + '-' + p.d; }
+
+  var S = { info: null, view: null, day: null, h: 11, mi: 0, mode: 'h', len: 45 };
+  var today = istParts(Date.now());
+
+  function showErr(t) { var e = $('err'); e.textContent = t; e.style.display = t ? 'block' : 'none'; }
+  function api(body) {
+    body.initData = initData; body.key = key;
+    return fetch(EXEC, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Something went wrong'); return j; });
+  }
+
+  // ---------- calendar ----------
+  function busyOn(p) { return (S.info ? S.info.busy : []).filter(function (b) { return dayKey(istParts(b.s)) === dayKey(p); }); }
+  function drawCal() {
+    var v = S.view, first = Date.UTC(v.y, v.m, 1), startWd = (new Date(first).getUTCDay() + 6) % 7, days = new Date(Date.UTC(v.y, v.m + 1, 0)).getUTCDate();
+    $('month').textContent = MONTHS[v.m] + ' ' + v.y;
+    $('prev').disabled = v.y === today.y && v.m === today.m;
+    var html = WD.map(function (w) { return '<div class="wd">' + w + '</div>'; }).join('');
+    for (var i = 0; i < startWd; i++) html += '<div></div>';
+    for (var d = 1; d <= days; d++) {
+      var p = { y: v.y, m: v.m, d: d }, past = Date.UTC(v.y, v.m, d) < Date.UTC(today.y, today.m, today.d);
+      var cls = 'd' + (d === today.d && v.m === today.m && v.y === today.y ? ' today' : '') + (S.day && dayKey(S.day) === dayKey(p) ? ' sel' : '') + (busyOn(p).length ? ' has' : '');
+      html += '<button class="' + cls + '" data-d="' + d + '"' + (past ? ' disabled' : '') + '>' + d + '</button>';
+    }
+    $('cal').innerHTML = html;
+  }
+  $('cal').addEventListener('click', function (e) {
+    var d = e.target.getAttribute && e.target.getAttribute('data-d'); if (!d || e.target.disabled) return;
+    S.day = { y: S.view.y, m: S.view.m, d: +d }; haptic(); drawCal(); update();
+  });
+  $('prev').onclick = function () { var v = S.view; S.view = v.m ? { y: v.y, m: v.m - 1 } : { y: v.y - 1, m: 11 }; drawCal(); };
+  $('next').onclick = function () { var v = S.view; S.view = v.m < 11 ? { y: v.y, m: v.m + 1 } : { y: v.y + 1, m: 0 }; drawCal(); };
+
+  // ---------- clock ----------
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, a, t) { var x = document.createElementNS(NS, n); for (var k in a) x.setAttribute(k, a[k]); if (t != null) x.textContent = t; return x; }
+  function drawDial() {
+    var svg = $('dial'); svg.innerHTML = '';
+    svg.appendChild(el('circle', { cx: 130, cy: 130, r: 124, fill: '#f6f6f8' }));
+    var labels = [], sel;
+    if (S.mode === 'h') { for (var i = 1; i <= 12; i++) labels.push({ v: i, t: String(i), a: i * 30 }); sel = S.h % 12 || 12; }
+    else { for (var j = 0; j < 12; j++) labels.push({ v: j * 5, t: ('0' + j * 5).slice(-2), a: j * 30 }); sel = S.mi; }
+    var selA = S.mode === 'h' ? (sel % 12) * 30 : sel * 6, rad = (selA - 90) * Math.PI / 180;
+    var hx = 130 + 96 * Math.cos(rad), hy = 130 + 96 * Math.sin(rad);
+    svg.appendChild(el('line', { x1: 130, y1: 130, x2: hx, y2: hy, stroke: '#AC070D', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    svg.appendChild(el('circle', { cx: 130, cy: 130, r: 5, fill: '#AC070D' }));
+    svg.appendChild(el('circle', { cx: hx, cy: hy, r: 20, fill: '#AC070D' }));
+    labels.forEach(function (L) {
+      var r = (L.a - 90) * Math.PI / 180, x = 130 + 96 * Math.cos(r), y = 130 + 96 * Math.sin(r), on = L.v === sel;
+      svg.appendChild(el('text', { x: x, y: y + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, 'font-family': 'Manrope,sans-serif', fill: on ? '#fff' : '#1c1c1e' }, L.t));
+    });
+    if (S.mode === 'm' && sel % 5) { var r2 = (sel * 6 - 90) * Math.PI / 180; svg.appendChild(el('text', { x: 130 + 96 * Math.cos(r2), y: 130 + 96 * Math.sin(r2) + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#fff' }, ('0' + sel).slice(-2))); }
+  }
+  function dialPick(e, release) {
+    var svg = $('dial'), b = svg.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e;
+    var x = (pt.clientX - b.left) / b.width * 260 - 130, y = (pt.clientY - b.top) / b.height * 260 - 130;
+    var ang = (Math.atan2(y, x) * 180 / Math.PI + 90 + 360) % 360;
+    if (S.mode === 'h') { var h12 = Math.round(ang / 30) % 12 || 12, pm = S.h >= 12; S.h = (h12 % 12) + (pm ? 12 : 0); }
+    else { S.mi = (Math.round(ang / 30) * 5) % 60; }
+    drawDial(); update();
+  }
+  var dragging = false;
+  $('dial').addEventListener('pointerdown', function (e) { dragging = true; dialPick(e); });
+  $('dial').addEventListener('pointermove', function (e) { if (dragging) dialPick(e); });
+  window.addEventListener('pointerup', function () { if (!dragging) return; dragging = false; haptic(); if (S.mode === 'h') setMode('m'); });
+  function setMode(m) { S.mode = m; $('hh').className = 'seg' + (m === 'h' ? ' on' : ''); $('mm').className = 'seg' + (m === 'm' ? ' on' : ''); drawDial(); }
+  $('hh').onclick = function () { setMode('h'); };
+  $('mm').onclick = function () { setMode('m'); };
+  $('am').onclick = function () { if (S.h >= 12) S.h -= 12; haptic(); update(); };
+  $('pm').onclick = function () { if (S.h < 12) S.h += 12; haptic(); update(); };
+
+  // ---------- length ----------
+  function drawLens() {
+    $('lens').innerHTML = S.info.lens.map(function (n) { return '<button data-n="' + n + '" class="' + (n === S.len ? 'on' : '') + '">' + n + ' min' + (n === S.info.len ? '<small>usual</small>' : '<small>&nbsp;</small>') + '</button>'; }).join('');
+  }
+  $('lens').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.len = +b.getAttribute('data-n'); haptic(); drawLens(); update(); });
+
+  // ---------- summary ----------
+  function startMs() { return S.day ? istMs(S.day.y, S.day.m, S.day.d, S.h, S.mi) : 0; }
+  function update() {
+    $('hh').textContent = S.h % 12 || 12; $('mm').textContent = ('0' + S.mi).slice(-2);
+    $('am').className = S.h < 12 ? 'on' : ''; $('pm').className = S.h >= 12 ? 'on' : '';
+    var st = startMs(), end = st + S.len * 60000, hint = S.mode === 'h' ? 'Tap an hour, then the minutes' : 'Now tap the minutes';
+    var warn = '';
+    if (st && st < Date.now()) warn = 'That time has already passed';
+    else if (S.info && (S.h < S.info.slotFrom || S.h > S.info.slotTo)) warn = 'Outside the usual hours (' + hr(S.info.slotFrom) + ' to ' + hr(S.info.slotTo) + ')';
+    $('hint').innerHTML = warn ? '<span class="warn">⚠ ' + warn + '</span>' : hint;
+    var list = S.day ? busyOn(S.day) : [];
+    $('bookedCard').style.display = list.length ? 'block' : 'none';
+    $('booked').innerHTML = list.sort(function (a, b) { return a.s - b.s; }).map(function (b) {
+      var clash = st && b.s < end && b.e > st;
+      return '<div class="' + (clash ? 'clash' : '') + '"><span>' + fmtTime(b.s) + ' to ' + fmtTime(b.e) + (clash ? ' ⚠ clashes' : '') + '</span><span>' + esc(b.t) + '</span></div>';
+    }).join('');
+    var ok = S.info && S.day && st > Date.now();
+    var p = S.day ? istParts(st) : null;
+    var label = ok ? 'Book ' + WDS[p.wd] + ' ' + p.d + ' ' + MS[p.m] + ', ' + fmtTime(st) + ' · ' + S.len + ' min' : (S.day ? 'Pick a time later than now' : 'Pick a day');
+    $('go').textContent = label; $('go').disabled = !ok;
+    if (tg && tg.MainButton) {
+      tg.MainButton.setParams({ text: label, color: '#AC070D', text_color: '#ffffff' });
+      if (ok) { tg.MainButton.show(); tg.MainButton.enable(); $('bar').style.display = 'none'; } else tg.MainButton.hide(), $('bar').style.display = 'block';
+    }
+  }
+  function hr(h) { return (h % 12 || 12) + ' ' + (h < 12 ? 'AM' : 'PM'); }
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function haptic() { try { tg.HapticFeedback.selectionChanged(); } catch (x) {} }
+
+  var busyNow = false;
+  function book() {
+    if (busyNow) return; var st = startMs(); if (!(st > Date.now())) return;
+    busyNow = true; showErr(''); $('go').disabled = true; $('go').textContent = 'Booking…';
+    try { tg.MainButton.showProgress(); } catch (x) {}
+    api({ book: 'make', start: st, mins: S.len }).then(function (j) {
+      try { tg.MainButton.hideProgress(); tg.MainButton.hide(); tg.HapticFeedback.notificationOccurred('success'); } catch (x) {}
+      $('bar').style.display = 'none';
+      $('app').innerHTML = '<div class="msg"><div class="big">✅</div><h2>Booked</h2><p>' + esc(j.text).replace(/\n/g, '<br>') + '</p><p>The group has been told. This screen closes by itself.</p></div>';
+      setTimeout(function () { try { tg.close(); } catch (x) {} }, 2500);
+    }).catch(function (e) {
+      busyNow = false; try { tg.MainButton.hideProgress(); } catch (x) {}
+      showErr(e.message); update(); window.scrollTo(0, 0);
+    });
+  }
+  $('go').onclick = book;
+  if (tg && tg.MainButton) tg.MainButton.onClick(book);
+
+  // ---------- start ----------
+  if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#AC070D'); tg.setBackgroundColor('#f6f6f8'); } catch (x) {} }
+  S.view = { y: today.y, m: today.m };
+  drawCal(); drawDial(); update();
+  if (!initData || !key) {
+    $('who').textContent = 'Open this from Telegram';
+    $('sub').textContent = 'Tap 📅 Book counselling on a lead in the UniSmart leads group';
+    return;
+  }
+  api({ book: 'info' }).then(function (j) {
+    S.info = j; S.len = j.len;
+    $('who').textContent = j.name;
+    $('sub').textContent = j.phone + (j.course ? ' · ' + j.course : '') + ' · booking as ' + j.who;
+    // default: the current booking, else the next free usual hour (today or tomorrow)
+    var base = j.current || 0;
+    if (!base) {
+      var t = istParts(Date.now()), h = t.h + 1;
+      if (h < j.slotFrom) h = j.slotFrom;
+      base = h <= j.slotTo ? istMs(t.y, t.m, t.d, h, 0) : istMs(t.y, t.m, t.d + 1, Math.max(j.slotFrom, 11), 0);
+    }
+    var p = istParts(base);
+    S.day = { y: p.y, m: p.m, d: p.d }; S.h = p.h; S.mi = p.mi - p.mi % 5; S.view = { y: p.y, m: p.m };
+    drawLens(); drawCal(); drawDial(); update();
+  }).catch(function (e) { $('who').textContent = 'Could not open'; showErr(e.message); });
+})();
+</script>
+</body></html>
