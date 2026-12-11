@@ -17,6 +17,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;font-size:14p
 .opt{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
 .opt input{accent-color:var(--red);margin-top:4px}
 button{width:100%;font:inherit;font-weight:800;font-size:16px;color:#fff;background:var(--red);border:0;border-radius:14px;padding:14px;cursor:pointer}
+button:disabled{background:#2e7d32;cursor:default}
 .err{color:var(--red);font-weight:700;font-size:14px;margin:-8px 0 12px}
 p{font-size:14px;color:var(--mut);margin:14px 0 0}
 .back{display:block;text-align:center;margin-top:18px;color:var(--red);font-weight:800;text-decoration:none}
@@ -29,22 +30,31 @@ p{font-size:14px;color:var(--mut);margin:14px 0 0}
 <label class="opt"><input type="radio" name="w" value="Delete all my details" checked> Delete all my details</label>
 <label class="opt"><input type="radio" name="w" value="Stop calls and messages, keep my enquiry"> Stop calls and messages, but keep my enquiry</label>
 </fieldset>
-<p class="err" id="err" hidden>Please type the number you gave us</p>
-<button type="button" id="go">Send my request on WhatsApp</button>
-<p>This opens WhatsApp with your request already typed. Just press send. Sending it from your own number shows us the request is really from you. We act on it within 7 working days and confirm when it is done.</p>
+<p class="err" id="err" hidden>Please type the 10 digit number you gave us</p>
+<button type="button" id="go">Send my request</button>
+<div id="done" hidden style="margin-top:4px">
+<p style="color:var(--ink);font-weight:700;font-size:15px">✓ Request received. We will WhatsApp you on this number to confirm it was you, then act on it within 7 working days.</p>
+<p>Want it faster? <a id="wa" href="#" style="color:var(--red);font-weight:800">Also send it on WhatsApp →</a></p>
+</div>
+<p id="note">We first WhatsApp the number to confirm the request really came from you, then act on it within 7 working days and tell you when it is done.</p>
 <p>Questions? Our Grievance Officer, Bhavika, is on the same number. Read our <a href="privacy.html" style="color:var(--red)">privacy policy</a>.</p>
 </div>
 <a class="back" href="./">← Back to the form</a>
 </main>
 <script>
+var EXEC = 'https://script.google.com/macros/s/AKfycbyAn6Qen6Fv8gFO_hShxO6vNw-QiLlLMx7Of1HcnGBABBVheT2uyEynhe9NlkbEso6Jog/exec';
 document.getElementById('go').addEventListener('click', function () {
-  var n = document.getElementById('ph').value.replace(/\D/g, '');
+  var n = document.getElementById('ph').value.replace(/\D/g, '').slice(-10);
   var err = document.getElementById('err');
-  if (n.length < 6) { err.hidden = false; return; }
+  if (n.length < 10) { err.hidden = false; return; }
   err.hidden = true;
   var w = document.querySelector('input[name=w]:checked').value;
-  var t = 'REMOVE MY DETAILS\nNumber: ' + n + '\nRequest: ' + w;
-  location.href = 'https://wa.me/918108772314?text=' + encodeURIComponent(t);
+  var body = JSON.stringify({ rm: 1, phone: n, what: w });
+  try { fetch(EXEC, { method: 'POST', mode: 'no-cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }); } catch (e) {}
+  this.disabled = true; this.textContent = 'Sent ✓';
+  document.getElementById('note').hidden = true;
+  document.getElementById('wa').href = 'https://wa.me/918108772314?text=' + encodeURIComponent('REMOVE MY DETAILS\nNumber: ' + n + '\nRequest: ' + w);
+  document.getElementById('done').hidden = false;
 });
 </script>
 </body></html>
