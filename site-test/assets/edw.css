@@ -570,3 +570,7 @@ input,select,textarea{color:var(--ink);background-color:#fff}
 .nx-grid.nx-rail{min-width:0;width:100%}
 @media(max-width:860px){#about[data-pin] .ab-pics img{height:min(300px,36vh)}#about[data-pin] .ab-txt p{margin-bottom:12px}}
 [data-cards]{overflow-x:clip}
+/* v5.4 pop-up: ticks first, 10-digit stop */
+#ls-f .ls-phl.locked input{background:#f3efee;color:var(--mut);cursor:not-allowed;border-style:dashed}
+#ls-f .cons.need{outline:2px solid var(--red);outline-offset:6px;border-radius:10px}
+#ls-f .ls-max{color:var(--red);font-size:13.5px;font-weight:600;margin:-6px 0 10px}

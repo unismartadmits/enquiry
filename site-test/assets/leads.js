@@ -14,6 +14,7 @@
   const cleanNo = v => { const x = String(v || '').replace(/[^\d+]/g, ''); return (x.startsWith('+') ? '+' : '') + digits(x); };
   const phoneOk = v => digits(v).length >= 8;
   const isIndian = v => { const d = digits(v); return /^[6-9]\d{9}$/.test(d) || /^91[6-9]\d{9}$/.test(d); };
+  const ten = v => { let d = String(v || '').replace(/\D/g, ''); if (d.length > 10 && /^(91|0)/.test(d)) d = d.replace(/^(91|0)/, ''); return d.slice(0, 10); };
   const phoneFlag = v => isIndian(v) ? '' : 'Check number: not a standard Indian mobile. ';
   const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
 
@@ -109,7 +110,7 @@
   if (location.hash === '#call' && ls) setTimeout(() => window.usCall(), 500);
 
   // ---------- instant capture: the number goes out as soon as it is complete and both consent boxes are ticked ----------
-  let sentNow = false;
+  let sentNow = false, lockPh = () => {};
   const st = (msg, ok) => { const e = $('ls-st'); if (!e) return; e.hidden = !msg; e.textContent = msg || ''; e.classList.toggle('ok', !!ok); };
   const showErr = (msg, el) => { const err = $('ls-e'); err.textContent = msg; err.hidden = false; (el || err).classList.add('shake'); setTimeout(() => (el || err).classList.remove('shake'), 500); (el || err).scrollIntoView({block: 'center', behavior: 'smooth'}); };
   const buildLead = c => { const ph = $('ls-ph').value, lead = {...pending, phone: ph, name: $('ls-nm').value.trim(), consent: c}; if (pending.when) lead.note = 'Call ' + whenText(); lead.note = phoneFlag(ph) + (lead.note || ''); return lead; };
@@ -119,7 +120,7 @@
     if (digits(phone).length < 10) { st(''); return; }
     const c = consentOk($('ls-f'));
     if (c.err) { st('Tick the two boxes above and we send your number to our team.'); return; }
-    if (pending.when && !lwWin) { st('Now pick a time of day above.'); return; }
+    if (pending.when && !lwWin) { st('Last step: pick Morning, Afternoon or Evening above and your number goes to our team.'); $('lw-times').classList.add('shake'); setTimeout(() => $('lw-times').classList.remove('shake'), 500); $('ls-when').scrollIntoView({block: 'nearest', behavior: 'smooth'}); return; }
     sentNow = true;
     window.usSend(buildLead(c)).then(r => st(r === 'demo' ? 'Demo: on the live site your number reaches our team now.' : r === 'failed' ? 'Could not send. Please tap the button below or WhatsApp us.' : '✓ Sent to the UniSmart team. Tap the button below to confirm.', r !== 'failed'));
     if (sentNow) $('ls-e').hidden = true;
@@ -127,10 +128,11 @@
   window.usLead = opts => {
     pending = opts; sentNow = false; st('');
     if (!ls) return;
+    lockPh();
     const lw = $('ls-when'); if (lw) { lw.hidden = !opts.when; if (opts.when) drawWhen(); }
     $('ls-h').textContent = opts.title; $('ls-p').textContent = opts.text || '';
     $('ls-b').textContent = opts.button || 'Send it'; $('ls-f').hidden = false; $('ls-done').hidden = true; $('ls-e').hidden = true;
-    ls.hidden = false; setTimeout(() => $('ls-ph').focus(), 50);
+    ls.hidden = false;
   };
   if (ls) {
     const close = () => { ls.hidden = true; };
@@ -138,15 +140,37 @@
     ls.addEventListener('click', e => { if (e.target === ls) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ls.hidden) close(); });
     let tIn = null;
-    $('ls-ph').addEventListener('input', e => { e.target.value = cleanNo(e.target.value); clearTimeout(tIn); const d = digits(e.target.value); if (d.length === 10 && isIndian(d)) tryInstant(); else tIn = setTimeout(tryInstant, 1200); });
-    $('ls-f').addEventListener('change', e => { if (e.target.type === 'checkbox') tryInstant(); });
+    const ph = $('ls-ph'), mx = $('ls-max');
+    const maxMsg = on => { mx.hidden = !on; if (on) { mx.classList.remove('shake'); void mx.offsetWidth; mx.classList.add('shake'); } };
+    ph.addEventListener('beforeinput', e => {
+      if (ph.readOnly) return;
+      if (/^insert/.test(e.inputType) && ten(ph.value).length === 10 && ph.selectionStart === ph.selectionEnd && /\d/.test(e.data || '')) { e.preventDefault(); maxMsg(true); }
+    });
+    ph.addEventListener('input', () => {
+      const raw = ph.value.replace(/\D/g, ''), v = ten(ph.value);
+      if (raw.length > v.length && v.length === 10 && !/^(91|0)/.test(raw)) maxMsg(true); else if (v.length < 10) maxMsg(false);
+      ph.value = v; clearTimeout(tIn);
+      if (v.length === 10) tryInstant(); else st('');
+    });
+    const locked = () => { const f = $('ls-f'); return !(f.querySelector('[name=c-call]').checked && f.querySelector('[name=c-age]').checked); };
+    const nudge = () => { const c = $('ls-f').querySelector('.cons'); c.classList.add('shake', 'need'); setTimeout(() => c.classList.remove('shake'), 500); st('Tick both boxes above first, then type your number.'); };
+    ph.addEventListener('pointerdown', () => { if (ph.readOnly) nudge(); });
+    ph.addEventListener('focus', () => { if (ph.readOnly) nudge(); });
+    ph.addEventListener('keydown', e => { if (ph.readOnly && e.key.length === 1) nudge(); });
+    lockPh = () => {
+      const L = locked(); ph.readOnly = L; ph.closest('label').classList.toggle('locked', L);
+      ph.placeholder = L ? 'Tick both boxes above first' : '10-digit mobile number';
+      if (!L) { $('ls-f').querySelector('.cons').classList.remove('need'); if (/^Tick both/.test($('ls-st').textContent)) st(''); }
+      return L;
+    };
+    $('ls-f').addEventListener('change', e => { if (e.target.type === 'checkbox' && e.target.name !== 'c-upd') { const was = ph.readOnly; if (!lockPh() && was && !ph.value) setTimeout(() => ph.focus(), 30); } if (e.target.type === 'checkbox') tryInstant(); });
     window.usTry = tryInstant;
     $('ls-f').addEventListener('submit', e => {
       e.preventDefault();
       const phone = $('ls-ph').value, name = $('ls-nm').value.trim(), err = $('ls-e');
       if (pending.when && !lwWin) { showErr('Pick a time of day for our call (Morning, Afternoon or Evening).', $('lw-times')); return; }
       const c = consentOk($('ls-f')); if (c.err) { showErr(c.err, $('ls-f').querySelector('.cons')); return; }
-      if (!phoneOk(phone)) { showErr('Enter your mobile number (add the country code if it is not an Indian number).', $('ls-ph')); $('ls-ph').focus(); return; }
+      if (digits(phone).length !== 10) { showErr('Enter your 10-digit mobile number.', $('ls-ph')); $('ls-ph').focus(); return; }
       const lead = buildLead(c);
       if (sentNow) { finish(lead, LEAD_URL ? 'sent' : 'demo'); return; }
       sentNow = true; $('ls-b').disabled = true; window.usSend(lead).then(r => { $('ls-b').disabled = false; finish(lead, r); });
@@ -157,10 +181,10 @@
   const rf = $('enq');
   if (rf) {
     const ph = $('q-phone');
-    ph.addEventListener('input', () => { ph.value = cleanNo(ph.value); });
+    ph.addEventListener('input', () => { ph.value = ten(ph.value); });
     rf.addEventListener('submit', e => {
       e.preventDefault(); const err = $('q-err');
-      if (!phoneOk(ph.value)) { err.textContent = 'Enter your mobile number (add the country code if it is not an Indian number).'; err.hidden = false; ph.focus(); return; }
+      if (digits(ph.value).length !== 10) { err.textContent = 'Enter your 10-digit mobile number.'; err.hidden = false; ph.focus(); return; }
       const c = consentOk(rf); if (c.err) { err.textContent = c.err; err.hidden = false; return; }
       err.hidden = true;
       const v = id => $(id).value;

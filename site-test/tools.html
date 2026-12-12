@@ -135,7 +135,8 @@
         <label><input type="checkbox" name="c-call"> I agree UniSmart Admits may call or WhatsApp me about this enquiry.</label>
         <label><input type="checkbox" name="c-age"> I am 18 or older, or my parent or guardian agrees.</label>
       </div>
-    <label>WhatsApp number<input id="ls-ph" inputmode="tel" autocomplete="tel" placeholder="Mobile number"></label>
+    <label class="ls-phl">WhatsApp number<input id="ls-ph" inputmode="numeric" autocomplete="tel-national" placeholder="Tick both boxes above first" readonly aria-describedby="ls-max"></label>
+    <p class="ls-max" id="ls-max" aria-live="assertive" hidden>10 digits done ✓ That is the full number.</p>
     <p class="ls-st" id="ls-st" aria-live="polite" hidden></p>
     <label>Your name (optional)<input id="ls-nm" autocomplete="name"></label>
     <div class="cons cons-opt"><label><input type="checkbox" name="c-upd"> Optional: also send me intake, scholarship and event updates.</label></div>
