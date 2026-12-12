@@ -1,0 +1,147 @@
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  // smooth scroll (Lenis) driven by GSAP's ticker, as on the reference site
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    try {
+      root.style.scrollBehavior = 'auto';
+      lenis = new Lenis({duration: 1.1, smoothWheel: true}); window.usLenis = lenis;
+      if (window.gsap) { gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+      else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+      if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#"],a[href^="index.html#"]');
+        if (!a) return; const id = a.getAttribute('href').split('#')[1]; const el = id && document.getElementById(id);
+        if (el && (a.getAttribute('href').startsWith('#') || /index\.html$|\/$/.test(location.pathname) || location.pathname.endsWith('/'))) { e.preventDefault(); lenis.scrollTo(el, {offset: -84}); }
+      });
+    } catch (e) { lenis = null; }
+  }
+
+  // fade-up on scroll (AOS-style); content stays visible if this never runs
+  const els = [...document.querySelectorAll('[data-a]')];
+  if (!reduce && 'IntersectionObserver' in window && els.length) {
+    root.classList.add('js-a');
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {rootMargin: '0px 0px -10% 0px'});
+    els.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); else { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); } });
+  }
+
+  // hero slider: autoplay every 6 s, loops, dots
+  const hx = document.getElementById('hx'), dots = document.getElementById('hx-dots');
+  if (hx && dots) {
+    const n = hx.children.length; let cur = 0, timer = null;
+    const go = i => { cur = (i + n) % n; hx.scrollTo({left: cur * hx.clientWidth, behavior: reduce ? 'auto' : 'smooth'}); };
+    const mark = () => { const i = Math.round(hx.scrollLeft / Math.max(1, hx.clientWidth)); cur = i; [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i)); };
+    hx.addEventListener('scroll', () => requestAnimationFrame(mark), {passive: true});
+    [...dots.children].forEach((d, k) => d.addEventListener('click', () => { go(k); restart(); }));
+    const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 6000); };
+    hx.addEventListener('pointerdown', restart); restart();
+    addEventListener('keydown', e => { if (e.target.closest('input,select,textarea')) return; const r = hx.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; if (e.key === 'ArrowRight') { go(cur + 1); restart(); } if (e.key === 'ArrowLeft') { go(cur - 1); restart(); } });
+  }
+
+  // about photos: gentle autoplay
+  const abr = document.getElementById('abr');
+  const canPin = !reduce && window.gsap && window.ScrollTrigger;
+  if (abr && !reduce && !canPin) setInterval(() => { const max = abr.scrollWidth - abr.clientWidth; if (max <= 0) return; abr.scrollTo({left: abr.scrollLeft >= max - 4 ? 0 : abr.scrollLeft + abr.children[0].clientWidth + 18, behavior: 'smooth'}); }, 3000);
+
+  // count-up on the stats strip
+  document.querySelectorAll('.stats b').forEach(b => {
+    const m = b.textContent.match(/^(\d+)(.*)$/); if (!m || reduce || !('IntersectionObserver' in window)) return;
+    const end = +m[1], rest = m[2];
+    const o = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; o.disconnect(); const t0 = performance.now();
+      const f = t => { const k = Math.min(1, (t - t0) / 1400); b.textContent = Math.max(1, Math.round(end * (1 - (1 - k) ** 3))) + rest; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    o.observe(b);
+  });
+
+  // destinations: side columns drift in opposite directions while you scroll past (scrubbed)
+  if (!reduce && window.gsap && window.ScrollTrigger && document.getElementById('dx-l')) {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 901px)', () => {
+      const st = {trigger: '#destinations', start: 'top 85%', end: 'bottom top', scrub: 1};
+      gsap.fromTo('#dx-l', {y: 120}, {y: -260, ease: 'none', scrollTrigger: st});
+      gsap.fromTo('#dx-r', {y: -160}, {y: 220, ease: 'none', scrollTrigger: {...st}});
+    });
+  }
+
+  // scroll snappers: a section stays pinned while the scroll plays its motion, then the page carries on.
+  // Sideways galleries move sideways only (no up/down drift); a sideways swipe on them also moves them.
+  if (canPin) {
+    gsap.registerPlugin(ScrollTrigger);
+    const hdr = () => (document.querySelector('.top') || {offsetHeight: 0}).offsetHeight;
+    const settle = sec => sec.querySelectorAll('[data-a]').forEach(el => { el.classList.add('in'); el.style.transitionDelay = '0ms'; });
+    const pinned = [];
+    const order = el => [...document.querySelectorAll('section')].indexOf(el.closest('section') || el);
+    const mm = gsap.matchMedia();
+    // 1) sideways photo rails: homepage "Your partner for global education", About "Life at UniSmart"
+    const rail = sec => {
+      const sc = document.getElementById(sec.dataset.pin); if (!sc) return;
+      settle(sec);
+      const items = [...sc.children];
+      const dist = () => Math.max(0, sc.scrollWidth - sc.clientWidth);
+      if (dist() < 40) return;
+      sc.classList.add('pinned-rail'); sc.scrollLeft = 0;
+      pinned.push(sec);
+      gsap.to(items, {x: () => -dist(), ease: 'none', scrollTrigger: {trigger: sec, start: () => 'top top+=' + hdr(), end: () => '+=' + Math.max(innerHeight * .8, dist() * 1.15), pin: true, refreshPriority: -order(sec), scrub: .6, invalidateOnRefresh: true, anticipatePin: 1,
+        snap: items.length > 1 ? {snapTo: 1 / (items.length - 1), duration: {min: .2, max: .5}, ease: 'power1.inOut', delay: .05} : false}});
+    };
+    document.querySelectorAll('[data-pin]').forEach(rail);
+    // 2) 4 steps: cards slide up and stack, one per scroll
+    const st = document.getElementById('journey'), cardsBox = st && st.querySelector('.stk-cards');
+    if (cardsBox) {
+      const cards = [...cardsBox.children];
+      settle(st); st.classList.add('stk-pinned'); pinned.push(st);
+      const size = () => { cardsBox.style.height = Math.max(...cards.map(c => c.offsetHeight)) + 'px'; };
+      size(); addEventListener('resize', size);
+      const tl = gsap.timeline({scrollTrigger: {trigger: st, start: () => 'top top+=' + hdr(), end: () => '+=' + innerHeight * .75 * (cards.length - 1), pin: true, refreshPriority: -order(st), scrub: .6, invalidateOnRefresh: true, anticipatePin: 1,
+        snap: {snapTo: 1 / (cards.length - 1), duration: {min: .2, max: .5}, ease: 'power1.inOut', delay: .05}}});
+      cards.forEach((c, i) => { if (!i) return;
+        tl.fromTo(c, {yPercent: 115, opacity: 0}, {yPercent: 0, opacity: 1, ease: 'power2.out', duration: 1}, i - 1)
+          .to(cards[i - 1], {scale: .94, opacity: .45, duration: 1}, i - 1); });
+    }
+    // 3) card groups: next-step cards on every inner page, Inside UniSmart gallery
+    document.querySelectorAll('[data-cards]').forEach(sec => {
+      const box = document.getElementById(sec.dataset.cards); if (!box) return;
+      const items = [...box.children];
+      mm.add('(min-width: 901px) and (min-height: 640px)', () => {
+        if (sec.offsetHeight > innerHeight - hdr()) return;
+        settle(sec); pinned.push(sec);
+        gsap.fromTo(items, {x: () => innerWidth * .35, opacity: 0, scale: .92}, {x: 0, opacity: 1, scale: 1, ease: 'power2.out', stagger: .25,
+          scrollTrigger: {trigger: sec, start: () => 'top top+=' + hdr(), end: () => '+=' + innerHeight * .9, pin: true, refreshPriority: -order(sec), scrub: .6, invalidateOnRefresh: true, anticipatePin: 1}});
+      });
+      mm.add('(max-width: 900px)', () => {
+        if (sec.dataset.cards !== 'nx') return;
+        // phone: the next-step cards become a sideways rail, pinned like the photo rails
+        box.classList.add('nx-rail'); sec.dataset.pin = 'nx'; rail(sec);
+        return () => { box.classList.remove('nx-rail'); delete sec.dataset.pin; };
+      });
+    });
+    // sideways swipe on a pinned sideways section scrolls the page, so the swipe drives the motion in its own direction
+    let sx = 0, sy = 0, sideways = null;
+    addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; sideways = null; }, {passive: true});
+    addEventListener('touchmove', e => {
+      const sec = e.target.closest && e.target.closest('[data-pin]'); if (!sec) return;
+      const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (sideways === null && Math.abs(dx) + Math.abs(dy) > 8) sideways = Math.abs(dx) > Math.abs(dy);
+      if (!sideways) return;
+      e.preventDefault(); scrollBy(0, -dx * 1.4); sx = t.clientX; sy = t.clientY;
+    }, {passive: false});
+    ScrollTrigger.sort(); ScrollTrigger.refresh();
+    addEventListener('load', () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); });
+  }
+
+  // rotating help toast, bottom left (close hides it for this visit)
+  const toast = document.getElementById('toast');
+  if (toast) {
+    const msgs = [
+      ['Find the right country and course for your marks and budget', 'Talk to a counsellor', toast.querySelector('#toast-a').href],
+      ['See which documents your university route still needs', 'Check my profile', 'profile-check.html'],
+      ['Planning an education loan? Get your file ready early', 'Read the loan guide', 'loans.html'],
+    ];
+    let i = 0, off = false; try { off = sessionStorage.getItem('us-toast') === 'off'; } catch (e) {}
+    const show = () => { if (off) return; const [t, l, h] = msgs[i++ % msgs.length]; toast.querySelector('#toast-t').textContent = t; const a = toast.querySelector('#toast-a'); a.textContent = l; a.href = h; toast.hidden = false; toast.style.animation = 'none'; void toast.offsetWidth; toast.style.animation = ''; };
+    const tt = setTimeout(() => { show(); const iv = setInterval(() => { if (off) clearInterval(iv); else show(); }, 9000); }, 5000);
+    toast.querySelector('.toast-x').addEventListener('click', () => { off = true; toast.hidden = true; clearTimeout(tt); try { sessionStorage.setItem('us-toast', 'off'); } catch (e) {} });
+  }
+}
