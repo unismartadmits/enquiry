@@ -50,21 +50,24 @@
     });
   }
   // every WhatsApp link carries its text BEFORE the tap (page + section + ref), so it works even where a tap opens the link directly
-  const pageName = (document.title.split('|')[0] || pageTopic).trim().slice(0, 60);
+  const pageName = page === 'index' ? 'Home' : (document.title.split('|')[0] || pageTopic).trim().slice(0, 60);
+  // the section in the middle of the screen right now (works with pinned sections too)
+  const curTopic = () => { const m = innerHeight / 2; const s = secs.find(x => { const r = x.getBoundingClientRect(); return r.top <= m && r.bottom >= m; }); if (s) topic = s.dataset.wa; else if (scrollY < innerHeight * 0.6) topic = pageTopic; return topic; };
   const newRef = () => 'W-' + String(Math.floor(1000 + Math.random() * 9000));
   let REF = newRef();
   const waText = t => `Hi UniSmart, I was on your website (${pageName} page), reading about ${t}. (Ref ${REF})`;
   const waLinks = () => [...document.querySelectorAll(`a[href^="https://wa.me/${WA_NO}"]`)].filter(a => !a.dataset.keep && (a.dataset.us || !a.href.includes('text=')));
-  const paintWa = () => waLinks().forEach(a => { a.dataset.us = '1'; a.href = wa(waText(a.dataset.topic || topic)); });
+  const paintWa = () => waLinks().forEach(a => { a.dataset.us = '1'; a.href = wa(waText(a.dataset.topic || curTopic())); });
   window.usPaintWa = paintWa;
   paintWa();
   if (secs.length && 'IntersectionObserver' in window) {
     const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) paintWa(); }, {rootMargin: '-45% 0px -45% 0px'});
     secs.forEach(s => io2.observe(s));
+    let tw = null; addEventListener('scroll', () => { clearTimeout(tw); tw = setTimeout(paintWa, 200); }, {passive: true});
   }
   document.addEventListener('click', e => {
     const a = e.target.closest(`a[href^="https://wa.me/${WA_NO}"]`); if (!a || a.dataset.keep) return;
-    const t = a.dataset.topic || topic;
+    const t = a.dataset.topic || curTopic();
     if (a.dataset.us) a.href = wa(waText(t));
     post({action: 'whatsapp', ref: REF, section: t + ' · ' + pageName});
     setTimeout(() => { REF = newRef(); paintWa(); }, 1500);
