@@ -294,7 +294,8 @@
       const max = +A.bud, allow = LEVEL[A.lvl];
       let list = C.filter(c => !allow || allow.includes(c[0])).map(c => ({c, fit: c[2] <= max ? 2 : c[2] <= max * 1.25 ? 1 : 0})).filter(x => x.fit);
       list.sort((a, b) => b.fit - a.fit || (A.mk === 'd' ? b.c[3] - a.c[3] : a.c[2] - b.c[2]));
-      if (!list.length) list = C.filter(c => !allow || allow.includes(c[0])).sort((a, b) => a[2] - b[2]).slice(0, 3).map(c => ({c, fit: 0}));
+      const near = list.length > 0;
+      if (!near) list = C.filter(c => !allow || allow.includes(c[0])).sort((a, b) => a[2] - b[2]).slice(0, 3).map(c => ({c, fit: 0}));
       const card = ({c, fit}) => `<a class="fd-c" href="${c[1]}.html"><b>${c[0]}</b><span>${c[4]}</span><small>About ₹${c[2]} to ${c[3]} lakh a year${fit === 1 ? ', a stretch: a loan can bridge it' : fit === 0 ? ', above your budget' : ''}</small></a>`;
       const tips = [];
       if (A.en === 'no') tips.push('Book your IELTS or TOEFL early. Most offers need the score.');
@@ -305,7 +306,7 @@
       const told = `${label('lvl')} · ${label('mk')} · ${label('bud')} · ${label('en')} · ${label('in')}`;
       const interest = [top, ...rest].map(x => x.c[0]).join(', ');
       fd.innerHTML = `<p class="fd-n">Your best match</p>${card(top)}
-        ${rest.length ? `<div class="fd-more ${unlocked ? '' : 'lock'}"><p class="fd-n">${rest.length} more ${rest.length === 1 ? 'country fits' : 'countries fit'}</p><div class="fd-list">${rest.map(card).join('')}</div>
+        ${rest.length ? `<div class="fd-more ${unlocked ? '' : 'lock'}"><p class="fd-n">${near ? `${rest.length} more ${rest.length === 1 ? 'country' : 'countries'} within or near your budget` : 'Closest options, above your budget'}</p><div class="fd-list">${rest.map(card).join('')}</div>
         ${unlocked ? '' : `<div class="fd-gate"><p>See all ${rest.length + 1} matches and your document checklist</p><button class="btn btn-red" type="button" id="fd-unlock">WhatsApp me my full list</button></div>`}</div>` : ''}
         ${unlocked ? `<p class="fd-tip"><a href="profile-check.html">Open your document checklist</a></p>` : ''}
         ${tips.length ? `<ul class="fd-tips">${tips.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
