@@ -1,4 +1,7 @@
-/* UniSmart Admits enquiry page, v8 (consent first, 3 Dec 2026).
+/* UniSmart Admits enquiry page, v9 (13 Dec 2026): under-18 step. The form first asks "Is the student 18 or older?".
+ *   Yes = the student ticks the consent box. No = a parent/guardian gives name + mobile and ticks their own box.
+ *   Fields unlock only after that. Each save carries age, parent name, parent mobile and the parent's tick time.
+ * v8 (consent first, 3 Dec 2026).
  * DPDP: the consent box sits at the TOP and every field stays locked until it is ticked, so nothing is typed or saved before consent.
  * - after the tick, a row is saved as soon as the number is complete ("Partial (left form)") and updated on Submit ("New")
  * - each saved row carries consent = Yes, the time it was given and the wording version (CONSENT_VER)
@@ -10,8 +13,8 @@
  * Change CONSENT_VER whenever the consent sentence in index.html changes.
  */
 (function () {
-  var EXEC = 'https://script.google.com/macros/s/AKfycbyAn6Qen6Fv8gFO_hShxO6vNw-QiLlLMx7Of1HcnGBABBVheT2uyEynhe9NlkbEso6Jog/exec';
-  var CONSENT_VER = 'v2-03Dec2026'; // v2: consent box at the top, covers a call even if the form is not finished
+  var EXEC = window.USA_PREVIEW ? '' : 'https://script.google.com/macros/s/AKfycbyAn6Qen6Fv8gFO_hShxO6vNw-QiLlLMx7Of1HcnGBABBVheT2uyEynhe9NlkbEso6Jog/exec';
+  var CONSENT_VER = 'v3-13Dec2026'; // v3: age question first; under-18 needs the parent's name, mobile and tick
   var RATE_MAX = 10, RATE_MS = 60000;
   /* Rough branch spots, used only to pick the nearest one after "Find for me". Over 60 km away = Online. */
   var BRANCHES = [['BKC (HQ)', 19.0653, 72.8655], ['Andheri', 19.1197, 72.8468], ['Ghatkopar', 19.0860, 72.9081],
@@ -27,9 +30,15 @@
 
   var ID = newId(), savedNum = '', firstSent = false, done = false;
   var countries = [], courses = [], intake = '', timer = null, lastSent = '';
-  var LOC = '', GPS = '', CONSENT_AT = '', ipAsked = false;
+  var LOC = '', GPS = '', CONSENT_AT = '', ipAsked = false, AGE = '', P_AT = '', wasOn = false;
 
-  function agreed() { return $('consent').checked; }
+  function pphone() { return $('pphone').value.replace(/\D/g, ''); }
+  function minor() { return AGE === 'Under 18'; }
+  function agreed() {
+    if (AGE === '18+') return $('consent').checked;
+    if (minor()) return $('pconsent').checked && !!$('pname').value.trim() && /^[6-9]\d{9}$/.test(pphone());
+    return false;
+  }
   function cc() { return $('cc').value; }
   function lim() { return (cc() === '' || cc() === '91') ? 10 : 15; }
   function phone() { return $('phone').value.replace(/\D/g, ''); }
@@ -38,7 +47,9 @@
     return { id: ID, cc: cc(), phone: phone(), name: $('name').value.trim(), city: '',
       course: courses.join(', '), country: countries.join(', '), intake: intake, branch: $('branch').value,
       source: SOURCE, loc: LOC, gps: GPS, hp: ($('hp') || {}).value || '',
-      consent: agreed() ? 'Yes' : '', consent_at: CONSENT_AT, consent_ver: CONSENT_VER, final: !!final };
+      consent: agreed() ? 'Yes' : '', consent_at: minor() ? P_AT : CONSENT_AT, consent_ver: CONSENT_VER, final: !!final,
+      age: AGE, parent_name: minor() ? $('pname').value.trim() : '', parent_phone: minor() ? pphone() : '',
+      parent_consent: minor() && agreed() ? 'Yes' : '', parent_consent_at: minor() ? P_AT : '' };
   }
 
   /* ---------- outbox: every save is kept on the phone until it has gone out ---------- */
@@ -68,6 +79,7 @@
     a[id] = now; store('usa_admitted', a); return true;
   }
   function post(p, cb) {
+    if (!EXEC) { drop(p); cb && cb(true); return; } // preview: nothing leaves the phone
     fetch(EXEC, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: !p.final,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) })
       .then(function () { drop(p); cb && cb(true); })
@@ -108,7 +120,7 @@
     var d = data(false), key = JSON.stringify(d); if (key === lastSent) return; lastSent = key;
     d.t = Date.now(); put(d);
     if (!admit(d.id)) return;
-    try { if (navigator.sendBeacon && navigator.sendBeacon(EXEC, new Blob([JSON.stringify(d)], { type: 'text/plain;charset=utf-8' }))) return; } catch (e) {}
+    try { if (!EXEC) { drop(d); return; } if (navigator.sendBeacon && navigator.sendBeacon(EXEC, new Blob([JSON.stringify(d)], { type: 'text/plain;charset=utf-8' }))) return; } catch (e) {}
     post(d);
   }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') beacon(); });
@@ -119,21 +131,41 @@
     try { return new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' IST'; }
     catch (e) { return new Date().toISOString(); }
   }
-  $('consent').addEventListener('change', function () {
+  function gate() {
     var on = agreed();
     $('go').disabled = !on;
     $('fields').disabled = !on; $('lockw').classList.toggle('locked', !on);
-    $('tip').textContent = on ? 'Your consent is saved with the date and time' : 'Tick the box at the top to start';
-    if (on && !phone()) setTimeout(function () { try { $('phone').focus(); } catch (e) {} }, 50);
-    if (on) { CONSENT_AT = istNow(); lastSent = ''; roughArea(); soon(); }
-    else { clearTimeout(timer); CONSENT_AT = ''; }
+    $('tip').textContent = on ? 'Your consent is saved with the date and time'
+      : !AGE ? 'Answer the age question at the top to start'
+      : minor() ? "Add the parent or guardian's name and mobile, and tick their box to start" : 'Tick the box at the top to start';
+    if (on && !wasOn) { lastSent = ''; roughArea(); if (!phone()) setTimeout(function () { try { $('phone').focus(); } catch (e) {} }, 50); soon(); }
+    if (!on) clearTimeout(timer);
+    wasOn = on;
+  }
+  $('age').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    [].forEach.call($('age').querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+    AGE = b.getAttribute('data-v'); lastSent = '';
+    $('ckw').hidden = AGE !== '18+'; $('pw').hidden = !minor();
+    gate();
+  });
+  $('consent').addEventListener('change', function () { CONSENT_AT = $('consent').checked ? istNow() : ''; gate(); });
+  $('pconsent').addEventListener('change', function () { P_AT = $('pconsent').checked ? istNow() : ''; gate(); });
+  $('pname').addEventListener('input', gate);
+  $('pphone').addEventListener('input', function () {
+    var p = $('pphone'), c = p.value.replace(/\D/g, '');
+    if (c.length === 12 && c.indexOf('91') === 0) c = c.slice(2);
+    c = c.slice(0, 10); if (c !== p.value) p.value = c;
+    $('ppmsg').innerHTML = c.length === 10 && !/^[6-9]/.test(c) ? '<span class="err">Please enter a valid Indian mobile number.</span>' : '';
+    gate();
   });
 
-  /* tapping the locked fields points them to the box at the top */
+  /* tapping the locked fields points them to the step they still need */
   $('lockw').addEventListener('click', function () {
-    if (agreed()) return; var w = $('ckw'); w.classList.remove('nudge'); void w.offsetWidth; w.classList.add('nudge'); setTimeout(function () { w.classList.remove('nudge'); }, 900);
+    if (agreed()) return; var w = !AGE ? $('agew') : minor() ? $('pckw') : $('ckw');
+    w.classList.remove('nudge'); void w.offsetWidth; w.classList.add('nudge'); setTimeout(function () { w.classList.remove('nudge'); }, 900);
   });
-  if (agreed()) { $('fields').disabled = false; $('lockw').classList.remove('locked'); $('go').disabled = false; CONSENT_AT = istNow(); } // back button keeps the tick
+  $('consent').checked = false; $('pconsent').checked = false; gate(); // consent is always given fresh on this visit
 
   /* ---------- phone ---------- */
   function check(e) {
@@ -246,7 +278,7 @@
     send(true, function () {
       done = true;
       $('card').innerHTML = '<div class="done"><div style="font-size:44px">🎉</div><h2>Thank you, ' + $('name').value.trim().replace(/[<>&"]/g, '') +
-        '!</h2><p>A UniSmart counsellor will call you within 24 hours.</p><a class="wa" href="https://wa.me/918108772314?text=Hi%20UniSmart%2C%20I%20just%20filled%20the%20enquiry%20form">Chat on WhatsApp now</a></div>';
+        '!</h2><p>' + (minor() ? 'A UniSmart counsellor will call your parent or guardian within 24 hours.' : 'A UniSmart counsellor will call you within 24 hours.') + '</p><a class="wa" href="https://wa.me/918108772314?text=Hi%20UniSmart%2C%20I%20just%20filled%20the%20enquiry%20form">Chat on WhatsApp now</a></div>';
     });
   });
 
@@ -273,7 +305,7 @@
   }
   $('countries').addEventListener('click', function (e) { if (e.target.closest('button')) countryLook(); });
   looks(load('usa_looks', null));
-  fetch(EXEC + '?settings=1', { credentials: 'omit' }).then(function (r) { return r.json(); })
+  if (EXEC) fetch(EXEC + '?settings=1', { credentials: 'omit' }).then(function (r) { return r.json(); })
     .then(function (s) { if (s && s.ok) { store('usa_looks', s); looks(s); } }).catch(function () {});
 
   status(); flush(); // send anything left on this phone from earlier (consented saves only)
