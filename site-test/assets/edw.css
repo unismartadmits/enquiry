@@ -574,3 +574,27 @@ input,select,textarea{color:var(--ink);background-color:#fff}
 #ls-f .ls-phl.locked input{background:#f3efee;color:var(--mut);cursor:not-allowed;border-style:dashed}
 #ls-f .cons.need{outline:2px solid var(--red);outline-offset:6px;border-radius:10px}
 #ls-f .ls-max{color:var(--red);font-size:13.5px;font-weight:600;margin:-6px 0 10px}
+/* 14 Dec: age question first + parent / guardian consent (DPDP s.9) */
+.cons.ag{background:var(--tint,#f5f1f0);border-radius:16px;padding:14px;margin:6px 0 14px}
+.cons.ag.dk{background:rgba(255,255,255,.08)}
+.ag-q>span{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.cons.dk .ag-q>span{color:#d8cfce}
+.ag-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border-radius:12px;padding:4px}
+.cons.dk .ag-seg{background:rgba(255,255,255,.12)}
+.ag-seg button{border:0;background:transparent;border-radius:9px;padding:10px 6px;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.cons.dk .ag-seg button{color:#fff}
+.ag-seg button.on{background:var(--red);color:#fff;font-weight:600}
+.ag-par{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(0,0,0,.08);padding-top:10px}
+.cons.dk .ag-par{border-color:rgba(255,255,255,.15)}
+.ag-pn{font-size:13px;font-weight:600;color:var(--ink);margin:0}
+.cons.dk .ag-pn{color:#fff}
+.cons .ag-f{display:flex!important;flex-direction:column!important;gap:4px;font-size:12.5px!important;font-weight:600;color:var(--mut)!important}
+.cons.dk .ag-f{color:#d8cfce!important}
+.cons .ag-f input{width:100%!important;height:auto!important;margin:0;padding:11px 12px;border:1px solid #ddd3d2;border-radius:10px;font:inherit;font-size:15px;font-weight:400;background:#fff;color:var(--ink)}
+.cons.need{outline:2px solid var(--red);outline-offset:4px}
+.cons.dk.need{outline-color:#fff}
+.rx-lock.locked{opacity:.45}
+.rx-lock.locked *{cursor:not-allowed}
+.rx-tip{font-size:12.5px;color:#d8cfce;margin:6px 0 10px}
+.cons.dk.cons-opt{margin:10px 0 0}
+[data-agebox] [hidden]{display:none!important}

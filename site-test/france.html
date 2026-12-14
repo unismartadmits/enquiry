@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Study in France | UniSmart Admits</title>
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=eb250e8f">
-<link rel="stylesheet" href="assets/edw.css?v=edfbf36b">
+<link rel="stylesheet" href="assets/edw.css?v=25a2102a">
 </head>
 <body>
 <header class="top">
@@ -112,12 +112,18 @@
   <h3 id="ls-h">Where should we WhatsApp it?</h3><p id="ls-p"></p>
   <form id="ls-f" novalidate>
     <div class="ls-when" id="ls-when" hidden><div class="lw-days" id="lw-days" role="tablist" aria-label="Day"></div><div class="lw-times" id="lw-times"></div></div>
-    <div class="cons">
-        <p class="cons-n">We use your number only to call or WhatsApp you about studying abroad. You can withdraw any time. <a href="privacy.html#website">Privacy notice</a> · <a href="remove-my-details.html">Remove my details</a></p>
-        <label><input type="checkbox" name="c-call"> I agree UniSmart Admits may call or WhatsApp me about this enquiry.</label>
-        <label><input type="checkbox" name="c-age"> I am 18 or older, or my parent or guardian agrees.</label>
+    <div class="cons ag" data-agebox>
+        <p class="cons-n">We use these numbers only to call or WhatsApp about studying abroad. You can withdraw any time. <a href="privacy.html#website">Privacy notice</a> · <a href="remove-my-details.html">Remove my details</a></p>
+        <div class="ag-q"><span>Is the student 18 or older?</span><div class="ag-seg" role="radiogroup"><button type="button" role="radio" aria-checked="false" data-age="18+">Yes, 18 or older</button><button type="button" role="radio" aria-checked="false" data-age="Under 18">No, under 18</button></div></div>
+        <label class="ag-self" hidden><input type="checkbox" name="c-call"> I agree UniSmart Admits may call or WhatsApp me about studying abroad, even if I don't finish this form. I'm 18 or older. I can withdraw anytime.</label>
+        <div class="ag-par" hidden>
+          <p class="ag-pn">Students under 18 need a parent or guardian's OK. Please fill this in with them.</p>
+          <label class="ag-f">Parent / guardian name<input name="p-name" autocomplete="off" maxlength="80" placeholder="Parent's full name"></label>
+          <label class="ag-f">Parent / guardian mobile<input name="p-phone" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="10-digit mobile number"></label>
+          <label><input type="checkbox" name="c-par"> I am this student's parent or guardian. I agree UniSmart Admits may call or WhatsApp me and my child about studying abroad, even if this form isn't finished. I can withdraw anytime.</label>
+        </div>
       </div>
-    <label class="ls-phl">WhatsApp number<input id="ls-ph" inputmode="numeric" autocomplete="tel-national" placeholder="Tick both boxes above first" readonly aria-describedby="ls-max"></label>
+    <label class="ls-phl">WhatsApp number<input id="ls-ph" inputmode="numeric" autocomplete="tel-national" placeholder="Answer the age question first" readonly aria-describedby="ls-max"></label>
     <p class="ls-max" id="ls-max" aria-live="assertive" hidden>10 digits done ✓ That is the full number.</p>
     <p class="ls-st" id="ls-st" aria-live="polite" hidden></p>
     <label>Your name (optional)<input id="ls-nm" autocomplete="name"></label>
@@ -133,6 +139,6 @@
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/site.js?v=1b635ac9"></script>
 <script src="assets/edw.js?v=ccd77adb"></script>
-<script>window.US_LEAD_URL='https://script.google.com/macros/s/AKfycbyAn6Qen6Fv8gFO_hShxO6vNw-QiLlLMx7Of1HcnGBABBVheT2uyEynhe9NlkbEso6Jog/exec';</script><script src="assets/leads.js?v=c8248437"></script>
+<script>window.US_LEAD_URL='https://script.google.com/macros/s/AKfycbyAn6Qen6Fv8gFO_hShxO6vNw-QiLlLMx7Of1HcnGBABBVheT2uyEynhe9NlkbEso6Jog/exec';</script><script src="assets/leads.js?v=d9218a96"></script>
 </body>
 </html>

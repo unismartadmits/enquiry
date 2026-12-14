@@ -5,7 +5,7 @@
 {
   const WA_NO = '918108772314';
   const LEAD_URL = window.US_LEAD_URL || '';
-  const CONSENT_VERSION = 'web-v1 (9 Dec 2026)';
+  const CONSENT_VERSION = 'web-v2 (14 Dec 2026)'; // v2: age question first; under 18 needs a parent/guardian's name, mobile and tick
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const wa = t => `https://wa.me/${WA_NO}?text=${encodeURIComponent(t)}`;
   const $ = id => document.getElementById(id);
@@ -76,15 +76,46 @@
   // ---------- consent, shared by every number field ----------
   const ls = $('ls');
   let pending = null;
+  // ---------- age question first (DPDP s.9): 18+ ticks their own box; under 18 needs a parent or guardian ----------
+  const istNow = () => new Date().toLocaleString('en-IN', {timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' IST';
+  const pTen = v => String(v || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '').slice(0, 10);
+  const ageBits = root => { const b = root.querySelector('[data-agebox]'); return b && {b, age: b.dataset.age || '', self: b.querySelector('[name=c-call]'), par: b.querySelector('[name=c-par]'), pn: b.querySelector('[name=p-name]'), pp: b.querySelector('[name=p-phone]')}; };
+  const ageEvt = b => b.dispatchEvent(new Event('agechange', {bubbles: true}));
+  document.querySelectorAll('[data-agebox]').forEach(b => {
+    const self = b.querySelector('[name=c-call]'), par = b.querySelector('[name=c-par]'), pp = b.querySelector('[name=p-phone]'), pn = b.querySelector('[name=p-name]');
+    self.checked = false; par.checked = false; // consent is always given fresh on this visit
+    b.querySelector('.ag-seg').addEventListener('click', e => {
+      const x = e.target.closest('button[data-age]'); if (!x) return;
+      b.dataset.age = x.dataset.age;
+      b.querySelectorAll('.ag-seg button').forEach(y => { y.classList.toggle('on', y === x); y.setAttribute('aria-checked', y === x ? 'true' : 'false'); });
+      b.querySelector('.ag-self').hidden = x.dataset.age !== '18+'; b.querySelector('.ag-par').hidden = x.dataset.age !== 'Under 18';
+      b.classList.remove('need'); ageEvt(b);
+    });
+    self.addEventListener('change', () => { b.dataset.selfAt = self.checked ? istNow() : ''; ageEvt(b); });
+    par.addEventListener('change', () => { b.dataset.parAt = par.checked ? istNow() : ''; ageEvt(b); });
+    pp.addEventListener('input', () => { pp.value = pTen(pp.value); ageEvt(b); });
+    pn.addEventListener('input', () => ageEvt(b));
+  });
   const consentOk = root => {
-    const c1 = root.querySelector('[name=c-call]'), c2 = root.querySelector('[name=c-age]'), c3 = root.querySelector('[name=c-upd]');
-    if (!c1.checked) return {err: 'Please tick the first box so we can call or WhatsApp you.'};
-    if (!c2.checked) return {err: 'Please confirm you are 18 or older, or that a parent or guardian agrees.'};
-    return {consent: true, age: true, updates: !!(c3 && c3.checked), consentVersion: CONSENT_VERSION, consentTime: new Date().toString()};
+    const a = ageBits(root), upd = root.querySelector('[name=c-upd]');
+    if (!a || !a.age) return {err: 'Please answer the first question: is the student 18 or older?', step: 'age'};
+    const base = {consent: true, age: true, ageGroup: a.age, updates: !!(upd && upd.checked), consentVersion: CONSENT_VERSION};
+    if (a.age === '18+') {
+      if (!a.self.checked) return {err: 'Please tick the box so we can call or WhatsApp you.', step: 'self'};
+      return {...base, consentTime: a.b.dataset.selfAt || istNow()};
+    }
+    if (!a.pn.value.trim()) return {err: "Please add the parent or guardian's name.", step: 'pname'};
+    if (!/^[6-9]\d{9}$/.test(pTen(a.pp.value))) return {err: "Please add the parent or guardian's 10-digit mobile number.", step: 'pphone'};
+    if (!a.par.checked) return {err: 'The parent or guardian needs to tick their box.', step: 'par'};
+    const at = a.b.dataset.parAt || istNow();
+    return {...base, consentTime: at, parentName: a.pn.value.trim().slice(0, 80), parentPhone: pTen(a.pp.value), parentConsent: true, parentConsentTime: at};
   };
-  window.usSend = lead => post({action: lead.kind, ref: 'S-' + Date.now().toString(36).slice(-5).toUpperCase(), phone: lead.phone, name: lead.name || '', told: lead.note, interest: lead.interest || '', section: lead.section || topic, ...lead.consent});
+  const minorNote = c => c && c.ageGroup === 'Under 18' ? `Under 18: call the parent first (${c.parentName}, ${c.parentPhone}). ` : '';
+  const tipFor = c => ({age: 'Answer the age question at the top to start', self: 'Tick the box at the top to start', pname: "Add the parent or guardian's name and mobile, and tick their box to start", pphone: "Add the parent or guardian's name and mobile, and tick their box to start", par: "Add the parent or guardian's name and mobile, and tick their box to start"})[c.step] || '';
+  window.usSend = lead => post({action: lead.kind, ref: 'S-' + Date.now().toString(36).slice(-5).toUpperCase(), phone: lead.phone, name: lead.name || '', told: minorNote(lead.consent) + (lead.note || ''), interest: lead.interest || '', section: lead.section || topic, ...lead.consent});
   const finish = (lead, res) => {
     $('ls-f').hidden = true; $('ls-done').hidden = false;
+    if (lead.consent && lead.consent.ageGroup === 'Under 18') lead = {...lead, doneText: lead.doneText.replace(/will call you/, 'will call your parent or guardian first, then you,')};
     $('ls-dt').textContent = res === 'demo' ? `Demo: on the live site this reaches the UniSmart team now. ${lead.doneText}` : res === 'failed' ? 'We could not send it just now. Please message us on WhatsApp.' : `Done. ${lead.doneText}`;
     $('ls-wa').dataset.topic = lead.section || topic; paintWa();
     if (pending && pending.onDone) pending.onDone(lead);
@@ -122,7 +153,7 @@
     const phone = $('ls-ph').value;
     if (digits(phone).length < 10) { st(''); return; }
     const c = consentOk($('ls-f'));
-    if (c.err) { st('Tick the two boxes above and we send your number to our team.'); return; }
+    if (c.err) { st(tipFor(c) + ', then your number goes to our team.'); return; }
     if (pending.when && !lwWin) { st('Last step: pick Morning, Afternoon or Evening above and your number goes to our team.'); $('lw-times').classList.add('shake'); setTimeout(() => $('lw-times').classList.remove('shake'), 500); $('ls-when').scrollIntoView({block: 'nearest', behavior: 'smooth'}); return; }
     sentNow = true;
     window.usSend(buildLead(c)).then(r => st(r === 'demo' ? 'Demo: on the live site your number reaches our team now.' : r === 'failed' ? 'Could not send. Please tap the button below or WhatsApp us.' : '✓ Sent to the UniSmart team. Tap the button below to confirm.', r !== 'failed'));
@@ -155,24 +186,27 @@
       ph.value = v; clearTimeout(tIn);
       if (v.length === 10) tryInstant(); else st('');
     });
-    const locked = () => { const f = $('ls-f'); return !(f.querySelector('[name=c-call]').checked && f.querySelector('[name=c-age]').checked); };
-    const nudge = () => { const c = $('ls-f').querySelector('.cons'); c.classList.add('shake', 'need'); setTimeout(() => c.classList.remove('shake'), 500); st('Tick both boxes above first, then type your number.'); };
+    const locked = () => !!consentOk($('ls-f')).err;
+    const nudge = () => { const c = $('ls-f').querySelector('[data-agebox]'); c.classList.add('shake', 'need'); setTimeout(() => c.classList.remove('shake'), 500); st(tipFor(consentOk($('ls-f'))) + ', then type your number.'); };
     ph.addEventListener('pointerdown', () => { if (ph.readOnly) nudge(); });
     ph.addEventListener('focus', () => { if (ph.readOnly) nudge(); });
     ph.addEventListener('keydown', e => { if (ph.readOnly && e.key.length === 1) nudge(); });
     lockPh = () => {
       const L = locked(); ph.readOnly = L; ph.closest('label').classList.toggle('locked', L);
-      ph.placeholder = L ? 'Tick both boxes above first' : '10-digit mobile number';
-      if (!L) { $('ls-f').querySelector('.cons').classList.remove('need'); if (/^Tick both/.test($('ls-st').textContent)) st(''); }
+      const minor = ($('ls-f').querySelector('[data-agebox]').dataset.age === 'Under 18');
+      ph.placeholder = L ? 'Answer the question above first' : minor ? "Student's 10-digit mobile" : '10-digit mobile number';
+      ph.closest('label').firstChild.textContent = minor ? "Student's WhatsApp number" : 'WhatsApp number';
+      if (!L) { $('ls-f').querySelector('[data-agebox]').classList.remove('need'); if (/^(Answer|Tick|Add)/.test($('ls-st').textContent)) st(''); }
       return L;
     };
-    $('ls-f').addEventListener('change', e => { if (e.target.type === 'checkbox' && e.target.name !== 'c-upd') { const was = ph.readOnly; if (!lockPh() && was && !ph.value) setTimeout(() => ph.focus(), 30); } if (e.target.type === 'checkbox') tryInstant(); });
+    $('ls-f').addEventListener('agechange', () => { const was = ph.readOnly; if (!lockPh() && was && !ph.value && document.activeElement?.name !== 'p-phone' && document.activeElement?.name !== 'p-name') setTimeout(() => ph.focus(), 30); tryInstant(); });
+    $('ls-f').addEventListener('change', e => { if (e.target.name === 'c-upd') tryInstant(); });
     window.usTry = tryInstant;
     $('ls-f').addEventListener('submit', e => {
       e.preventDefault();
       const phone = $('ls-ph').value, name = $('ls-nm').value.trim(), err = $('ls-e');
       if (pending.when && !lwWin) { showErr('Pick a time of day for our call (Morning, Afternoon or Evening).', $('lw-times')); return; }
-      const c = consentOk($('ls-f')); if (c.err) { showErr(c.err, $('ls-f').querySelector('.cons')); return; }
+      const c = consentOk($('ls-f')); if (c.err) { showErr(c.err, $('ls-f').querySelector('[data-agebox]')); return; }
       if (digits(phone).length !== 10) { showErr('Enter your 10-digit mobile number.', $('ls-ph')); $('ls-ph').focus(); return; }
       const lead = buildLead(c);
       if (sentNow) { finish(lead, LEAD_URL ? 'sent' : 'demo'); return; }
@@ -183,19 +217,23 @@
   // ---------- reach-out form: saves right here, same consent ----------
   const rf = $('enq');
   if (rf) {
-    const ph = $('q-phone');
+    const ph = $('q-phone'), qf = $('q-fields');
     ph.addEventListener('input', () => { ph.value = ten(ph.value); });
+    // every field stays locked until the age question and the right consent box are done
+    const qLock = () => { const c = consentOk(rf), L = !!c.err; qf.classList.toggle('locked', L); qf.querySelectorAll('input,select').forEach(x => { x.disabled = L; }); $('q-tip').textContent = L ? tipFor(c) : 'Your consent is saved with the date and time'; if (!L) $('q-err').hidden = true; };
+    rf.addEventListener('agechange', qLock); qLock();
+    qf.addEventListener('pointerdown', () => { if (qf.classList.contains('locked')) { const b = rf.querySelector('[data-agebox]'); b.classList.add('shake', 'need'); setTimeout(() => b.classList.remove('shake'), 500); } });
     rf.addEventListener('submit', e => {
       e.preventDefault(); const err = $('q-err');
-      if (digits(ph.value).length !== 10) { err.textContent = 'Enter your 10-digit mobile number.'; err.hidden = false; ph.focus(); return; }
       const c = consentOk(rf); if (c.err) { err.textContent = c.err; err.hidden = false; return; }
+      if (digits(ph.value).length !== 10) { err.textContent = c.ageGroup === 'Under 18' ? "Enter the student's 10-digit mobile number." : 'Enter your 10-digit mobile number.'; err.hidden = false; ph.focus(); return; }
       err.hidden = true;
       const v = id => $(id).value;
       const told = [v('q-course'), v('q-country'), [v('q-month'), v('q-year')].filter(Boolean).join(' ')].filter(Boolean).join(' · ') || 'Asked for a call back';
       const btn = rf.querySelector('button[type=submit]'); btn.disabled = true;
       window.usSend({kind: 'form', phone: ph.value, name: v('q-name').trim(), note: phoneFlag(ph.value) + told, interest: v('q-country'), section: 'reach-out form', consent: c}).then(r => {
         btn.hidden = true; const d = $('q-done'); d.hidden = false;
-        d.textContent = r === 'demo' ? 'Demo: on the live site this reaches the UniSmart team now. A counsellor will call you.' : r === 'failed' ? 'We could not send it just now. Please WhatsApp us on +91 81087 72314.' : 'Thank you. A UniSmart counsellor will call you soon.';
+        d.textContent = r === 'demo' ? 'Demo: on the live site this reaches the UniSmart team now. A counsellor will call you.' : r === 'failed' ? 'We could not send it just now. Please WhatsApp us on +91 81087 72314.' : (c.ageGroup === 'Under 18' ? 'Thank you. A UniSmart counsellor will call your parent or guardian soon.' : 'Thank you. A UniSmart counsellor will call you soon.');
       });
     });
   }
