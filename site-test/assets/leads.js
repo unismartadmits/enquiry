@@ -307,7 +307,7 @@
       const interest = [top, ...rest].map(x => x.c[0]).join(', ');
       fd.innerHTML = `<p class="fd-n">Your best match</p>${card(top)}
         ${rest.length ? `<div class="fd-more ${unlocked ? '' : 'lock'}"><p class="fd-n">${near ? `${rest.length} more ${rest.length === 1 ? 'country' : 'countries'} within or near your budget` : 'Closest options, above your budget'}</p><div class="fd-list">${rest.map(card).join('')}</div>
-        ${unlocked ? '' : `<div class="fd-gate"><p>See all ${rest.length + 1} matches and your document checklist</p><button class="btn btn-red" type="button" id="fd-unlock">WhatsApp me my full list</button></div>`}</div>` : ''}
+        ${unlocked ? '' : `<div class="fd-gate"><p>See all ${rest.length + 1} ${near ? 'matches' : 'options'} and your document checklist</p><button class="btn btn-red" type="button" id="fd-unlock">WhatsApp me my full list</button></div>`}</div>` : ''}
         ${unlocked ? `<p class="fd-tip"><a href="profile-check.html">Open your document checklist</a></p>` : ''}
         ${tips.length ? `<ul class="fd-tips">${tips.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
         <p class="fd-fine">Costs are rough yearly ranges for fees and living, as a guide only. A counsellor will confirm them for your course.</p>
