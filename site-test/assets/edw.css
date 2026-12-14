@@ -598,3 +598,4 @@ input,select,textarea{color:var(--ink);background-color:#fff}
 .rx-tip{font-size:12.5px;color:#d8cfce;margin:6px 0 10px}
 .cons.dk.cons-opt{margin:10px 0 0}
 [data-agebox] [hidden]{display:none!important}
+.ag-msg{display:block;color:var(--red);font-size:13px;font-weight:600;margin:-2px 0 2px}.cons.dk .ag-msg{color:#ffb3b5}

@@ -93,7 +93,8 @@
     });
     self.addEventListener('change', () => { b.dataset.selfAt = self.checked ? istNow() : ''; ageEvt(b); });
     par.addEventListener('change', () => { b.dataset.parAt = par.checked ? istNow() : ''; ageEvt(b); });
-    pp.addEventListener('input', () => { pp.value = pTen(pp.value); ageEvt(b); });
+    const ppMsg = document.createElement('small'); ppMsg.className = 'ag-msg'; ppMsg.hidden = true; pp.closest('label').after(ppMsg);
+    pp.addEventListener('input', () => { pp.value = pTen(pp.value); const bad = pp.value.length === 10 && !/^[6-9]/.test(pp.value); ppMsg.hidden = !bad; ppMsg.textContent = bad ? 'This does not look like an Indian mobile number. It should start with 6, 7, 8 or 9.' : ''; ageEvt(b); });
     pn.addEventListener('input', () => ageEvt(b));
   });
   const consentOk = root => {
