@@ -159,6 +159,20 @@
     $('ppmsg').innerHTML = c.length === 10 && !/^[6-9]/.test(c) ? '<span class="err">Please enter a valid Indian mobile number.</span>' : '';
     gate();
   });
+  /* Send to my parent on WhatsApp (pl-v1, 14 Dec 2026): opens the student's WhatsApp to the parent with a confirm link */
+  var PWA_FOR = '', PWA_K = '';
+  function rid() { var a = new Uint8Array(14), t = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', o = ''; crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) o += t[a[i] % 56]; return o; }
+  function pwaSet() {
+    var c = pphone(), ok = /^[6-9]\d{9}$/.test(c);
+    $('pwa').hidden = !ok; if (!ok) { $('pwan').textContent = ''; return; }
+    if (PWA_FOR !== c) { PWA_FOR = c; PWA_K = 'p.' + rid(); $('pwan').textContent = ''; }
+    $('pwa').href = 'https://wa.me/91' + c + '?text=' + encodeURIComponent("Hi, I'm enquiring with UniSmart Admits (study abroad counselling, Mumbai). Because I'm under 18, they need a parent's OK before they call. Please confirm with one tap: https://unismartadmits.github.io/enquiry/parent/?k=" + PWA_K);
+  }
+  $('pphone').addEventListener('input', pwaSet);
+  $('pwa').addEventListener('click', function () {
+    if (EXEC) try { fetch(EXEC, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ pc: 1, op: 'mk', k: PWA_K, pphone: pphone(), pname: $('pname').value.trim(), child: $('name').value.trim(), src: 'enquiry form', when: '' }) }).catch(function () {}); } catch (e) {}
+    $('pwan').textContent = 'Sent it? Your parent can confirm from that link. Carry on with this form.';
+  });
 
   /* tapping the locked fields points them to the step they still need */
   $('lockw').addEventListener('click', function () {

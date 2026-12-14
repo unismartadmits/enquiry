@@ -95,6 +95,21 @@
     par.addEventListener('change', () => { b.dataset.parAt = par.checked ? istNow() : ''; ageEvt(b); });
     const ppMsg = document.createElement('small'); ppMsg.className = 'ag-msg'; ppMsg.hidden = true; pp.closest('label').after(ppMsg);
     pp.addEventListener('input', () => { pp.value = pTen(pp.value); const bad = pp.value.length === 10 && !/^[6-9]/.test(pp.value); ppMsg.hidden = !bad; ppMsg.textContent = bad ? 'This does not look like an Indian mobile number. It should start with 6, 7, 8 or 9.' : ''; ageEvt(b); });
+    /* Send to my parent on WhatsApp (pl-v1, 14 Dec 2026): opens the student's WhatsApp to the parent with a confirm link */
+    const pwa = document.createElement('a'); pwa.className = 'pwa'; pwa.target = '_blank'; pwa.rel = 'noopener'; pwa.hidden = true; pwa.textContent = '📲 Send to my parent on WhatsApp';
+    const pwaN = document.createElement('small'); pwaN.className = 'pwa-n'; pwaN.hidden = true;
+    ppMsg.after(pwa, pwaN); let pwaFor = '', pwaK = '';
+    const rid = () => { const a = new Uint8Array(14); crypto.getRandomValues(a); return Array.from(a, x => 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'[x % 56]).join(''); };
+    const pwaSet = () => { const ok = /^[6-9]\d{9}$/.test(pp.value); pwa.hidden = !ok; if (!ok) { pwaN.hidden = true; return; }
+      if (pwaFor !== pp.value) { pwaFor = pp.value; pwaK = 'p.' + rid(); pwaN.hidden = true; }
+      pwa.href = 'https://wa.me/91' + pp.value + '?text=' + encodeURIComponent("Hi, I'm enquiring with UniSmart Admits (study abroad counselling, Mumbai). Because I'm under 18, they need a parent's OK before they call. Please confirm with one tap: https://unismartadmits.github.io/enquiry/parent/?k=" + pwaK); };
+    pp.addEventListener('input', pwaSet);
+    pwa.addEventListener('click', () => {
+      const f = b.closest('form') || document, nm = f.querySelector('#ls-nm, #q-name');
+      let when = ''; try { if (b.closest('#ls') && typeof whenText === 'function') when = whenText(); } catch (e) {}
+      if (LEAD_URL) fetch(LEAD_URL, {method: 'POST', mode: 'no-cors', keepalive: true, headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({pc: 1, op: 'mk', k: pwaK, pphone: pp.value, pname: pn.value.trim(), child: nm ? nm.value.trim() : '', src: 'website · ' + (b.closest('#ls') ? 'book a call' : 'homepage form'), when})}).catch(() => {});
+      pwaN.textContent = 'Sent it? Your parent can confirm from that link. Carry on with this form.'; pwaN.hidden = false;
+    });
     pn.addEventListener('input', () => ageEvt(b));
   });
   const consentOk = root => {

@@ -599,3 +599,6 @@ input,select,textarea{color:var(--ink);background-color:#fff}
 .cons.dk.cons-opt{margin:10px 0 0}
 [data-agebox] [hidden]{display:none!important}
 .ag-msg{display:block;color:var(--red);font-size:13px;font-weight:600;margin:-2px 0 2px}.cons.dk .ag-msg{color:#ffb3b5}
+
+/* parent WhatsApp button (14 Dec) */
+.pwa{display:inline-flex;align-items:center;gap:6px;margin:2px 0 6px;padding:9px 14px;border-radius:999px;background:#25d366;color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}.pwa:hover{background:#1ebe5a}.pwa-n{display:block;font-size:13px;color:#2e7d32;font-weight:600;margin:0 0 4px}.cons.dk .pwa-n{color:#9be7a8}[data-agebox] .pwa[hidden],[data-agebox] .pwa-n[hidden]{display:none!important}
