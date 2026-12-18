@@ -602,3 +602,18 @@ input,select,textarea{color:var(--ink);background-color:#fff}
 
 /* parent WhatsApp button (14 Dec) */
 .pwa{display:inline-flex;align-items:center;gap:6px;margin:2px 0 6px;padding:9px 14px;border-radius:999px;background:#25d366;color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}.pwa:hover{background:#1ebe5a}.pwa-n{display:block;font-size:13px;color:#2e7d32;font-weight:600;margin:0 0 4px}.cons.dk .pwa-n{color:#9be7a8}[data-agebox] .pwa[hidden],[data-agebox] .pwa-n[hidden]{display:none!important}
+
+/* v5.6 header share fan-out + footer contact icons (18 Dec) */
+.top .cn{position:relative;width:44px;height:44px;flex:none;margin:0 64px 0 8px}
+.top .cb{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;border:1.5px solid #d9cfcf;background:#fff;color:var(--red);display:grid;place-items:center;cursor:pointer;transition:.25s}
+.top .cb:focus-visible{outline:3px solid var(--red);outline-offset:3px}.top .cb svg{width:22px;height:22px}
+.top .cn.on .cb{background:var(--red);color:#fff;border-color:var(--red)}
+.top .cn .f{position:absolute;left:5px;top:5px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.22);opacity:0;pointer-events:none;transform:scale(.3);transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.top .cn .f svg{width:18px;height:18px}.top .cn .fb{background:#1877F2}.top .cn .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}.top .cn .li{background:#0A66C2}
+.top .cn.on .f{opacity:1;pointer-events:auto}.top .cn.on .fb{transform:translate(29px,-22px)}.top .cn.on .ig{transform:translate(58px,0);transition-delay:.14s}.top .cn.on .li{transform:translate(29px,22px);transition-delay:.28s}
+.top .wa-top{margin-left:8px}
+@media(max-width:1180px){.top .wa-top{margin-left:auto!important}.top .cn{margin-right:60px}}
+@media(max-width:600px){.top .cn{width:40px;height:40px;margin:0 56px 0 6px}.top .cb{width:40px;height:40px}.top .cn .f{left:3px;top:3px}.top .cn.on .fb{transform:translate(26px,-20px)}.top .cn.on .ig{transform:translate(52px,0)}.top .cn.on .li{transform:translate(26px,20px)}}
+footer.ft a.fc{display:flex;align-items:center;gap:10px}footer.ft a.fc svg{width:17px;height:17px;flex:none;color:var(--red)}
+@media(max-width:860px){.ft-cols .ft-ct{grid-column:1/-1}}
+footer.ft a.fc{overflow-wrap:anywhere}

@@ -145,3 +145,12 @@
     toast.querySelector('.toast-x').addEventListener('click', () => { off = true; toast.hidden = true; clearTimeout(tt); try { sessionStorage.setItem('us-toast', 'off'); } catch (e) {} });
   }
 }
+
+/* v5.6 header share fan-out: hover on laptop, tap on phone */
+(function(){document.querySelectorAll('.top .cn').forEach(function(c){var b=c.querySelector('.cb');
+function set(on){c.classList.toggle('on',on);b.setAttribute('aria-expanded',on?'true':'false')}
+var hov=matchMedia('(hover:hover)').matches;
+if(hov){c.addEventListener('mouseenter',function(){set(true)});c.addEventListener('mouseleave',function(){set(false)})}
+b.addEventListener('click',function(e){e.stopPropagation();set(!c.classList.contains('on'))});
+document.addEventListener('click',function(e){if(!c.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})})();
