@@ -15,7 +15,7 @@ window.setSpin=(th,vel)=>{if(!sp)return;sp.style.transform=`rotate(${th}deg)`;co
 // load spin: fast then friction; ends exactly at 720deg so layout is tidy
 const k=1/(1-Math.exp(-SPIN/TAU));
 window.spinAt=t=>{if(t>=SPIN)return[TURNS,0];return[TURNS*k*(1-Math.exp(-t/TAU)),TURNS*k*Math.exp(-t/TAU)/TAU*1000]};
-let force=null,forceAt=0;
+let force=null,forceAt=0,REST=TURNS;
 window.turns=(t,vis)=>{let kk=ORDER[Math.floor(t/TURN)%ORDER.length],loc=t%TURN;
  if(force!==null){loc=t-forceAt;kk=force;if(loc>=TURN)force=null}
  vis.forEach((g,i)=>{const on=t>=0&&(i%4)===kk;let p=0;
@@ -25,21 +25,25 @@ window.turns=(t,vis)=>{let kk=ORDER[Math.floor(t/TURN)%ORDER.length],loc=t%TURN;
   g.box.style.zIndex=p?3:'';g.u.classList.toggle('now',p>.3);
   const tt=on&&loc>=UP&&loc<UP+PLAY?loc-UP:POSE; g.an.forEach(a=>a.currentTime=tt)})};
 window.stepTo=t=>{const vis=groups.filter(g=>g.u.offsetParent);const ph=vis.length&&vis[0].u.classList.contains('node');
- if(ph){const [th,v]=spinAt(t);setSpin(th,v);turns(t-SPIN-300,vis)}else turns(t,vis)};
+ if(ph){const [th,v]=spinAt(t);setSpin(t>=SPIN?REST:th,t>=SPIN?0:v);turns(t-SPIN-300,vis)}else turns(t,vis)};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){groups.forEach(g=>g.an.forEach(a=>a.currentTime=POSE));return}
 let st=null,live=true,now0=0,seen=false,vis=false;const secEl=document.getElementById('routes');
-if(secEl&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)seen=true}),{threshold:.25}).observe(secEl)}else{seen=vis=true}
+if(secEl&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)seen=true}),{threshold:.15}).observe(secEl)}else{seen=vis=true}
 groups.forEach((g,i)=>{const go=()=>{if(force===i%4)return;force=i%4;forceAt=now0};g.u.addEventListener('mouseenter',go);g.u.addEventListener('click',go)});
 /* playable: flick the spinner, it coasts and settles back to its tidy position */
 let flick=null;const box=document.querySelector('.sr .spin');
-if(box){let last=null,base=TURNS;const angOf=e=>{const r=box.getBoundingClientRect();return Math.atan2(e.clientY-r.top-215,e.clientX-r.left-179)*180/Math.PI};
- box.addEventListener('pointerdown',e=>{last={a:angOf(e),t:performance.now(),v:0,th:flick?flick.th:base};box.setPointerCapture(e.pointerId)});
- box.addEventListener('pointermove',e=>{if(!last)return;const a=angOf(e),now=performance.now();let d=a-last.a;if(d>180)d-=360;if(d<-180)d+=360;last.v=d/Math.max(now-last.t,1)*1000;last.th+=d;last.a=a;last.t=now;flick={th:last.th,v:0,drag:true};setSpin(last.th,0)});
- box.addEventListener('pointerup',()=>{if(!last)return;flick={th:last.th,v:Math.max(-900,Math.min(900,last.v)),drag:false};last=null})}
+if(box){let last=null,drag=false,sx=0,sy=0,base=TURNS,eat=false;const angOf=e=>{const r=box.getBoundingClientRect();return Math.atan2(e.clientY-r.top-215,e.clientX-r.left-179)*180/Math.PI};
+ box.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;drag=false;last={a:angOf(e),t:performance.now(),v:0,th:flick?flick.th:REST,id:e.pointerId}});
+ box.addEventListener('pointermove',e=>{if(!last)return;
+  if(!drag){if(Math.hypot(e.clientX-sx,e.clientY-sy)<8)return;drag=true;try{box.setPointerCapture(last.id)}catch(_){}}
+  const a=angOf(e),now=performance.now();let d=a-last.a;if(d>180)d-=360;if(d<-180)d+=360;const dt=Math.max(now-last.t,1);last.v=last.v*.4+(d/dt*1000)*.6;last.th+=d;last.a=a;last.t=now;flick={th:last.th,v:0,drag:true};setSpin(last.th,0)});
+ const end=()=>{if(!last)return;if(drag){flick={th:last.th,v:Math.max(-900,Math.min(900,last.v)),drag:false};eat=true;setTimeout(()=>eat=false,350)}last=null;drag=false};
+ box.addEventListener('pointerup',end);box.addEventListener('pointercancel',()=>{if(drag)end();else last=null});
+ box.addEventListener('click',e=>{if(eat){e.preventDefault();e.stopPropagation()}},true)}
 let prev=null;
 function loop(ts){if(!seen||!vis){prev=null;if(st!==null)st+=0;requestAnimationFrame(loop);return}if(st===null)st=ts;now0=ts-st;const dt=prev===null?0:(ts-prev)/1000;prev=ts;
  if(live){if(flick&&!flick.drag){flick.th+=flick.v*dt;flick.v*=Math.pow(.08,dt);
-   if(Math.abs(flick.v)<40){const tgt=Math.round(flick.th/120)*120;flick.th+=(tgt-flick.th)*Math.min(1,dt*6);if(Math.abs(tgt-flick.th)<.3){flick.th=tgt;setSpin(tgt,0);flick=null}}
+   if(Math.abs(flick.v)<40){const tgt=Math.round(flick.th/120)*120;flick.th+=(tgt-flick.th)*Math.min(1,dt*6);if(Math.abs(tgt-flick.th)<.3){flick.th=tgt;REST=tgt;setSpin(tgt,0);flick=null}}
    if(flick)setSpin(flick.th,flick.v)}
   if(flick){const vis=groups.filter(g=>g.u.offsetParent);turns(-1,vis)}else stepTo(now0)}
  requestAnimationFrame(loop)}requestAnimationFrame(loop);

@@ -94,3 +94,4 @@
 .sr .tapline{display:none}
 @media(max-width:600px){.sr .tapline{display:block}}
 .sr .card,.sr a.card{padding:0;transition:box-shadow .4s,border-color .4s}.sr .go{width:auto}.sr .card:hover{transform:none}
+.sr .spin{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.sr .spin img,.sr .spin svg{-webkit-user-drag:none}
