@@ -257,14 +257,6 @@
   </div>
 </section>
 
-<section class="band" id="courses" data-wa="trending courses">
-  <div class="wrap">
-    <div class="ctr" data-a><h2>Discover <b class="u">trending courses</b> worldwide</h2></div>
-    <div class="ptabs" role="tablist" id="ptabs"></div>
-    <div class="cgrid" id="cgrid"></div>
-    <div class="ctr"><a class="btn btn-ol" id="cmore" href="uk.html">View more</a></div>
-  </div>
-</section>
 
 <section class="band" id="tests" data-wa="test prep">
   <div class="wrap">
@@ -355,18 +347,6 @@
 
 <script>
 {
-  const C={UK:['MSc Business Analytics','MSc Finance','MSc Computer Science','MBA','Medicine (with UCAT)','LLM Law'],USA:['MS Computer Science','MS Data Science','MS Engineering Management','MBA',"Bachelor's in Computer Science","Bachelor's in Business"],Canada:['Computer Science','Engineering','Business and Management','Healthcare','Hospitality','Data Analytics'],Germany:['MS Mechanical Engineering','MS Automotive Engineering','MS Computer Science','MS Data Science','Management','Medicine'],Australia:['Information Technology','Engineering','Nursing','Accounting','Business','Data Science']};
-  const PAGE={UK:'uk',USA:'usa',Canada:'canada',Germany:'germany',Australia:'australia'};
-  const ICON=[/comput|data|inform|analyt/i,/engin|mechan|autom/i,/medic|nurs|health/i,/law|llm/i,/mba|business|manag|financ|account/i,/hospit/i];
-  const SVG=['<rect x="8" y="12" width="48" height="32" rx="4"/><path d="M4 50h56M26 22l-6 6 6 6m12-12 6 6-6 6"/>','<circle cx="32" cy="32" r="9"/><path d="M32 8v8m0 32v8M8 32h8m32 0h8M15 15l6 6m22 22 6 6m0-34-6 6M21 43l-6 6"/>','<path d="M26 8h12v18h18v12H38v18H26V38H8V26h18z"/>','<path d="M32 8v48M14 56h36M10 18h44M18 18 10 38h16zm28 0-8 20h16z"/>','<path d="M8 52h48M14 52V34m12 18V24m12 28V30m12 22V14"/>','<path d="M10 44h44M14 44a18 18 0 0 1 36 0M32 22v4M8 50h48"/>'];
-  const tabs=document.getElementById('ptabs'),grid=document.getElementById('cgrid'),more=document.getElementById('cmore');
-  const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-  const show=k=>{[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
-    grid.innerHTML=C[k].map(c=>{const i=Math.max(0,ICON.findIndex(r=>r.test(c)));return `<a class="ccard" href="${PAGE[k]}.html"><div class="cimg t${i}"><svg viewBox="0 0 64 64">${SVG[i]}</svg></div><h3>${esc(c)}</h3></a>`}).join('');
-    more.href=PAGE[k]+'.html';more.textContent='Study in '+(k==='UK'||k==='USA'?'the '+k:k)};
-  tabs.innerHTML=Object.keys(C).map(k=>`<button role="tab" data-k="${k}">Courses in ${k==='UK'||k==='USA'?'the '+k:k}</button>`).join('');
-  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});show('UK');
-
   const m=document.getElementById('vmod'),v=document.getElementById('vplay');
   document.querySelectorAll('[data-video]').forEach(b=>b.addEventListener('click',()=>{v.src=b.dataset.video;m.hidden=false;v.play().catch(()=>{})}));
   const close=()=>{v.pause();v.removeAttribute('src');m.hidden=true};
