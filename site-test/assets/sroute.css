@@ -95,3 +95,6 @@
 @media(max-width:600px){.sr .tapline{display:block}}
 .sr .card,.sr a.card{padding:0;transition:box-shadow .4s,border-color .4s}.sr .go{width:auto}.sr .card:hover{transform:none}
 .sr .spin{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.sr .spin img,.sr .spin svg{-webkit-user-drag:none}
+/* v5.8: centre hub sat 32px low because the site-wide .ctr class added margins */
+.sr .spin .node.ctr{margin:0;display:block;gap:0;max-width:none}
+.sr .spin .node.ctr .ic{margin:0}
