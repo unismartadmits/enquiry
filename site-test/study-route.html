@@ -133,7 +133,7 @@ function detail(i){var s=D.s[i];if(!s){go('country');return}
  var other=D.s.filter(function(x){return x!==s&&x[1]!==s[1]&&x[2][k0]!=null}).sort(function(a,b){return Math.abs(n(a[2][k0])-r0)-Math.abs(n(b[2][k0])-r0)}).slice(0,4);
  var F=(window.SCHOOL_FACTS||{})[s[0]];
  var h='<a class="back" href="#'+(st.tab||'country')+'">‹ Back to results</a>';
- h+='<div class="hero"><div class="fl">'+FL[s[1]]+'</div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+' · ranked in '+Object.keys(s[2]).length+' QS 2027 business list'+(Object.keys(s[2]).length>1?'s':'')+'</p><a class="more" href="'+PG[s[1]]+'.html">Costs, intakes and visa for '+esc(s[1])+' →</a></div>';
+ h+='<div class="hero"><div class="fl">'+FL[s[1]]+'</div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+' · ranked in '+Object.keys(s[2]).length+' QS 2027 business list'+(Object.keys(s[2]).length>1?'s':'')+'</p><a class="more" href="'+PG[s[1]]+'.html">Country guide: studying in '+esc(s[1])+' (not specific to this school) →</a></div>';
  h+='<h4 class="dh">QS 2027 ranks</h4><div class="tw"><table class="rt"><thead><tr><th>List</th><th>2027</th><th>2026</th><th>Change</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
  h+='<h4 class="dh">Fees, intakes and entry needs</h4>';
  if(F){h+='<div class="facts">'+F.items.map(function(f){return '<div><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b></div>'}).join('')+'</div><p class="note" style="margin-top:8px">From the school\'s official website, checked '+esc(F.checked)+'. <a href="'+esc(F.src)+'" target="_blank" rel="noopener">Source</a>. Fees and deadlines change every year: confirm with your counsellor.</p>'}
@@ -151,7 +151,7 @@ function draw(more){var h='';
  if(st.tab==='country'){
   var arr=D.s.filter(function(s){return s[1]===st.c}).sort(function(a,b){return best(a)-best(b)});
   h=chips(D.countries.map(function(c){return{v:c,t:FL[c]+' '+c}}),st.c,'c');
-  h+='<div class="hero"><div class="fl">'+FL[st.c]+'</div><h3>Business schools in '+esc(st.c)+'</h3><p>'+arr.length+' ranked by QS in 2027 for an MBA or a business master\'s.</p><a class="more" href="'+PG[st.c]+'.html">Costs, intakes and visa for '+esc(st.c)+' →</a></div>';
+  h+='<div class="hero"><div class="fl">'+FL[st.c]+'</div><h3>Business schools in '+esc(st.c)+'</h3><p>'+arr.length+' ranked by QS in 2027 for an MBA or a business master\'s.</p><a class="more" href="'+PG[st.c]+'.html">Country guide: costs, intakes and visa in '+esc(st.c)+' →</a></div>';
   h+=list(arr,function(s){return row(s)},more||8);
  }else if(st.tab==='university'){
   h='<input class="srch" id="sr-q" type="search" placeholder="Type a school, e.g. Oxford, INSEAD, Rotman" value="'+esc(st.q)+'" aria-label="Search a university">';
