@@ -21,7 +21,8 @@
 
   // fade-up on scroll (AOS-style); content stays visible if this never runs
   const els = [...document.querySelectorAll('[data-a]')];
-  if (!reduce && 'IntersectionObserver' in window && els.length) {
+  const small = matchMedia('(max-width: 900px)').matches;
+  if (!reduce && !small && 'IntersectionObserver' in window && els.length) {
     root.classList.add('js-a');
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {rootMargin: '0px 0px -10% 0px'});
     els.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); else { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); } });
@@ -81,15 +82,15 @@
       const items = [...sc.children];
       const dist = () => Math.max(0, sc.scrollWidth - sc.clientWidth);
       if (dist() < 40) return;
-      sc.classList.add('pinned-rail'); sc.scrollLeft = 0;
+      sc.classList.add('pinned-rail'); sc.scrollLeft = 0; sec._unrail = () => sc.classList.remove('pinned-rail');
       pinned.push(sec);
       gsap.to(items, {x: () => -dist(), ease: 'none', scrollTrigger: {trigger: sec, start: () => 'top top+=' + hdr(), end: () => '+=' + Math.max(innerHeight * .8, dist() * 1.15), pin: true, refreshPriority: -order(sec), scrub: .6, invalidateOnRefresh: true, anticipatePin: 1,
         snap: items.length > 1 ? {snapTo: 1 / (items.length - 1), duration: {min: .2, max: .5}, ease: 'power1.inOut', delay: .05} : false}});
     };
-    document.querySelectorAll('[data-pin]').forEach(rail);
+    mm.add('(min-width: 901px)', () => { document.querySelectorAll('[data-pin]').forEach(rail); return () => document.querySelectorAll('[data-pin]').forEach(s => s._unrail && s._unrail()); });
     // 2) 4 steps: cards slide up and stack, one per scroll
     const st = document.getElementById('journey'), cardsBox = st && st.querySelector('.stk-cards');
-    if (cardsBox) {
+    if (cardsBox) mm.add('(min-width: 901px)', () => {
       const cards = [...cardsBox.children];
       settle(st); st.classList.add('stk-pinned'); pinned.push(st);
       const size = () => { cardsBox.style.height = Math.max(...cards.map(c => c.offsetHeight)) + 'px'; };
@@ -99,7 +100,8 @@
       cards.forEach((c, i) => { if (!i) return;
         tl.fromTo(c, {yPercent: 115, opacity: 0}, {yPercent: 0, opacity: 1, ease: 'power2.out', duration: 1}, i - 1)
           .to(cards[i - 1], {scale: .94, opacity: .45, duration: 1}, i - 1); });
-    }
+      return () => { st.classList.remove('stk-pinned'); cardsBox.style.height = ''; };
+    });
     // 3) card groups: next-step cards on every inner page, Inside UniSmart gallery
     document.querySelectorAll('[data-cards]').forEach(sec => {
       const box = document.getElementById(sec.dataset.cards); if (!box) return;
@@ -113,15 +115,15 @@
       mm.add('(max-width: 900px)', () => {
         if (sec.dataset.cards !== 'nx') return;
         // phone: the next-step cards become a sideways rail, pinned like the photo rails
-        box.classList.add('nx-rail'); sec.dataset.pin = 'nx'; rail(sec);
-        return () => { box.classList.remove('nx-rail'); delete sec.dataset.pin; };
+        box.classList.add('nx-rail');
+        return () => box.classList.remove('nx-rail');
       });
     });
     // sideways swipe on a pinned sideways section scrolls the page, so the swipe drives the motion in its own direction
     let sx = 0, sy = 0, sideways = null;
     addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; sideways = null; }, {passive: true});
     addEventListener('touchmove', e => {
-      const sec = e.target.closest && e.target.closest('[data-pin]'); if (!sec) return;
+      const sec = e.target.closest && e.target.closest('[data-pin]'); if (!sec || !sec.querySelector('.pinned-rail')) return;
       const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
       if (sideways === null && Math.abs(dx) + Math.abs(dy) > 8) sideways = Math.abs(dx) > Math.abs(dy);
       if (!sideways) return;
@@ -141,7 +143,13 @@
     ];
     let i = 0, off = false; try { off = sessionStorage.getItem('us-toast') === 'off'; } catch (e) {}
     const show = () => { if (off) return; const [t, l, h] = msgs[i++ % msgs.length]; toast.querySelector('#toast-t').textContent = t; const a = toast.querySelector('#toast-a'); a.textContent = l; a.href = h; toast.hidden = false; toast.style.animation = 'none'; void toast.offsetWidth; toast.style.animation = ''; };
-    const tt = setTimeout(() => { show(); const iv = setInterval(() => { if (off) clearInterval(iv); else show(); }, 9000); }, 5000);
+    const nav = document.getElementById('nav'), menuOpen = () => nav && nav.classList.contains('open');
+    let tt;
+    if (small) {
+      try { if (sessionStorage.getItem('us-toast-seen')) off = true; } catch (e) {}
+      tt = setTimeout(() => { if (menuOpen()) return; show(); try { sessionStorage.setItem('us-toast-seen', '1'); } catch (e) {} setTimeout(() => { toast.hidden = true; }, 8000); }, 25000);
+    } else tt = setTimeout(() => { show(); const iv = setInterval(() => { if (off) clearInterval(iv); else if (!menuOpen()) show(); }, 9000); }, 5000);
+    if (nav) new MutationObserver(() => { if (menuOpen()) toast.hidden = true; }).observe(nav, {attributes: true, attributeFilter: ['class']});
     toast.querySelector('.toast-x').addEventListener('click', () => { off = true; toast.hidden = true; clearTimeout(tt); try { sessionStorage.setItem('us-toast', 'off'); } catch (e) {} });
   }
 }
