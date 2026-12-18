@@ -104,7 +104,7 @@
         <div class="st"><i>3</i><b>Apply + SOP, LORs</b></div>
         <div class="st"><i>4</i><b>Loan + visa</b></div>
       </div>
-      <div class="acts"><a class="b1" href="profile-check.html">Check if I'm ready</a><a class="b2" href="contact.html#call" data-call>Talk to a counsellor</a></div>
+      <div class="acts"><a class="b1" id="sr-ready" href="profile-check.html">Check if I'm ready</a><a class="b2" href="contact.html#call" data-call>Talk to a counsellor</a></div>
       <p class="note">Ranks: QS Global MBA Rankings 2027 and QS Business Masters Rankings 2027 by QS Quacquarelli Symonds, shown as QS publishes them, for UniSmart's 14 study countries. A rank is not an admission chance. These lists cover business schools; for engineering, computer science, medicine and other courses, <a href="contact.html#call" data-call>a counsellor shortlists for you</a>.</p>
     </div>
   </div>
@@ -140,6 +140,7 @@ function detail(i){var s=D.s[i];if(!s){go('country');return}
  else h+='<div class="ask"><p>This year\'s fees, intakes, English score and GMAT/GRE needs for '+esc(s[0])+' come straight from the school. Your counsellor checks them for your intake.</p><a class="b1" href="contact.html#call" data-call>Ask a counsellor for current fees</a></div>';
  if(same.length)h+='<h4 class="dh">More in '+esc(s[1])+'</h4>'+same.map(function(x){return row(x)}).join('');
  if(other.length)h+='<h4 class="dh">Similar for '+C[k0]+' in other countries</h4>'+other.map(function(x){return row(x,x[2][k0])}).join('');
+ ready(s[1],s[0]+' ('+C[k0]+'), '+s[1]);
  B.innerHTML=h;document.querySelectorAll('#sr [role=tab]').forEach(function(b){b.setAttribute('aria-selected','false')});
  document.getElementById('sr').scrollIntoView({behavior:'smooth',block:'start'})}
 function list(arr,fn,lim){var h='';arr.slice(0,lim).forEach(function(s){h+=fn(s)});
@@ -166,9 +167,12 @@ function draw(more){var h='';
   h='<div class="help"><div style="font-size:44px">🧭</div><h3>No idea yet? That is normal.</h3><p>Answer 5 quick questions about your marks, budget and course. We show the countries where you are most likely to get in, then a counsellor builds your shortlist.</p></div>';
   h+='<div class="acts"><a class="b1" href="index.html#finder">Start the 5 questions</a></div>';
  }
+ if(st.tab==='country')ready(st.c,'Business school in '+st.c);else if(st.tab==='course')ready(st.cc,C[st.k]+(st.cc?' in '+st.cc:''));else ready('','');
  B.innerHTML=h;
  document.querySelectorAll('#sr [role=tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===st.tab)});
 }
+var RT={'USA':'us-direct','UK':'uk-direct','Germany':'de-daad','Ireland':'ie-pg','Sweden':'se-pg'};
+function ready(country,label){var a=document.getElementById('sr-ready');if(!a)return;var q=[];if(country&&RT[country])q.push('route='+RT[country]);if(label)q.push('for='+encodeURIComponent(label));a.href='profile-check.html'+(q.length?'?'+q.join('&'):'')}
 function go(tab){st.tab=tab;draw();if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab)}
 document.getElementById('sr').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
  if(t.dataset.tab)go(t.dataset.tab);else if(t.dataset.c){st.c=t.dataset.c;draw()}else if(t.dataset.k){st.k=+t.dataset.k;draw()}else if(t.dataset.more){draw(9999)}});
