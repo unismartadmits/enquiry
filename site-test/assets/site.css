@@ -396,3 +396,8 @@ footer{background:#161012}
 @media(max-width:480px){.dgrid.rail{grid-auto-columns:78%}}
 .rail-nav{align-items:center;flex-wrap:wrap}
 .globe text{paint-order:stroke;stroke:#2a1d20;stroke-width:5px;stroke-linejoin:round}
+
+/* 21 Dec: smaller, tucked WhatsApp button on phones; hides over the footer */
+.wa-float{transition:opacity .25s,transform .25s}
+.wa-float.wa-off{opacity:0;transform:scale(.6);pointer-events:none}
+@media(max-width:900px){.wa-float{width:44px;height:44px;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 12px rgba(0,0,0,.2)}.wa-float svg{width:24px;height:24px}}

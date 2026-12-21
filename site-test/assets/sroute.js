@@ -35,7 +35,7 @@ let flick=null;const box=document.querySelector('.sr .spin');
 if(box){let last=null,drag=false,sx=0,sy=0,base=TURNS,eat=false;const angOf=e=>{const r=box.getBoundingClientRect();return Math.atan2(e.clientY-r.top-215,e.clientX-r.left-179)*180/Math.PI};
  box.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;drag=false;last={a:angOf(e),t:performance.now(),v:0,th:flick?flick.th:REST,id:e.pointerId}});
  box.addEventListener('pointermove',e=>{if(!last)return;
-  if(!drag){if(Math.hypot(e.clientX-sx,e.clientY-sy)<8)return;drag=true;try{box.setPointerCapture(last.id)}catch(_){}}
+  if(!drag){const mx=e.clientX-sx,my=e.clientY-sy;if(Math.hypot(mx,my)<8)return;if(Math.abs(my)>Math.abs(mx)){last=null;return}drag=true;try{box.setPointerCapture(last.id)}catch(_){}}
   const a=angOf(e),now=performance.now();let d=a-last.a;if(d>180)d-=360;if(d<-180)d+=360;const dt=Math.max(now-last.t,1);last.v=last.v*.4+(d/dt*1000)*.6;last.th+=d;last.a=a;last.t=now;flick={th:last.th,v:0,drag:true};setSpin(last.th,0)});
  const end=()=>{if(!last)return;if(drag){flick={th:last.th,v:Math.max(-900,Math.min(900,last.v)),drag:false};eat=true;setTimeout(()=>eat=false,350)}last=null;drag=false};
  box.addEventListener('pointerup',end);box.addEventListener('pointercancel',()=>{if(drag)end();else last=null});

@@ -162,9 +162,13 @@ if(hov){c.addEventListener('mouseenter',function(){set(true)});c.addEventListene
 b.addEventListener('click',function(e){e.stopPropagation();set(!c.classList.contains('on'))});
 document.addEventListener('click',function(e){if(!c.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})})();
-/* v5.9 destinations: auto-gliding flag rows on phones */
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(max-width: 900px)').matches)return;
+/* v5.9 destinations: auto-gliding flag rows on phones. OFF 21 Dec (Atharav): plain swipe rows instead */
+false&&(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(max-width: 900px)').matches)return;
 ['dx-l','dx-r'].forEach(function(id){var c=document.getElementById(id);if(!c)return;var t=document.createElement('div');t.className='dx-track';
 [].slice.call(c.children).forEach(function(a){t.appendChild(a)});
 [].slice.call(t.children).forEach(function(a){var k=a.cloneNode(true);k.setAttribute('aria-hidden','true');k.tabIndex=-1;t.appendChild(k)});
 c.appendChild(t);c.classList.add('dx-auto')})})();
+
+/* 21 Dec: phone WhatsApp button smaller, hidden over the footer so it never covers contact details */
+(function(){var w=document.querySelector('.wa-float'),f=document.querySelector('footer');if(!w||!f||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(es){w.classList.toggle('wa-off',es[0].isIntersecting)},{threshold:0}).observe(f)})();
