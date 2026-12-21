@@ -59,7 +59,7 @@
   if (!reduce && window.gsap && window.ScrollTrigger && document.getElementById('dx-l')) {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 901px)', () => {
+    false && mm.add('(min-width: 901px)', () => {  // 21 Dec: replaced by always-flowing columns
       const st = {trigger: '#destinations', start: 'top 85%', end: 'bottom top', scrub: 1};
       gsap.fromTo('#dx-l', {y: 120}, {y: -260, ease: 'none', scrollTrigger: st});
       gsap.fromTo('#dx-r', {y: -160}, {y: 220, ease: 'none', scrollTrigger: {...st}});
@@ -188,3 +188,17 @@ function loop(ts){var dt=prev===null?0:Math.min(.05,(ts-prev)/1000);prev=ts;
  rows.forEach(function(r){var half=r.t.scrollWidth/2;if(!half)return;if(!r.hold)r.x+=r.dir*half/26*dt;
   r.x=((r.x%half)+half)%half-half;r.t.style.transform='translate3d('+r.x+'px,0,0)'});requestAnimationFrame(loop)}
 requestAnimationFrame(loop)})();
+
+/* 21 Dec: desktop flag columns flow on their own (left up, right down); the column under the mouse stops */
+(function(){if(!matchMedia('(min-width: 901px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var cols=[];['dx-l','dx-r'].forEach(function(id,k){var c=document.getElementById(id);if(!c)return;var t=document.createElement('div');t.className='dx-vtrack';
+ [].slice.call(c.children).forEach(function(a){t.appendChild(a)});[].slice.call(t.children).forEach(function(a){var x=a.cloneNode(true);x.setAttribute('aria-hidden','true');x.tabIndex=-1;t.appendChild(x)});
+ c.appendChild(t);var r={t:t,y:0,dir:k?1:-1,hold:false};cols.push(r);
+ c.addEventListener('mouseenter',function(){r.hold=true});c.addEventListener('mouseleave',function(){r.hold=false})});
+if(!cols.length)return;var prev=null;
+function loop(ts){var dt=prev===null?0:Math.min(.05,(ts-prev)/1000);prev=ts;
+ cols.forEach(function(r){var half=(r.t.scrollHeight+20)/2;if(half<10)return;if(!r.hold)r.y+=r.dir*half/30*dt;r.y=((r.y%half)+half)%half-half;r.t.style.transform='translate3d(0,'+r.y+'px,0)'});
+ requestAnimationFrame(loop)}requestAnimationFrame(loop)})();
+/* 21 Dec: office map pins open the matching office */
+(function(){document.querySelectorAll('.br-map .pin').forEach(function(p){var go=function(){var a=document.querySelector('.ofc a[data-b="'+p.dataset.go+'"]');if(a)window.open(a.href,'_blank','noopener')};
+ p.addEventListener('click',go);p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})})();
