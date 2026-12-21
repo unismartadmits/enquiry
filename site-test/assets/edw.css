@@ -651,9 +651,14 @@ footer.ft a.fc{overflow-wrap:anywhere}
 .cs-row em{font-style:normal;color:#8C1238;font-size:20px}.cs-row:hover{border-color:#8C1238}
 .cs-all{margin-top:14px}.cs-wrap .src{margin:10px 0 0;font-size:12.5px}
 
-/* 21 Dec: held flag row pauses; Study Route WhatsApp button prominent */
-.dx-auto.hold .dx-track{animation-play-state:paused!important}
-#routes .wa-ask{background:#25d366;color:#fff;border-color:#25d366;font-weight:600;font-size:15px;padding:10px 20px;box-shadow:0 6px 16px rgba(37,211,102,.3)}
-#routes .wa-ask svg{color:#fff;width:22px;height:22px}
-#routes .wa-ask:hover{background:#1fb457;color:#fff}
-@media(max-width:900px){#journey.stk-pinned .stk-card{padding:20px}}
+/* 21 Dec v2: JS-driven flag rows; Study Route WhatsApp pill above the blurred glow; tighter 4-steps stack on phones */
+.dx-col.dx-js .dx-track{animation:none!important;will-change:transform}
+.dx-col.dx-js{touch-action:pan-y}
+#routes .wa-ask{position:relative;z-index:2;color:var(--ink);border-color:#cfe9d8}
+#routes .wa-ask svg{width:20px;height:20px}
+/* phones: the 4 step cards stack on each other as you scroll (sticky), each card snaps into place; no empty pinned space */
+@media(max-width:900px){
+ html{scroll-snap-type:y proximity}
+ #journey .stk-card{position:sticky!important;margin-bottom:18px;min-height:210px;background:#fff;box-shadow:0 -8px 24px rgba(28,20,22,.08);scroll-snap-align:start;scroll-margin-top:84px}
+ #journey .stk-card:nth-child(1){top:76px!important;background:var(--tint)}#journey .stk-card:nth-child(2){top:90px!important}#journey .stk-card:nth-child(3){top:104px!important}#journey .stk-card:nth-child(4){top:118px!important}
+}
