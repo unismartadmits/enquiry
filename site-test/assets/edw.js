@@ -90,7 +90,7 @@
     mm.add('(min-width: 901px)', () => { document.querySelectorAll('[data-pin]').forEach(rail); return () => document.querySelectorAll('[data-pin]').forEach(s => s._unrail && s._unrail()); });
     // 2) 4 steps: cards slide up and stack, one per scroll
     const st = document.getElementById('journey'), cardsBox = st && st.querySelector('.stk-cards');
-    if (cardsBox) mm.add('(min-width: 901px)', () => {
+    if (cardsBox) mm.add('all', () => {  // 21 Dec: phones stack too (Atharav)
       const cards = [...cardsBox.children];
       settle(st); st.classList.add('stk-pinned'); pinned.push(st);
       const size = () => { cardsBox.style.height = Math.max(...cards.map(c => c.offsetHeight)) + 'px'; };
@@ -162,8 +162,8 @@ if(hov){c.addEventListener('mouseenter',function(){set(true)});c.addEventListene
 b.addEventListener('click',function(e){e.stopPropagation();set(!c.classList.contains('on'))});
 document.addEventListener('click',function(e){if(!c.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})})();
-/* v5.9 destinations: auto-gliding flag rows on phones. OFF 21 Dec (Atharav): plain swipe rows instead */
-false&&(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(max-width: 900px)').matches)return;
+/* v5.9 destinations: auto-gliding flag rows on phones (top row right-to-left, bottom left-to-right); 21 Dec: the row under the finger stops, the other keeps flowing */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(max-width: 900px)').matches)return;
 ['dx-l','dx-r'].forEach(function(id){var c=document.getElementById(id);if(!c)return;var t=document.createElement('div');t.className='dx-track';
 [].slice.call(c.children).forEach(function(a){t.appendChild(a)});
 [].slice.call(t.children).forEach(function(a){var k=a.cloneNode(true);k.setAttribute('aria-hidden','true');k.tabIndex=-1;t.appendChild(k)});
@@ -172,3 +172,9 @@ c.appendChild(t);c.classList.add('dx-auto')})})();
 /* 21 Dec: phone WhatsApp button smaller, hidden over the footer so it never covers contact details */
 (function(){var w=document.querySelector('.wa-float'),f=document.querySelector('footer');if(!w||!f||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(es){w.classList.toggle('wa-off',es[0].isIntersecting)},{threshold:0}).observe(f)})();
+
+/* 21 Dec: touching a flag row holds just that row */
+(function(){['dx-l','dx-r'].forEach(function(id){var c=document.getElementById(id);if(!c)return;
+var on=function(){c.classList.add('hold')},off=function(){c.classList.remove('hold')};
+c.addEventListener('touchstart',on,{passive:true});c.addEventListener('touchend',off);c.addEventListener('touchcancel',off);
+c.addEventListener('pointerdown',on);c.addEventListener('pointerup',off);c.addEventListener('pointercancel',off);c.addEventListener('pointerleave',off)})})();
