@@ -200,5 +200,5 @@ function loop(ts){var dt=prev===null?0:Math.min(.05,(ts-prev)/1000);prev=ts;
  cols.forEach(function(r){var half=(r.t.scrollHeight+20)/2;if(half<10)return;if(!r.hold)r.y+=r.dir*half/30*dt;r.y=((r.y%half)+half)%half-half;r.t.style.transform='translate3d(0,'+r.y+'px,0)'});
  requestAnimationFrame(loop)}requestAnimationFrame(loop)})();
 /* 21 Dec: office map pins open the matching office */
-(function(){document.querySelectorAll('.br-map .pin').forEach(function(p){var go=function(){var a=document.querySelector('.ofc a[data-b="'+p.dataset.go+'"]');if(a)window.open(a.href,'_blank','noopener')};
+(function(){document.querySelectorAll('.br-map .pin').forEach(function(p){var go=function(){var a=document.querySelector('.ofc a[data-b="'+p.dataset.go+'"]');if(!a)return;var y=a.getBoundingClientRect().top+window.scrollY-(window.innerHeight-a.offsetHeight)/2;if(window.usLenis)window.usLenis.scrollTo(y,{duration:1.1});else window.scrollTo({top:y,behavior:'smooth'});document.querySelectorAll('.ofc a.hit').forEach(function(o){o.classList.remove('hit')});void a.offsetWidth;a.classList.add('hit');clearTimeout(a._ht);a._ht=setTimeout(function(){a.classList.remove('hit')},3200)};
  p.addEventListener('click',go);p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})})();
