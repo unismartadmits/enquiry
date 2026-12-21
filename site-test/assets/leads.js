@@ -390,11 +390,9 @@
       $('nb-out').textContent = `Your nearest branch is ${name}${extra || ''}.`;
       const el = document.querySelector(`.ofc a[data-b="${name}"]`); if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'});
     };
-    const pick = $('nb-area');
-    pick.addEventListener('change', () => { if (pick.value) mark(pick.value); });
     nb.addEventListener('click', () => {
       $('nb-out').textContent = 'Finding you…';
-      const fail = () => { $('nb-out').textContent = 'We could not get your location. Choose your area instead.'; $('nb-pick').hidden = false; pick.focus(); };
+      const fail = () => { $('nb-out').textContent = 'We could not get your location. Tap the pin nearest to you on the map.'; };
       if (!navigator.geolocation) return fail();
       try {
         navigator.geolocation.getCurrentPosition(p => {
