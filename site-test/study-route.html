@@ -88,7 +88,7 @@
 .srp .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.srp .facts div{background:#FBE6EC;border-radius:14px;padding:12px 14px}.srp .facts small{display:block;color:#75666b;font-size:12px}.srp .facts b{font-size:15px}
 @media(max-width:600px){.srp .chips{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;margin:16px -16px;padding:0 16px}.srp .chips button{flex:none}.srp{padding:22px 0 44px}.srp .res{padding:16px;border-radius:22px}.srp .seg button{flex:none;padding:9px 13px;font-size:13px}.srp .hero h3{font-size:21px}.srp .path{grid-template-columns:repeat(2,1fr);row-gap:14px}.srp .path:before{display:none}}
 
-/* 22 Dec: tabs never clip the "Help me choose" ripple; phone country row = selected fixed on the left, others flow left to right */
+/* 22 Dec: tabs never clip the "Help me choose" ripple; phone country row = selected fixed on the left, others flow right to left */
 .srp .seg{overflow:visible}
 @media(max-width:600px){.srp .seg{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;gap:4px}.srp .seg button{flex:initial;text-align:center}
 .srp .chips.mq{position:relative;display:block;overflow:hidden;margin:16px -16px;padding:0;height:44px;touch-action:pan-y}
@@ -254,7 +254,7 @@ route();window.addEventListener('hashchange',route);
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script>
-/* phone: selected country fixed on the left; the rest flow left to right behind it; finger/mouse on the row stops it, lifting off starts it again */
+/* phone: selected country fixed on the left; the rest flow right to left into it; finger/mouse on the row stops it, lifting off starts it again */
 (function(){
 var body=document.getElementById('sr-body');if(!body)return;
 var mqm=window.matchMedia('(max-width:600px)'),off=0,raf=0,last=0,hold=false,el=null,setW=0;
@@ -272,7 +272,7 @@ function build(){
 }
 function place(){if(!el)return;off=((off%setW)+setW)%setW;el.style.transform='translateX('+(off-setW)+'px)'}
 function tick(ts){if(!el||!document.body.contains(el)){raf=0;el=null;return}
-  if(last&&!hold){off+=SPEED*Math.min(.05,(ts-last)/1000);place()}last=ts;raf=requestAnimationFrame(tick)}
+  if(last&&!hold){off-=SPEED*Math.min(.05,(ts-last)/1000);place()}last=ts;raf=requestAnimationFrame(tick)}
 function start(){if(!raf){last=0;raf=requestAnimationFrame(tick)}}
 function bind(c){
   var sx=0,so=0,moved=false;
