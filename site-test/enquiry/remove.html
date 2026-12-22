@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove my details | UniSmart Admits</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#AC070D;--ink:#2A0507;--mut:#6b5557;--line:#ead6d7;--bg:#fbf6f6}
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--red);color:#fff;padding:20px 16px 30px;border-radius:0 0 22px 22px;text-align:center}
+header h1{margin:0;font-size:22px;font-weight:800}header p{margin:4px 0 0;font-size:13px;opacity:.9;color:#fff}
+main{max-width:620px;margin:-12px auto 0;padding:0 16px 40px}
+.card{background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 6px 24px rgba(172,7,13,.08)}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input[type=tel]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:16px}
+input[type=tel]:focus{outline:none;border-color:var(--red)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;font-size:14px;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.opt input{accent-color:var(--red);margin-top:4px}
+button{width:100%;font:inherit;font-weight:800;font-size:16px;color:#fff;background:var(--red);border:0;border-radius:14px;padding:14px;cursor:pointer}
+button:disabled{background:#2e7d32;cursor:default}
+.err{color:var(--red);font-weight:700;font-size:14px;margin:-8px 0 12px}
+p{font-size:14px;color:var(--mut);margin:14px 0 0}
+.back{display:block;text-align:center;margin-top:18px;color:var(--red);font-weight:800;text-decoration:none}
+</style></head><body>
+<header><h1>Remove my details</h1><p>Delete your details or stop calls and messages</p></header>
+<main><div class="card">
+<label for="ph">The mobile number you gave us</label>
+<input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 digit number" maxlength="15">
+<fieldset><legend>What should we do?</legend>
+<label class="opt"><input type="radio" name="w" value="Delete all my details" checked> Delete all my details</label>
+<label class="opt"><input type="radio" name="w" value="Stop calls and messages, keep my enquiry"> Stop calls and messages, but keep my enquiry</label>
+</fieldset>
+<p class="err" id="err" hidden>Please type the 10 digit number you gave us</p>
+<button type="button" id="go">Send my request</button>
+<div id="done" hidden style="margin-top:4px">
+<p style="color:var(--ink);font-weight:700;font-size:15px">✓ Request received. We will WhatsApp you on this number to confirm it was you, then act on it within 7 working days.</p>
+<p>Want it faster? <a id="wa" href="#" style="color:var(--red);font-weight:800">Also send it on WhatsApp →</a></p>
+</div>
+<p id="note">We first WhatsApp the number to confirm the request really came from you, then act on it within 7 working days and tell you when it is done.</p>
+<p>Questions? Our Grievance Officer, Bhavika, is on the same number. Read our <a href="privacy.html" style="color:var(--red)">privacy policy</a>.</p>
+</div>
+<a class="back" href="./">← Back to the form</a>
+</main>
+<script>
+var EXEC = 'https://script.google.com/macros/s/AKfycbyAn6Qen6Fv8gFO_hShxO6vNw-QiLlLMx7Of1HcnGBABBVheT2uyEynhe9NlkbEso6Jog/exec';
+document.getElementById('go').addEventListener('click', function () {
+  var n = document.getElementById('ph').value.replace(/\D/g, '').slice(-10);
+  var err = document.getElementById('err');
+  if (n.length < 10) { err.hidden = false; return; }
+  err.hidden = true;
+  var w = document.querySelector('input[name=w]:checked').value;
+  var body = JSON.stringify({ rm: 1, phone: n, what: w });
+  try { fetch(EXEC, { method: 'POST', mode: 'no-cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }); } catch (e) {}
+  this.disabled = true; this.textContent = 'Sent ✓';
+  document.getElementById('note').hidden = true;
+  document.getElementById('wa').href = 'https://wa.me/918108772314?text=' + encodeURIComponent('REMOVE MY DETAILS\nNumber: ' + n + '\nRequest: ' + w);
+  document.getElementById('done').hidden = false;
+});
+</script>
+<script>
+/* keep ?src= (where the student came from) when they go back to the form */
+(function () { var s = (location.search.match(/[?&]src=([a-z0-9_-]{1,30})/i) || [])[1];
+  if (s) [].forEach.call(document.querySelectorAll('a[href="./"],a[href="privacy.html"],a[href="remove.html"]'), function (a) { a.href += '?src=' + s; }); })();
+</script>
+</body></html>
