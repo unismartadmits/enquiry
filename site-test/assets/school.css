@@ -94,3 +94,5 @@ body.us-school .toast{display:none!important}
 @media(max-width:385px){.srp .xfd>button{gap:7px}.srp .xfd .xt{font-size:14px}.srp .xfd .xs{font-size:11.5px}.srp .xdl{font-size:12.5px}}
 @media(max-width:350px){.srp .xfd .xs{white-space:normal;line-height:1.25}.srp .xdl{white-space:nowrap}.srp .xnx{padding:10px}.srp .xnx b{font-size:18px;white-space:nowrap}.srp .xnx strong{font-size:12px;padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){.srp .xdl b{animation:none}}
+.srp .xgo{color:#8C1238;font-weight:600}
+.srp .xbd .xnote{margin:0;font-size:13px;color:#4a3a3f}

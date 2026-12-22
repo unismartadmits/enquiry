@@ -13,8 +13,6 @@ var S={
    {f:'1/19/Harvard_Business_School_-_Baker_Library_%2854939977732%29.jpg',c:'Baker Library',by:'ajay_suresh',l:'CC BY 4.0',lu:'https://creativecommons.org/licenses/by/4.0/'},
    {f:'0/02/Aerial_of_the_Harvard_Business_School_campus.jpeg',c:'Campus from above',by:'HBS1908',l:'CC BY-SA 3.0',lu:'https://creativecommons.org/licenses/by-sa/3.0/'},
    {f:'9/9a/Harvard_Business_School_and_the_Charles_River_after_snow_%2851306076857%29.jpg',c:'Charles River side',by:'Chris Rycroft',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/'}],
-  intake:{s:'Fall 2027',t:'The next MBA class to apply for starts in fall 2027.'},
-  deadlines:[{n:'Round 1',d:'2026-09-09T16:00:00Z',t:'9 Sep 2026'},{n:'Round 2',d:'2027-01-05T17:00:00Z',t:'5 Jan 2027',x:'10:30 PM IST'}],
   courses:[
    {id:'mba',n:'MBA',q:0,rank:'2',fit:{gpa:{avg4:3.77},gmat:{r:[645,735]},gmatOld:{r:[690,770]},greV:{r:[157,168]},greQ:{r:[159,170]},eng:{ielts:7.5,toefl:109,toeflNew:5,note:'Not needed if your degree was taught only in English.'},work:{r:[3,7]},note:'Harvard has no minimum CGPA, GMAT or GRE and looks at your whole application.',src:'hbs.edu, Dec 2026'}},
    {id:'ms-mba-engineering',n:'MS/MBA: Engineering Sciences'},{id:'ms-mba-biotech',n:'MS/MBA Biotechnology: Life Sciences'},{id:'jd-mba',n:'JD/MBA'},{id:'md-mba',n:'MD/MBA'},{id:'mba-mpp',n:'MBA/MPP'},{id:'mba-mpa-id',n:'MBA/MPA-ID'},{id:'phd',n:'PhD programmes'}],
@@ -31,17 +29,29 @@ var S={
 function get(k){return LIVE?null:(S[k]||null)}
 function rg(a){return a[0]+'–'+a[1]}
 var IC={cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',chk:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l1.500 1.500L12 8M8 15l1.500 1.500L12 14M15 10h2M15 16h2"/>',bag:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',cup:'<path d="M2 9l10-5 10 5-10 5zM6 11.500V16c3 3 9 3 12 0v-4.500M22 9v6"/>'};
-function fd(id,ic,t,s,b,src){return '<div class="xfd"><button type="button" aria-expanded="false" aria-controls="xb-'+id+'"><svg class="xic" viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg><span class="xt">'+t+'</span><span class="xs">'+s+'</span><svg class="xcv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="xbd" id="xb-'+id+'"><div><div class="xin">'+b+'<p class="xsrc">Source: '+src+'</p></div></div></div></div>'}
+function fd(id,ic,t,s,b,src){return '<div class="xfd"><button type="button" aria-expanded="false" aria-controls="xb-'+id+'"><svg class="xic" viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg><span class="xt">'+t+'</span><span class="xs">'+s+'</span><svg class="xcv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="xbd" id="xb-'+id+'"><div><div class="xin">'+b+(src?'<p class="xsrc">Source: '+src+'</p>':'')+'</div></div></div></div>'}
 function tile(l,n,s){return '<div><small>'+l+'</small><b>'+n+'</b>'+(s?'<span>'+s+'</span>':'')+'</div>'}
 function site(x){return x.basic?'':'<a class="xsite" href="'+x.site+'" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><b>Official website</b><small>'+x.host+'</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'}
 function photos(x){if(!x.photos)return '';return '<h4 class="dh">Photos</h4><div class="xph" data-k="'+Object.keys(S).filter(function(k){return S[k]===x})[0]+'">'+x.photos.map(function(p,i){return '<figure><button type="button" data-ph="'+i+'" aria-label="Open photo: '+p.c+'"><img src="'+W+p.f+'/'+(i?960:1280)+'px-'+p.f.split('/')[2]+'" alt="'+x.name+': '+p.c+'" referrerpolicy="no-referrer"></button><figcaption>'+p.c+'</figcaption></figure>'}).join('')+'</div><p class="xcr">Photos: '+x.photos.map(function(p){return '<a href="'+CM+p.f.split('/')[2]+'" target="_blank" rel="noopener">'+p.c+'</a> by '+p.by+' (<a href="'+p.lu+'" target="_blank" rel="noopener">'+p.l+'</a>)'}).join(' · ')+', cropped, via Wikimedia Commons.</p>'}
+// Deadline date and time in IST, e.g. "5 Jan 2027" and "10:30 PM IST"
+function ist(d){var t=new Date(Date.parse(d.d)+198e5),h=t.getUTCHours(),m=t.getUTCMinutes();return {t:t.getUTCDate()+' '+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[t.getUTCMonth()]+' '+t.getUTCFullYear(),x:d.day?'':(h%12||12)+':'+(m<10?'0':'')+m+(h<12?' AM':' PM')+' IST'}}
 // Whole days to a deadline, counted on the Indian calendar
-function left(d){var ist=function(ms){return Math.floor((ms+198e5)/864e5)},n=ist(Date.parse(d.d))-ist(Date.now());return n<1?'closes today':n===1?'1 day left':n+' days left'}
-function folds(x){if(x.basic)return '';var f=x.courses[0].fit,now=Date.now(),nx=x.deadlines.filter(function(d){return Date.parse(d.d)>now})[0],t='';
+function left(d){var day=function(ms){return Math.floor((ms+198e5)/864e5)},n=day(Date.parse(d.d))-day(Date.now());return n<1?'closes today':n===1?'1 day left':n+' days left'}
+// Intake + Deadlines lines, from assets/school-dates.js. States: next date known / not announced yet / check the official website
+function dates(x){var D=(window.usSchoolDates||{})[key(x)];if(!D)return '';
+ var now=Date.now(),nx=D.rounds.filter(function(d){return Date.parse(d.d)>now})[0],n=nx&&ist(nx),ck=D.check,
+ go='<a class="xgo" href="'+D.url+'" target="_blank" rel="noopener">Check the official website</a>',
+ box=function(b,s,r){return '<div class="xnx"><div>'+b+'<span>'+s+'</span></div>'+(r||'')+'</div>'};
+ return fd('in','cal','Intake',ck||nx?D.intake:D.intake+' closed','<p>'+(ck?'Please check the intake on the official website.':nx?'The next '+D.course+' class to apply for starts in '+D.intake.toLowerCase()+'.':'Applications for '+D.intake.toLowerCase()+' have closed. The next intake is not announced yet.')+'</p>',D.src)+
+ fd('dl','clk','Deadlines',ck?'Check official site':nx?'<span class="xdl">'+n.t+'<b>'+left(nx)+'</b></span>':'Not announced yet',
+  ck?box('<b>Check the official website</b>','We could not confirm the current dates.')+'<p>'+go+'</p>':
+  (nx?box('<small>Next: '+nx.n+'</small><b>'+n.t+'</b>',n.x,'<strong>'+left(nx)+'</strong>'):box('<b>Next dates not announced yet</b>','The last dates were:'))+
+  '<dl>'+D.rounds.map(function(d){var i=ist(d);return '<dt>'+d.n+'</dt><dd>'+i.t+' <em>'+(Date.parse(d.d)>now?i.x:'closed')+'</em></dd>'}).join('')+'</dl><p class="xnote">We took these dates from the <a class="xgo" href="'+D.url+'" target="_blank" rel="noopener">official website</a> on '+ist({d:D.checked+'T00:00:00Z'}).t+'. Please recheck there before you apply.</p>','')}
+function key(x){return Object.keys(S).filter(function(k){return S[k]===x})[0]}
+function folds(x){if(x.basic)return '';var f=x.courses[0].fit,t='';
  if(f.gpa)t+=tile('CGPA',f.gpa.avg4+'<i>/4</i>','average, US colleges');if(f.gmat)t+=tile('GMAT',rg(f.gmat.r),'most students');if(f.greV)t+=tile('GRE Verbal',rg(f.greV.r),'most students')+tile('GRE Quant',rg(f.greQ.r),'most students');t+=tile('IELTS',f.eng.ielts+'+','advised by school')+tile('TOEFL',f.eng.toefl+'+','or '+f.eng.toeflNew+'+ on new scale');
  return '<h4 class="dh">'+x.course+' at a glance</h4><div class="xfold">'+
- fd('in','cal','Intake',x.intake.s,'<p>'+x.intake.t+'</p>',x.src)+
- fd('dl','clk','Deadlines',nx?'<span class="xdl">'+nx.t+'<b>'+left(nx)+'</b></span>':'See dates',(nx?'<div class="xnx"><div><small>Next: '+nx.n+'</small><b>'+nx.t+'</b>'+(nx.x?'<span>'+nx.x+'</span>':'')+'</div><strong>'+left(nx)+'</strong></div>':'')+'<dl>'+x.deadlines.map(function(d){return '<dt>'+d.n+'</dt><dd>'+d.t+' <em>'+(Date.parse(d.d)>now?(d.x||''):'closed')+'</em></dd>'}).join('')+'</dl>',x.src)+
+ dates(x)+
  fd('er','chk','Entry requirements','See scores','<p>No minimum CGPA, GMAT or GRE. Latest class scores, and the English scores the school advises:</p><div class="xsc">'+t+'</div><p><b>Work experience:</b> '+f.work.r[0]+' to '+f.work.r[1]+' years for most students</p><p>IELTS or TOEFL is not needed if your degree was taught only in English.</p>',x.src)+
  fd('co','bag','Career outcomes',x.career.s,'<div class="xsc xj"><div class="xw"><b>'+x.career.big+'</b><span>'+x.career.t+'</span></div>'+x.career.by.map(function(b){return tile(b[0],b[1])}).join('')+'</div>',x.career.src)+
  fd('sc','cup','Scholarships',x.aid.s,'<p>'+x.aid.t+'</p>',x.src)+'</div>'}
@@ -84,7 +94,7 @@ function lightbox(x,i,from){
  LB.go=function(d){var n=x.photos.length;LB.i=(LB.i+d+n)%n;var p=x.photos[LB.i],m=LB.querySelector('img');m.src=W+p.f+'/1280px-'+p.f.split('/')[2];m.alt=x.name+': '+p.c;LB.querySelector('p').textContent=p.c+' · '+(LB.i+1)+' of '+n+' · Photo: '+p.by+', '+p.l};
  LB.go(0);document.documentElement.style.overflow='hidden';LB.showModal();LB.querySelector('.lx').focus()}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.xph [data-ph]');if(b)lightbox(S[b.closest('.xph').dataset.k],+b.dataset.ph,b)});
-window.usSchool={get:get,site:site,photos:photos,folds:folds,fitCard:fitCard,fitUrl:fitUrl};
+window.usSchool={ist:ist,get:get,site:site,photos:photos,folds:folds,fitCard:fitCard,fitUrl:fitUrl};
 
 /* ---- Fit check on profile-check.html?school=<slug>. Everything stays in the page: nothing is stored or sent. ---- */
 function fitPage(){
