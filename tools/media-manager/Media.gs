@@ -107,6 +107,17 @@ function mediaFormPublish_(form, strength) {
   CacheService.getScriptCache().remove('formSettings');
 }
 
+/** Test copy of the form (?settings=1&env=test): the real settings with the test site's own changes on top. */
+function mediaTestSettings_() {
+  const r = JSON.parse(JSON.stringify(formSettings_())), l = mediaRead_('test').live;
+  if ('course' in l.form) r.courseImage = l.form.course;
+  if ('country' in l.form) r.countryImage = l.form.country;
+  if (l.strength.course) r.courseStrength = l.strength.course;
+  if (l.strength.country) r.countryStrength = l.strength.country;
+  Object.keys(l.form).forEach(k => { if (k.indexOf('c:') === 0) { if (l.form[k]) r.countryImages[k.slice(2)] = l.form[k]; else delete r.countryImages[k.slice(2)]; } });
+  return r;
+}
+
 function mediaView_(env, s, email) {
   const f = mediaFormLive_(), u = mediaUsers_();
   if (env === 'test') { Object.assign(f.form, s.live.form); Object.assign(f.strength, s.live.strength); }
@@ -199,6 +210,5 @@ function mediaApi_(d) {
 function setupMedia() {
   const p = PropertiesService.getScriptProperties();
   if (!p.getProperty('MEDIA_USERS')) p.setProperty('MEDIA_USERS', JSON.stringify({ main: Session.getEffectiveUser().getEmail().toLowerCase(), users: [] }));
-  mediaFolder_();
   Logger.log('Main email: ' + mediaUsers_().main + ' · others: ' + mediaUsers_().users.length + ' · client id: ' + (p.getProperty('MEDIA_CLIENT_ID') ? 'set' : 'MISSING'));
 }

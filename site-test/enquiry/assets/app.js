@@ -322,7 +322,7 @@
   }
   $('countries').addEventListener('click', function (e) { if (e.target.closest('button')) countryLook(); });
   looks(load('usa_looks', null));
-  if (EXEC) fetch(EXEC + '?settings=1', { credentials: 'omit' }).then(function (r) { return r.json(); })
+  if (EXEC) fetch(EXEC + '?settings=1' + (/unismartadmits\.com$/.test(location.hostname) ? '' : '&env=test'), { credentials: 'omit' }).then(function (r) { return r.json(); })
     .then(function (s) { if (s && s.ok) { store('usa_looks', s); looks(s); } }).catch(function () {});
 
   /* keep ?src= when someone opens the privacy or remove page and comes back to the form */
