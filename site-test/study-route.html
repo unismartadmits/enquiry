@@ -131,6 +131,7 @@
   </div>
 </section>
 <script src="assets/logos/index.js?v=2d59b825"></script>
+<link rel="stylesheet" href="assets/school.css?v=f81e3a9a"><script src="assets/school.js?v=13cc081b"></script>
 <script src="assets/qs2027.js?v=a6c1984d"></script>
 <script>
 (function(){
@@ -156,22 +157,25 @@ function detail(i){var s=D.s[i];if(!s){go('country');return}
  var b0=best(s),same=D.s.filter(function(x){return x!==s&&x[1]===s[1]}).sort(function(a,b){return Math.abs(best(a)-b0)-Math.abs(best(b)-b0)}).slice(0,4);
  var k0=Object.keys(s[2]).sort(function(a,b){return n(s[2][a])-n(s[2][b])})[0],r0=n(s[2][k0]);
  var other=D.s.filter(function(x){return x!==s&&x[1]!==s[1]&&x[2][k0]!=null}).sort(function(a,b){return Math.abs(n(a[2][k0])-r0)-Math.abs(n(b[2][k0])-r0)}).slice(0,4);
+ var K=slug(s[0]),X=window.usSchool&&usSchool.get(K);document.body.classList.toggle('us-school',!!X);
  var h='<a class="back" href="#'+(st.tab||'country')+'">‹ Back to results</a>';
- h+='<div class="hero"><div class="fl">'+mark(s,1)+' '+FL[s[1]]+'</div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+' · ranked in '+Object.keys(s[2]).length+' QS 2027 business list'+(Object.keys(s[2]).length>1?'s':'')+'</p><a class="more" href="'+PG[s[1]]+'.html">About studying in '+esc(s[1])+' →</a></div>';
+ h+=(X?'<div class="xtop">':'')+'<div class="hero"><div class="fl">'+mark(s,1)+' '+FL[s[1]]+'</div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+' · ranked in '+Object.keys(s[2]).length+' QS 2027 business list'+(Object.keys(s[2]).length>1?'s':'')+'</p><a class="more" href="'+PG[s[1]]+'.html">About studying in '+esc(s[1])+' →</a></div>'+(X?usSchool.site(X)+'</div>'+usSchool.photos(X):'');
  h+='<h4 class="dh">QS 2027 ranks</h4><div class="tw"><table class="rt"><thead><tr><th>List</th><th>2027</th><th>2026</th><th>Change</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ if(X)h+=usSchool.folds(X)+usSchool.fitCard(K,i);
  h+='<div class="ask"><p>Want to know your chances at '+esc(s[0])+', and which scholarships and deadlines fit you? A counsellor maps it out for your profile.</p><a class="b1" href="contact.html#call" data-call>Talk to a counsellor</a></div>';
  if(same.length)h+='<h4 class="dh">More in '+esc(s[1])+'</h4>'+same.map(function(x){return row(x)}).join('');
  if(other.length){var ks=Object.keys(s[2]),tie=ks.filter(function(k){return k!==k0&&n(s[2][k])===r0}),why=ks.length===1?'Shown because this school is ranked by QS 2027 for '+C[k0]+' only':'Shown because '+C[k0]+' is this school\'s best QS 2027 rank: '+lab(s[2][k0])+(tie.length?', same as '+tie.map(function(k){return C[k]}).join(' and '):'');
   h+='<h4 class="dh">Similar universities for '+C[k0]+' in other countries</h4><p class="note dwhy">('+why+')</p>'}
  if(other.length)h+=''+other.map(function(x){return row(x,null,k0)}).join('');
  ready(s[1],s[0]+' ('+C[k0]+'), '+s[1]);
+ if(X){var ra=document.getElementById('sr-ready');if(ra)ra.href=usSchool.fitUrl(K,i)}
  B.innerHTML=h;document.querySelectorAll('#sr [role=tab]').forEach(function(b){b.setAttribute('aria-selected','false')});
  document.getElementById('sr').scrollIntoView({behavior:'smooth',block:'start'})}
 function list(arr,fn,lim){var h='';arr.slice(0,lim).forEach(function(s){h+=fn(s)});
  if(arr.length>lim)h+='<button class="showall" data-more="'+lim+'">Show all '+arr.length+'</button>';return h||'<p class="empty">No school from this list here yet. <a href="contact.html#call" data-call>Ask a counsellor</a>.</p>'}
 var st={tab:'country',c:'UK',k:0,cc:'',q:''};
 function chips(items,cur,attr){return '<div class="chips">'+items.map(function(x){return '<button data-'+attr+'="'+esc(x.v)+'" aria-pressed="'+(x.v===cur)+'">'+x.t+'</button>'}).join('')+'</div>'}
-function draw(more){var h='';
+function draw(more){document.body.classList.remove('us-school');var h='';
  if(st.tab==='country'){
   var arr=D.s.filter(function(s){return s[1]===st.c}).sort(function(a,b){return best(a)-best(b)});
   h=chips(D.countries.map(function(c){return{v:c,t:FL[c]+' '+c}}),st.c,'c');
