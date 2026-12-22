@@ -98,7 +98,8 @@
 .srp .chips.mq .mq-t button{flex:none}
 .srp .chips.mq .mq-pin{position:absolute;left:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;padding:0 30px 0 0;background:linear-gradient(90deg,#fff 0,#fff 68%,rgba(255,255,255,0));}
 .srp .chips.mq .mq-pin button{flex:none;box-shadow:0 4px 14px rgba(140,18,56,.18)}
-.srp .chips .lg{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;background:none;border-radius:6px;margin:-4px 0;overflow:hidden}.srp .chips .lg img{display:block;width:26px;height:26px;max-width:none;max-height:none;object-fit:contain}.srp .chips .lg.mg{font-size:9px;color:#fff}
+@media(max-width:600px){.srp .chips:has([data-u]) button{padding:6px 10px;font-size:13px;gap:5px}.srp .chips:has([data-u]) .mq-t button{max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srp .chips:has([data-u]) .mq-pin{padding-right:14px;background:linear-gradient(90deg,#fff 0,#fff 80%,rgba(255,255,255,0))}}
+.srp .chips .lg{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;background:none;border-radius:6px;margin:-4px 0;overflow:hidden}.srp .chips .lg img{flex:none;display:block;width:26px;height:26px;max-width:none;max-height:none;object-fit:contain}.srp .chips .lg.mg{font-size:9px;color:#fff}.srp .chips .lg.im{width:26px}.srp .chips .lg img{flex:none;display:block;width:26px;height:26px;max-width:none;max-height:none;object-fit:contain}
 @media(max-width:600px){.srp .chips.mq{margin:16px -16px}.srp .chips.mq .mq-pin{padding-left:16px}}
 .srp .lg{flex:none;width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid #f2e7ea;display:grid;place-items:center;overflow:hidden}.srp .lg img{max-width:84%;max-height:84%;object-fit:contain}
 .srp .lg.mg{border:0;border-radius:50%;color:#fff;font-weight:700;font-size:13px;letter-spacing:.3px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.3)}
@@ -175,7 +176,7 @@ function draw(more){var h='';
   h+='<div class="hero"><div class="fl">'+FL[st.c]+'</div><h3>Business schools in '+esc(st.c)+'</h3><p>'+arr.length+' ranked by QS in 2027 for an MBA or a business master\'s.</p><a class="more" href="'+PG[st.c]+'.html">About studying in '+esc(st.c)+' →</a></div>';
   h+=list(arr,function(s){return row(s)},more||8);
  }else if(st.tab==='university'){
-  h=chips([{v:'top',t:'⭐ Top ranked'}].concat(D.s.slice(0,24).map(function(x){return{v:String(IDX.get(x)),t:mark(x).replace(' loading="lazy"','')+esc(x[0])}})),'top','u');
+  h=chips([{v:'top',t:innerWidth<=600?'⭐ Top':'⭐ Top ranked'}].concat(D.s.slice(0,24).map(function(x){return{v:String(IDX.get(x)),t:mark(x).replace(' loading="lazy"','')+esc(x[0])}})),'top','u');
   h+='<input class="srch" id="sr-q" type="search" placeholder="Type a school, e.g. Oxford, INSEAD, Rotman" value="'+esc(st.q)+'" aria-label="Search a university">';
   var q=st.q.trim().toLowerCase(),arr=q.length<2?D.s.slice(0,8):D.s.filter(function(s){return (s[0]+' '+s[1]).toLowerCase().indexOf(q)>-1});
   if(q.length<2)h+='<p class="note" style="margin:4px 0 0">Top ranked across all six QS lists. Type to search all '+D.s.length+'.</p>';
