@@ -104,7 +104,7 @@
 .srp .lg{flex:none;width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid #f2e7ea;display:grid;place-items:center;overflow:hidden}.srp .lg img{max-width:84%;max-height:84%;object-fit:contain}
 .srp .lg.mg{border:0;border-radius:50%;color:#fff;font-weight:700;font-size:13px;letter-spacing:.3px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.3)}
 .srp .lg.im{width:62px}.srp .lg.big.im{width:92px}.srp .lg.big{width:64px;height:64px;vertical-align:middle;margin-right:6px;display:inline-grid}.srp .lg.big.mg{font-size:17px}
-.srp .tm{font-size:11.5px;color:var(--mut);margin-top:8px}
+.srp .dwhy{margin:-6px 0 4px;font-size:12.5px}.srp .tm{font-size:11.5px;color:var(--mut);margin-top:8px}
 @media(max-width:600px){.srp .u .lg{width:40px;height:40px}.srp .u .lg.mg{font-size:11.5px}}
 .srp .u .pills span.hi{background:var(--w);color:#fff}.srp .u .pills span.hi b{color:#fff}.srp .u b{overflow-wrap:anywhere}
 </style>
@@ -161,7 +161,9 @@ function detail(i){var s=D.s[i];if(!s){go('country');return}
  h+='<h4 class="dh">QS 2027 ranks</h4><div class="tw"><table class="rt"><thead><tr><th>List</th><th>2027</th><th>2026</th><th>Change</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
  h+='<div class="ask"><p>Want to know your chances at '+esc(s[0])+', and which scholarships and deadlines fit you? A counsellor maps it out for your profile.</p><a class="b1" href="contact.html#call" data-call>Talk to a counsellor</a></div>';
  if(same.length)h+='<h4 class="dh">More in '+esc(s[1])+'</h4>'+same.map(function(x){return row(x)}).join('');
- if(other.length)h+='<h4 class="dh">Similar for '+C[k0]+' in other countries</h4>'+other.map(function(x){return row(x,null,k0)}).join('');
+ if(other.length){var ks=Object.keys(s[2]),tie=ks.filter(function(k){return k!==k0&&n(s[2][k])===r0}),why=ks.length===1?'Shown because this school is ranked by QS 2027 for '+C[k0]+' only':'Shown because '+C[k0]+' is this school\'s best QS 2027 rank: '+lab(s[2][k0])+(tie.length?', same as '+tie.map(function(k){return C[k]}).join(' and '):'');
+  h+='<h4 class="dh">Similar universities for '+C[k0]+' in other countries</h4><p class="note dwhy">('+why+')</p>'}
+ if(other.length)h+=''+other.map(function(x){return row(x,null,k0)}).join('');
  ready(s[1],s[0]+' ('+C[k0]+'), '+s[1]);
  B.innerHTML=h;document.querySelectorAll('#sr [role=tab]').forEach(function(b){b.setAttribute('aria-selected','false')});
  document.getElementById('sr').scrollIntoView({behavior:'smooth',block:'start'})}
