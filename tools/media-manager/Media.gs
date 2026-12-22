@@ -206,9 +206,11 @@ function mediaApi_(d) {
   throw new Error('Unknown action');
 }
 
-/** Run once from the editor: sets the main email if the list is empty. Shows the list in the log. */
+/** Run once from the editor: sets the sign-in client id (public) and the main email if the list is empty. Shows the list in the log. */
 function setupMedia() {
+  const MAIN_EMAIL = ''; // typed in the script editor only (this file is public). Do not use Session here: it would ask for a new permission and stop the web app.
   const p = PropertiesService.getScriptProperties();
-  if (!p.getProperty('MEDIA_USERS')) p.setProperty('MEDIA_USERS', JSON.stringify({ main: Session.getEffectiveUser().getEmail().toLowerCase(), users: [] }));
+  if (!p.getProperty('MEDIA_USERS')) p.setProperty('MEDIA_USERS', JSON.stringify({ main: MAIN_EMAIL, users: [] }));
+  if (!p.getProperty('MEDIA_CLIENT_ID')) p.setProperty('MEDIA_CLIENT_ID', '815892404036-ele4doejrvrtk3451dt70rc35nomom55.apps.googleusercontent.com');
   Logger.log('Main email: ' + mediaUsers_().main + ' · others: ' + mediaUsers_().users.length + ' · client id: ' + (p.getProperty('MEDIA_CLIENT_ID') ? 'set' : 'MISSING'));
 }
