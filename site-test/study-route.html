@@ -87,6 +87,15 @@
 .srp .ask{background:#FBE6EC;border-radius:16px;padding:16px 18px}.srp .ask p{margin:0 0 12px;color:#4a3a3f}.srp .ask .b1{display:inline-block;background:#8C1238;color:#fff;border-radius:12px;padding:11px 16px;font-weight:600;text-decoration:none}
 .srp .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.srp .facts div{background:#FBE6EC;border-radius:14px;padding:12px 14px}.srp .facts small{display:block;color:#75666b;font-size:12px}.srp .facts b{font-size:15px}
 @media(max-width:600px){.srp .chips{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;margin:16px -16px;padding:0 16px}.srp .chips button{flex:none}.srp{padding:22px 0 44px}.srp .res{padding:16px;border-radius:22px}.srp .seg button{flex:none;padding:9px 13px;font-size:13px}.srp .hero h3{font-size:21px}.srp .path{grid-template-columns:repeat(2,1fr);row-gap:14px}.srp .path:before{display:none}}
+
+/* 22 Dec: tabs never clip the "Help me choose" ripple; phone country row = selected fixed on the left, others flow left to right */
+.srp .seg{overflow:visible}
+@media(max-width:600px){.srp .seg{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;gap:4px}.srp .seg button{flex:initial;text-align:center}
+.srp .chips.mq{position:relative;display:block;overflow:hidden;margin:16px -16px;padding:0;height:44px;touch-action:pan-y}
+.srp .chips.mq .mq-t{position:absolute;left:0;top:3px;display:flex;gap:8px;will-change:transform}
+.srp .chips.mq .mq-t button{flex:none}
+.srp .chips.mq .mq-pin{position:absolute;left:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;padding:0 30px 0 16px;background:linear-gradient(90deg,#fff 0,#fff 68%,rgba(255,255,255,0));}
+.srp .chips.mq .mq-pin button{flex:none;box-shadow:0 4px 14px rgba(140,18,56,.18)}}
 </style>
 <section class="srp" data-wa="Your study route">
   <div class="wrap">
@@ -244,6 +253,39 @@ route();window.addEventListener('hashchange',route);
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
+<script>
+/* phone: selected country fixed on the left; the rest flow left to right behind it; finger/mouse on the row stops it, lifting off starts it again */
+(function(){
+var body=document.getElementById('sr-body');if(!body)return;
+var mqm=window.matchMedia('(max-width:600px)'),off=0,raf=0,last=0,hold=false,el=null,setW=0;
+var SPEED=28;/* px per second */
+function build(){
+  var c=body.querySelector('.chips:not(.mq)');if(!c||!c.querySelector('[data-c]')||!mqm.matches)return;
+  var bs=[].slice.call(c.querySelectorAll('button')),sel=bs.filter(function(b){return b.getAttribute('aria-pressed')==='true'})[0]||bs[0];
+  var rest=bs.filter(function(b){return b!==sel});
+  c.classList.add('mq');c.innerHTML='';
+  var pin=document.createElement('div');pin.className='mq-pin';pin.appendChild(sel);
+  var t=document.createElement('div');t.className='mq-t';
+  for(var k=0;k<3;k++)rest.forEach(function(b){t.appendChild(b.cloneNode(true))});
+  c.appendChild(t);c.appendChild(pin);el=t;
+  setW=t.scrollWidth/3;bind(c);place();
+}
+function place(){if(!el)return;off=((off%setW)+setW)%setW;el.style.transform='translateX('+(off-setW)+'px)'}
+function tick(ts){if(!el||!document.body.contains(el)){raf=0;el=null;return}
+  if(last&&!hold){off+=SPEED*Math.min(.05,(ts-last)/1000);place()}last=ts;raf=requestAnimationFrame(tick)}
+function start(){if(!raf){last=0;raf=requestAnimationFrame(tick)}}
+function bind(c){
+  var sx=0,so=0,moved=false;
+  c.addEventListener('touchstart',function(e){hold=true;sx=e.touches[0].clientX;so=off;moved=false},{passive:true});
+  c.addEventListener('touchmove',function(e){var dx=e.touches[0].clientX-sx;if(Math.abs(dx)>6)moved=true;off=so+dx;place()},{passive:true});
+  c.addEventListener('touchend',function(){hold=false});c.addEventListener('touchcancel',function(){hold=false});
+  c.addEventListener('mouseenter',function(){hold=true});c.addEventListener('mouseleave',function(){hold=false});
+  c.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+}
+new MutationObserver(function(){build();if(el)start()}).observe(body,{childList:true});
+build();if(el)start();
+})();
+</script>
 <script src="assets/site.js?v=1b635ac9"></script>
 <script src="assets/edw.js?v=721a6fee"></script>
 <script>window.US_LEAD_URL='https://script.google.com/macros/s/AKfycbyAn6Qen6Fv8gFO_hShxO6vNw-QiLlLMx7Of1HcnGBABBVheT2uyEynhe9NlkbEso6Jog/exec';</script><script src="assets/leads.js?v=ed941e77"></script>
