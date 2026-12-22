@@ -1,0 +1,25 @@
+name: Save school photos
+on:
+  push:
+    branches: [main]
+    paths: ['tools/schools/photos.json','tools/schools/photos.py']
+permissions:
+  contents: write
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - id: get
+        continue-on-error: true
+        run: python tools/schools/photos.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site-test/assets/schools/img
+          git diff --cached --quiet && exit 0
+          git commit -m "site-test: school photos saved from Wikimedia Commons"
+          git pull --rebase origin main && git push
+      - if: steps.get.outcome == 'failure'
+        run: exit 1
