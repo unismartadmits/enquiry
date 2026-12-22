@@ -278,7 +278,7 @@ function build(){
   var c=body.querySelector('.chips:not(.mq)');if(!c||!c.querySelector('[data-c],[data-k]')||!mqm.matches)return;
   var bs=[].slice.call(c.querySelectorAll('button')),sel=bs.filter(function(b){return b.getAttribute('aria-pressed')==='true'})[0]||bs[0];
   var rest=bs.filter(function(b){return b!==sel});
-  c.classList.add('mq');c.innerHTML='';
+  hold=false;c.classList.add('mq');c.innerHTML='';
   var pin=document.createElement('div');pin.className='mq-pin';pin.appendChild(sel);
   var t=document.createElement('div');t.className='mq-t';
   for(var k=0;k<3;k++)rest.forEach(function(b){t.appendChild(b.cloneNode(true))});
@@ -294,7 +294,7 @@ function bind(c){
   c.addEventListener('touchstart',function(e){hold=true;sx=e.touches[0].clientX;so=off;moved=false},{passive:true});
   c.addEventListener('touchmove',function(e){var dx=e.touches[0].clientX-sx;if(Math.abs(dx)>6)moved=true;off=so+dx;place()},{passive:true});
   c.addEventListener('touchend',function(){hold=false});c.addEventListener('touchcancel',function(){hold=false});
-  c.addEventListener('mouseenter',function(){hold=true});c.addEventListener('mouseleave',function(){hold=false});
+  c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hold=true});c.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hold=false});
   c.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 }
 new MutationObserver(function(){build();if(el)start()}).observe(body,{childList:true});
