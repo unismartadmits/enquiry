@@ -52,9 +52,9 @@ function draw(){
 function result(s,lv){
  var c=s?s[1]:st.tab==='course'&&st.k===''?'':st.c;document.body.classList.toggle('no-pick',!c);
  if(!c){R.innerHTML='<p class="pkw">Your checklist opens here once you pick a '+(st.tab==='university'?'university':st.tab==='course'&&st.k===''?'course':'country')+'.</p>';return}
- var own=MAP[lv][c],X=s&&window.usSchool&&usSchool.get(slug(s[0])),r=own?own[Math.min(st.r,own.length-1)]:[lv==='ug'?'gen-ug':'gen-pg'],h,name;
+ var own=MAP[lv][c],wt=s&&window.usSchool&&usSchool.load(slug(s[0]),function(){if(D.s[+st.u]===s&&st.tab==='university')result(s,lv)}),X=s&&window.usSchool&&usSchool.get(slug(s[0])),F1=X&&X.courses.filter(function(c){return c.fit})[0],r=own?own[Math.min(st.r,own.length-1)]:[lv==='ug'?'gen-ug':'gen-pg'],h,name;
  if(s){if(X)r=[X.route];name=s[0];
-  h='<h3>'+esc(s[0])+'</h3>'+(X?'<p>We have numbers from this school for some courses, so you can compare your scores.</p><a class="b1" href="'+usSchool.fitUrl(slug(s[0]),st.u)+'">Check my fit</a><p style="margin-top:12px">Below is what to prepare for any university in '+the(c)+'.</p>':
+  h='<h3>'+esc(s[0])+'</h3>'+(wt?'':F1?'<p>We have numbers from this school for some courses, so you can compare your scores.</p><a class="b1" href="'+usSchool.fitUrl(slug(s[0]),st.u,F1.id)+'">Check my fit</a><p style="margin-top:12px">Below is what to prepare for any university in '+the(c)+'.</p>':
    '<p>We don\'t have this school\'s own score numbers yet.'+(own?' Below is what to prepare for any university in '+the(c)+'.':'')+'</p>');
  }else{
   name=st.tab==='course'?C[+st.k]+' in '+the(c):({pg:'universities in ',ug:'a bachelor\'s in ',med:'medicine in '})[lv]+the(c);
