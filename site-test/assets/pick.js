@@ -1,9 +1,8 @@
 /* Profile checker: pick by country, university or course, right after the photo (22 Dec 2026).
-   TEST ONLY: does nothing on unismartadmits.com, where the old "Change your route" block stays.
-   To go live after approval, delete the hostname check on the next line. */
+   School fit data (assets/school.js) is optional: without it every university gets its country's checklist.
+   On a school's fit page (?school=) that school is already picked, its fit check follows, and any other pick leaves that page. */
 (function(){
-if(/(^|\.)unismartadmits\.com$/.test(location.hostname))return;
-if(document.body.classList.contains('us-school')||!window.usPC||!window.QS27)return;
+if(!window.usPC||!window.QS27)return;
 var D=QS27,C=D.courses,LG=window.US_LOGOS||{},Q=new URLSearchParams(location.search);
 var FL={'USA':'🇺🇸','UK':'🇬🇧','Canada':'🇨🇦','Germany':'🇩🇪','France':'🇫🇷','Italy':'🇮🇹','Ireland':'🇮🇪','Luxembourg':'🇱🇺','Sweden':'🇸🇪','Switzerland':'🇨🇭','Dubai / UAE':'🇦🇪','Singapore':'🇸🇬','Australia':'🇦🇺','New Zealand':'🇳🇿'};
 // Countries without a checklist of their own get these: the items our existing lists share.
@@ -15,6 +14,7 @@ var MAP={
  pg:{USA:[['us-direct','Direct admission'],['us-ivy-pg','Ivy League']],UK:[['uk-direct','Direct admission'],['uk-rg','Russell Group']],Germany:[['de-daad']],Ireland:[['ie-pg']],Sweden:[['se-pg']],Switzerland:[['gen-pg','Business and other'],['ch-hosp','Hospitality']]},
  ug:{USA:[['us-ivy-ug']],UK:[['uk-direct','Direct admission'],['uk-rg','Russell Group']]},
  med:{Ireland:[['ie-mbbs']],Germany:[['de-mbbs']]}};
+var fit=document.querySelector('.fitp'),FS=fit&&Q.get('school');
 var LV=[['pg','Master\'s / MBA'],['ug','Bachelor\'s'],['med','Medicine']];
 var st={tab:'country',lv:'pg',c:'',k:'',u:'',r:0},more=false;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -27,7 +27,7 @@ function flag(c){return [c,FL[c]+' '+c]}
 
 var sec=document.createElement('section');sec.className='srp pk';sec.id='pick';
 sec.innerHTML='<div class="wrap"><div class="res" id="sr"><h2 class="pkh">What do you want to check?</h2><div class="seg" role="tablist" aria-label="Choose by">'+[['country','By country'],['university','By university'],['course','By course']].map(function(x){return '<button type="button" role="tab" data-tab="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div id="sr-body"></div><div id="pk-opt"></div><div id="pk-res" aria-live="polite"></div></div></div>';
-var band=document.querySelector('.pc-cur').closest('section');band.parentNode.insertBefore(sec,band);document.body.classList.add('has-pick');
+var band=document.querySelector('.pc-cur').closest('section');band.parentNode.insertBefore(sec,fit||band);document.body.classList.add('has-pick');
 var intro=document.querySelector('.ph-txt h1 + p');if(intro)intro.textContent='Pick a country, university or course, tick what you already have, and see what\'s still missing. This is the same checklist our counsellors use.';
 var B=document.getElementById('sr-body'),O=document.getElementById('pk-opt'),R=document.getElementById('pk-res');
 
@@ -46,7 +46,7 @@ function draw(){
  }
  O.innerHTML=o;
  sec.querySelectorAll('[role=tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===st.tab)});
- result(s,lv);
+ if(fit)document.body.classList.remove('no-pick');else result(s,lv);
  try{localStorage.setItem('us-pick',JSON.stringify(st))}catch(e){}
 }
 function result(s,lv){
@@ -69,7 +69,7 @@ sec.addEventListener('click',function(e){var b=e.target.closest('button'),d=b&&b
  else if(d.tab){if(d.tab===st.tab)return;st={tab:d.tab,lv:'pg',c:'',k:'',u:'',r:0}}
  else if(d.lv){st.lv=d.lv;if(d.lv==='med'&&!MAP.med[st.c])st.c='';st.r=0}
  else if(d.c){st.c=d.c;st.r=0}else if(d.k)st.k=d.k;else if(d.u)st.u=d.u;else if(d.r)st.r=+d.r;else return;
- draw();
+ draw();if(fit){location.href='profile-check.html#pick';return}
  k=Object.keys(d)[0];var f=sec.querySelector(d.more?'#pk-opt [data-c="'+D.countries[6]+'"]':'[data-'+k+'="'+d[k]+'"]');if(f)f.focus({preventScroll:true})});
 sec.addEventListener('input',function(e){if(e.target.id!=='pk-q')return;var q=e.target.value.trim().toLowerCase(),F=document.getElementById('pk-f');if(q.length<2){F.innerHTML='';return}
  var m=D.s.map(function(s,i){return [s,i]}).filter(function(x){return (x[0][0]+' '+x[0][1]).toLowerCase().indexOf(q)>-1}).slice(0,6);
@@ -80,6 +80,7 @@ sec.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='pk
 
 // Where the student starts: the link they came from (?route= & ?for=), else their last choice on this device, else nothing picked
 (function(){
+ if(fit){st.tab='university';st.u=String(D.s.findIndex(function(s){return slug(s[0])===FS}));return}
  var rt=Q.get('route'),fr=Q.get('for')||'',i,c;
  if(rt||fr){
   i=D.s.findIndex(function(s){return fr===s[0]||fr.indexOf(s[0]+' (')===0||fr.indexOf(s[0]+', ')===0});if(i>-1){st.tab='university';st.u=String(i);return}
