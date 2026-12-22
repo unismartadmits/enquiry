@@ -100,6 +100,7 @@
     itemsEl.innerHTML=r.i.map((t,k)=>`<li><label class="pc-item"><input type="checkbox" data-k="${k}"${done.includes(k)?' checked':''}><span>${esc(t)}</span></label></li>`).join('');
     update();
   };
+  let shown='';
   const update=()=>{
     const r=R.find(x=>x.id===cur), done=state[cur]||[], p=Math.round(done.length/r.i.length*100);
     document.getElementById('pct').textContent=p+'%';
@@ -108,12 +109,14 @@
     document.getElementById('level').textContent=p>=80?'Strong. A counsellor can help you polish it.':p>=50?'Good start. A few gaps to close.':'Early stage. Plenty of time to build it, if you start now.';
     const miss=r.i.filter((t,k)=>!done.includes(k));
     missEl.innerHTML=miss.length?miss.map(t=>`<li>${esc(t)}</li>`).join(''):'<li>Nothing missing on this checklist.</li>';
-    const msg='Hi UniSmart, I checked my profile for '+r.n+(qf?' ('+qf+')':'')+': '+p+'% ready. Still missing: '+(miss.slice(0,6).join(', ')||'nothing')+'. Can you help?';
+    const msg='Hi UniSmart, I checked my profile for '+(shown||r.n+(qf?' ('+qf+')':''))+': '+p+'% ready. Still missing: '+(miss.slice(0,6).join(', ')||'nothing')+'. Can you help?';
     document.getElementById('wa').href='https://wa.me/918108772314?text='+encodeURIComponent(msg);
   };
   routesEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.r;state.r=cur;save();render();document.querySelector('.pc-cur').scrollIntoView({behavior:'smooth',block:'center'})});
   itemsEl.addEventListener('change',e=>{const k=+e.target.dataset.k;let d=state[cur]||[];d=e.target.checked?[...new Set([...d,k])]:d.filter(x=>x!==k);state[cur]=d;save();update()});
   render();
+  // used by assets/pick.js: show list `id`; `label` is how the student's choice reads in the WhatsApp message
+  window.usPC={lists:R,show(id,label){if(!R.find(x=>x.id===id))return;cur=id;shown=label;state.r=id;save();render()}};
 }
 </script>
 
@@ -181,7 +184,9 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<link rel="stylesheet" href="assets/school.css?v=96dd6c56"><script src="assets/school.js?v=9c356224"></script>
+<link rel="stylesheet" href="assets/srp.css?v=d4dbc27f"><link rel="stylesheet" href="assets/pick.css?v=63e5086f"><script src="assets/qs2027.js?v=a6c1984d"></script><script src="assets/logos/index.js?v=2d59b825"></script>
+<link rel="stylesheet" href="assets/school.css?v=ea437910"><script src="assets/school.js?v=d859d00b"></script>
+<script src="assets/pick.js?v=a8b02c2b"></script><script src="assets/flow.js?v=32ab7a35"></script>
 <script src="assets/site.js?v=1b635ac9"></script>
 <script src="assets/edw.js?v=8104c11b"></script>
 <script>window.US_LEAD_URL='https://script.google.com/macros/s/AKfycbyAn6Qen6Fv8gFO_hShxO6vNw-QiLlLMx7Of1HcnGBABBVheT2uyEynhe9NlkbEso6Jog/exec';</script><script src="assets/leads.js?v=ed941e77"></script>
