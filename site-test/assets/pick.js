@@ -39,7 +39,7 @@ function draw(){
  }else if(st.tab==='university'){
   var top=D.s.slice(0,24).map(function(x,i){return [String(i),mark(x)+esc(x[0])]});if(s&&+st.u>23)top.unshift([st.u,mark(s)+esc(s[0])]);
   B.innerHTML=chips('u',top,st.u,'⭐ Top');
-  o='<input class="srch" id="pk-q" type="search" autocomplete="off" placeholder="Or type any of '+D.s.length+' universities" aria-label="Search a university"><div class="pkf" id="pk-f"></div>';
+  o='<input class="srch" id="pk-q" type="search" autocomplete="off" placeholder="Or type any of '+D.s.length+' universities" aria-label="Search a university"><div class="pkf" id="pk-f"></div><p class="pkt">University names and logos are trademarks of their owners, used for identification only. No affiliation with or endorsement of UniSmart is implied.</p>';
  }else{
   B.innerHTML=chips('k',C.map(function(c,i){return [String(i),c]}),st.k,'👆 Pick a course');
   if(st.k!==''){var all=D.countries,few=innerWidth<=600&&!more&&all.indexOf(st.c)<6;o='<div class="lv" role="group" aria-label="Country">'+(few?all.slice(0,6):all).map(function(c){return btn('c',c,flag(c)[1],c===st.c)}).join('')+(few?'<button type="button" data-more="1">+'+(all.length-6)+' more</button>':'')+'</div>'}

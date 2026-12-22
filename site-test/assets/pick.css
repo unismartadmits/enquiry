@@ -7,3 +7,4 @@
 .pk .pkr{margin:18px 0 0;padding:16px 0 0;border-top:1px solid #f2e7ea}.pk .pkr h3{font-size:21px;margin:0 0 4px}.pk .pkr p{margin:0 0 4px;color:#75666b;font-size:14px}.pk .pkr .lv,.pk .pkr .b1{margin-top:10px}.pk .pkr .b1{display:inline-block;border-radius:12px;padding:12px 18px;font-weight:600;text-decoration:none}
 .pk .pkw{text-align:center;color:#75666b;padding:18px 0 4px;margin:0}
 @media(max-width:600px){.pk .lv>span{display:none}.srp.pk .pkh{font-size:20px;margin-bottom:12px}.srp.pk .seg{grid-template-columns:repeat(3,1fr);border-radius:99px}.srp.pk .seg button{padding:10px 0;font-size:12.5px}.srp.pk .lv{gap:6px}.srp.pk .lv button{padding:8px 11px;font-size:12.5px}}
+.pk .pkt{margin:8px 0 0;font-size:11.5px;line-height:1.4;color:#75666b}
