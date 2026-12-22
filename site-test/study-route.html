@@ -131,7 +131,7 @@
   </div>
 </section>
 <script src="assets/logos/index.js?v=2d59b825"></script>
-<link rel="stylesheet" href="assets/school.css?v=c44d22ab"><script src="assets/school.js?v=c71d80fa"></script>
+<link rel="stylesheet" href="assets/school.css?v=d4211b2e"><script src="assets/school.js?v=4be6e8d2"></script>
 <script src="assets/qs2027.js?v=a6c1984d"></script>
 <script>
 (function(){
@@ -159,7 +159,7 @@ function detail(i){var s=D.s[i];if(!s){go('country');return}
  var other=D.s.filter(function(x){return x!==s&&x[1]!==s[1]&&x[2][k0]!=null}).sort(function(a,b){return Math.abs(n(a[2][k0])-r0)-Math.abs(n(b[2][k0])-r0)}).slice(0,4);
  var K=slug(s[0]),X=window.usSchool&&usSchool.get(K);document.body.classList.toggle('us-school',!!X);
  var h='<a class="back" href="#'+(st.tab||'country')+'">‹ Back to results</a>';
- h+=(X?'<div class="xtop">':'')+'<div class="hero"><div class="fl">'+mark(s,1)+' '+FL[s[1]]+'</div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+' · ranked in '+Object.keys(s[2]).length+' QS 2027 business list'+(Object.keys(s[2]).length>1?'s':'')+'</p><a class="more" href="'+PG[s[1]]+'.html">About studying in '+esc(s[1])+' →</a></div>'+(X?usSchool.site(X)+'</div>'+usSchool.photos(X):'');
+ h+=(X&&!X.basic?'<div class="xtop">':'')+'<div class="hero"><div class="fl">'+mark(s,1)+' '+FL[s[1]]+'</div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+' · ranked in '+Object.keys(s[2]).length+' QS 2027 business list'+(Object.keys(s[2]).length>1?'s':'')+'</p><a class="more" href="'+PG[s[1]]+'.html">About studying in '+esc(s[1])+' →</a></div>'+(X&&!X.basic?usSchool.site(X)+'</div>'+usSchool.photos(X):'');
  h+='<h4 class="dh">QS 2027 ranks</h4><div class="tw"><table class="rt"><thead><tr><th>List</th><th>2027</th><th>2026</th><th>Change</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
  if(X)h+=usSchool.folds(X)+usSchool.fitCard(K,i);
  h+='<div class="ask"><p>Want to know your chances at '+esc(s[0])+', and which scholarships and deadlines fit you? A counsellor maps it out for your profile.</p><a class="b1" href="contact.html#call" data-call>Talk to a counsellor</a></div>';
