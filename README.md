@@ -1,6 +1,9 @@
 # UniSmart Admits: enquiry form
 
-Live link: **https://unismartadmits.github.io/enquiry/?src=<channel>**
+**Moved 22 Dec 2026.** Live link: **https://unismartadmits.com/enquiry/?src=<channel>**
+(repo `unismartadmits/website`, folder `enquiry/`; test copy = `site-test/enquiry/` here).
+The old address https://unismartadmits.github.io/enquiry/ only forwards there and passes `?src=` along.
+Never delete it: DMs, printed QR codes and old posts use it. `admin/`, `book/` and `site-test/` still live here.
 
 `channel` tells the Enquiry Log where the student came from:
 instagram, linkedin, facebook, website, qr, nfc, whatsapp, google, youtube, referral.
@@ -31,5 +34,5 @@ If the script is moved to another Google account and redeployed, paste its new `
 into `EXEC` in `assets/app.js`. Nothing else needs to change.
 
 ## Old link
-`https://atharavwork.github.io/unismart-enquiry/` forwards here (keeping `?src=`), so links
+`https://atharavwork.github.io/unismart-enquiry/` forwards to this address, which forwards to the new one (keeping `?src=`), so links
 already printed or shared keep working.
