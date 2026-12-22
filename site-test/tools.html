@@ -7,14 +7,14 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Calculators and tools | UniSmart Admits</title>
 <meta name="claude:search" content="Demo website for a Mumbai study abroad consultancy, in white with crimson accents. Pages cover undergraduate, medicine, master's and MBA admissions, 14 study destinations, test preparation, education loans and calculators, with enquiry and WhatsApp buttons. A multi-page education consultancy site with a dropdown menu.">
-<meta name="description" content="Study abroad calculators: CGPA to percentage, IELTS overall band and education loan EMI, with the formulas and their limits explained.">
+<meta name="description" content="Study abroad calculators: CGPA, percentage and GPA, and education loan EMI, with the formulas and their limits explained.">
 <meta name="theme-color" content="#AC070D">
 <link rel="icon" href="assets/logo-red.png">
 <link rel="canonical" href="https://unismartadmits.com/tools">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UniSmart Admits">
 <meta property="og:title" content="Calculators and tools | UniSmart Admits">
-<meta property="og:description" content="Study abroad calculators: CGPA to percentage, IELTS overall band and education loan EMI, with the formulas and their limits explained.">
+<meta property="og:description" content="Study abroad calculators: CGPA, percentage and GPA, and education loan EMI, with the formulas and their limits explained.">
 <meta property="og:image" content="https://unismartadmits.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +22,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=554cfe01">
 <link rel="stylesheet" href="assets/edw.css?v=61d59e9e">
+<style>
+.tools.g2{align-items:start;gap:22px}
+.how{margin-top:18px}.how h4{font-size:17px;font-weight:600;margin:0 0 10px}
+.calc .how .fx{margin:0;background:var(--tint);border-radius:12px;padding:12px 14px;color:var(--ink);font-size:15.5px;line-height:1.6}
+.fx>b{display:block;font-size:13px;font-weight:600;color:var(--mut)}.fx small{display:block;font-size:13.5px;color:var(--mut)}
+.st{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+.st li{counter-increment:s;position:relative;padding:0 0 14px 40px}
+.st li:before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);font-weight:600;font-size:14px;display:grid;place-items:center}
+.st li:only-child{padding-left:0}.st li:only-child:before{display:none}
+.st .t{display:block;font-size:14px;color:var(--mut)}.st .e{display:block;font-size:16.5px;line-height:1.55}
+.st .e>b{font-weight:600;white-space:nowrap}.st .yn{color:var(--red)}
+.say{font-size:15.5px;line-height:1.55;color:var(--ink)!important;border-top:1px solid var(--line);padding-top:14px;margin:0!important}
+.bar{height:14px;border-radius:7px;background:var(--ink);overflow:hidden;margin:14px 0 10px}.bar i{display:block;height:100%;background:var(--red)}
+.lg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--mut)}.lg b{display:block;font-size:16.5px;color:var(--ink);font-weight:600}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--red);margin-right:6px}.lg i.k{background:var(--ink)}
+.ask{font-weight:700;font-size:14.5px;color:var(--ink)!important;margin:12px 0 8px!important}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sg button{font:inherit;font-weight:600;font-size:15.5px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+.sg button[aria-pressed=true]{border-color:var(--red);color:var(--red);background:#fdf6f6}
+.calc .two{align-items:end}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.calc .outs .out{margin:0;display:block}.outs .out:only-child{grid-column:1/-1}.outs .out span{display:block;font-size:14px}
+.blk+.blk{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}.blk h5{font-size:15.5px;font-weight:600;margin:0 0 8px}
+.blk .t{display:block;font-size:14px;color:var(--mut);margin-top:12px}.blk .e{font-size:19px;line-height:1.5}.blk .e>b{font-weight:600}.yn{color:var(--red)}
+.calc .blk .say{border:0;padding:4px 0 0}
+@media(max-width:1000px){.tools.g2{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -43,22 +68,16 @@
 <main>
 <section class="ph"><div class="wrap ph-in"><div class="ph-txt"><p class="crumb"><a href="index.html">Home</a> / Tools</p><h1><b class="u">Calculators</b> and tools</h1><p>Quick answers while you plan. Every result is an estimate, and we show how it is worked out.</p><div class="ph-btns"><a class="btn btn-red" href="contact.html#call" data-call>Book a Call</a><a class="btn btn-ol" href="index.html#finder">Where can I get in?</a></div><ul class="ph-ticks"><li>1 lakh students guided since 2015</li><li>One counsellor for your whole file</li><li>6 offices across Mumbai</li></ul></div><div class="ph-pic"><div class="arch"><img src="assets/img/study-laptops.jpg" alt="A UniSmart counselling session" width="820" height="1002"></div><span class="chip c1">Loan and visa files</span><span class="chip c2">Document checklists</span></div></div></section>
 <section class="band">
-  <div class="wrap grid g3 tools">
+  <div class="wrap grid g2 tools">
     <form class="card calc" id="cgpa" onsubmit="return false">
-      <h3>CGPA to percentage</h3>
-      <label for="cg-v">Your CGPA</label><input id="cg-v" type="number" inputmode="decimal" min="0" max="10" step="0.01" value="8.2">
-      <label for="cg-m">Multiply by</label><input id="cg-m" type="number" inputmode="decimal" min="1" max="20" step="0.1" value="9.5">
-      <div class="out"><span>Percentage</span><b id="cg-o">77.9%</b></div>
-      <p class="src">Formula: CGPA × multiplier. 9.5 is the common CBSE and many-university rule. Your university may use a different formula on your marksheet; use that one if it does.</p>
-    </form>
-    <form class="card calc" id="ielts" onsubmit="return false">
-      <h3>IELTS overall band</h3>
-      <div class="two"><div><label for="ie-l">Listening</label><input id="ie-l" type="number" inputmode="decimal" min="0" max="9" step="0.5" value="7"></div>
-      <div><label for="ie-r">Reading</label><input id="ie-r" type="number" inputmode="decimal" min="0" max="9" step="0.5" value="6.5"></div>
-      <div><label for="ie-w">Writing</label><input id="ie-w" type="number" inputmode="decimal" min="0" max="9" step="0.5" value="6"></div>
-      <div><label for="ie-s">Speaking</label><input id="ie-s" type="number" inputmode="decimal" min="0" max="9" step="0.5" value="6.5"></div></div>
-      <div class="out"><span>Overall band</span><b id="ie-o">6.5</b></div>
-      <p class="src">The average of the four bands, rounded to the nearest half band (an average ending in .25 rounds up to .5, and .75 rounds up to the next whole band). Source: ielts.org.</p>
+      <h3>CGPA, percentage and GPA</h3>
+      <p class="ask">Which one do you have?</p>
+      <div class="sg" role="group" aria-label="Marks scale"><button type="button" data-k="10" aria-pressed="true">CGPA /10</button><button type="button" data-k="100" aria-pressed="false">%</button><button type="button" data-k="4" aria-pressed="false">GPA /4</button></div>
+      <div class="two"><div><label for="cg-v" id="cg-l">Your CGPA</label><input id="cg-v" type="number" inputmode="decimal" min="0" step="any" value="8.2"></div>
+      <div><label for="cg-m">Your university's multiplier</label><input id="cg-m" type="number" inputmode="decimal" min="1" max="20" step="0.1" value="9.5"></div></div>
+      <div class="outs" id="cg-o" aria-live="polite"></div>
+      <div class="how"><h4>How we got this</h4><div id="cg-h"></div></div>
+      <p class="src">9.5 is the common CBSE rule. If your marksheet shows another number, type that one. There is no single official rule for GPA, so each university may count it a little differently.</p>
     </form>
     <form class="card calc" id="emi" onsubmit="return false">
       <h3>Education loan EMI</h3>
@@ -66,7 +85,8 @@
       <div class="two"><div><label for="em-r">Interest (% a year)</label><input id="em-r" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="10.5"></div>
       <div><label for="em-n">Years</label><input id="em-n" type="number" inputmode="numeric" min="1" max="20" step="1" value="10"></div></div>
       <div class="out"><span>Monthly EMI</span><b id="em-o">₹33,734</b></div>
-      <p class="src" id="em-t">Formula: P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1), with monthly rate r and n months. It leaves out interest during the moratorium and any fees; your lender's figure is final.</p>
+      <div class="how"><h4>How we got this</h4><p class="fx"><b>Formula</b> P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1)<small>P = loan amount, r = interest for one month, n = number of months</small></p><div id="em-h"></div></div>
+      <p class="src" id="em-t">It leaves out interest during the moratorium and any fees; your lender's figure is final.</p>
     </form>
   </div>
 </section>
@@ -79,18 +99,44 @@
 {
   const v = id => parseFloat(document.getElementById(id).value);
   const set = (id, t) => { document.getElementById(id).textContent = t; };
-  const cg = () => { const c = v('cg-v'), m = v('cg-m'); set('cg-o', (c >= 0 && c <= 10 && m > 0) ? (Math.round(c * m * 10) / 10) + '%' : 'Check your numbers'); };
-  const ie = () => { const b = ['ie-l','ie-r','ie-w','ie-s'].map(v); if (b.some(x => !(x >= 0 && x <= 9))) { set('ie-o', 'Bands are 0 to 9'); return; }
-    const a = b.reduce((s, x) => s + x, 0) / 4; const f = a - Math.floor(a);
-    const r = f < 0.25 ? Math.floor(a) : f < 0.75 ? Math.floor(a) + 0.5 : Math.floor(a) + 1; set('ie-o', r.toFixed(1)); };
+  const H = (id, h) => { document.getElementById(id).innerHTML = h; };
+  const u = t => `<b class="yn">${t}</b>`, inr = x => '₹' + Math.round(x).toLocaleString('en-IN'), d = (x, k) => String(+x.toFixed(k));
+  const st = a => '<ol class="st">' + a.map(([t, e, r]) => `<li><span class="t">${t}</span><span class="e">${e} = <b>${r}</b></span></li>`).join('') + '</ol>';
+  let K = 10;
+  const NM = {10: 'CGPA', 100: 'percentage', 4: 'GPA'}, SH = {10: x => d(x,2) + ' / 10', 100: x => d(x,1) + '%', 4: x => d(x,2) + ' / 4'};
+  const cg = () => { const x = v('cg-v'), m = v('cg-m');
+    if (!(x >= 0 && x <= K && m > 0 && (K === 10 || x > 0) && (K === 100 || x / K * 10 * m <= 100.05))) { H('cg-o', '<div class="out"><span>Check your numbers</span></div>'); H('cg-h', ''); return; }
+    const raw = K === 100 ? x / m : 0, over = raw > 10, c = K === 10 ? x : Math.min(10, +(K === 100 ? raw : x / 4 * 10).toFixed(2)), D = {10: c, 100: c * m, 4: c / 10 * 4}, cs = d(c, 2), X = u(d(x, 2)), M = u(d(m, 2));
+    const other = [10, 100, 4].filter(k => k !== K);
+    H('cg-o', other.map(k => `<div class="out"><span>${NM[k][0].toUpperCase() + NM[k].slice(1)}</span><b>${SH[k](D[k])}</b></div>`).join(''));
+    const B = (t, f, e, r, w) => `<div class="blk"><h5>${t}</h5><p class="fx"><b>Formula</b>${f}</p><div class="yours"><span class="t">With your numbers</span><span class="e">${e} = <b>${r}</b></span></div><p class="say">${w}</p></div>`;
+    const one = {
+      '10-100': () => B('CGPA to percentage', 'CGPA × multiplier', `${X} × ${M}`, SH[100](D[100]), `Each CGPA point counts as ${d(m,2)}%. You have ${cs} points.`),
+      '10-4': () => B('CGPA to GPA', 'CGPA ÷ 10 × 4', `${X} ÷ 10 × 4`, SH[4](D[4]), `CGPA is out of 10 and GPA is out of 4. We shrink your marks to the smaller scale.`),
+      '100-10': () => B('Percentage to CGPA', 'Percentage ÷ multiplier', `${u(d(x,2)+'%')} ÷ ${M}`, over ? d(raw, 2) + ', counted as 10 / 10' : SH[10](c), `Every ${d(m,2)}% counts as one CGPA point.` + (over ? ' CGPA stops at 10.' : '')),
+      '100-4': () => B('Percentage to GPA', 'CGPA ÷ 10 × 4', `${cs} ÷ 10 × 4`, SH[4](D[4]), `We use the CGPA from above, then shrink it from 10 to 4.`),
+      '4-10': () => B('GPA to CGPA', 'GPA ÷ 4 × 10', `${X} ÷ 4 × 10`, SH[10](c), `GPA is out of 4 and CGPA is out of 10. We stretch your marks to the bigger scale.`),
+      '4-100': () => B('GPA to percentage', 'CGPA × multiplier', `${cs} × ${M}`, SH[100](D[100]), `We use the CGPA from above. Each point counts as ${d(m,2)}%.`)};
+    H('cg-h', other.map(k => one[K + '-' + k]()).join('')); };
+  document.querySelectorAll('.sg button').forEach(b => b.onclick = () => { K = +b.dataset.k; document.querySelectorAll('.sg button').forEach(o => o.setAttribute('aria-pressed', o === b));
+    document.getElementById('cg-l').textContent = 'Your ' + NM[K]; document.getElementById('cg-v').value = {10: 8.2, 100: 77.9, 4: 3.28}[K]; cg(); });
   const em = () => { const p = v('em-p'), y = v('em-n'), r = v('em-r') / 1200, n = y * 12;
-    if (!(p > 0 && n > 0 && r >= 0)) { set('em-o', 'Check your numbers'); return; }
+    if (!(p > 0 && n > 0 && r >= 0)) { set('em-o', 'Check your numbers'); H('em-h', ''); return; }
     const e = r === 0 ? p / n : p * r * (1 + r) ** n / ((1 + r) ** n - 1);
-    set('em-o', '₹' + Math.round(e).toLocaleString('en-IN')); };
+    set('em-o', inr(e));
+    const g = (1 + r) ** n, R = v('em-r'), yr = y === 1 ? 'year' : 'years', tot = e * n, i = tot - p, w = p / tot * 100;
+    // show just enough decimals that the printed sum gives the printed EMI
+    let k = 4; while (k < 9 && Math.round(Math.round(p*r) * +g.toFixed(k) / (+g.toFixed(k) - 1)) !== Math.round(e)) k++;
+    const a = r === 0 ? [['Count the months', `${u(d(y,2))} ${yr} × 12`, d(n,2) + ' months'], ['Split the loan equally', `${u(inr(p))} ÷ ${d(n,2)}`, inr(e)]] : [
+      ['Count the months (n)', `${u(d(y,2))} ${yr} × 12`, d(n,2) + ' months'],
+      ['Interest for one month (r)', `${u(d(R,2) + '%')} ÷ 12`, d(r*100,4) + '%, or ' + d(r,6)],
+      ['First month\'s interest (P × r)', `${u(inr(p))} × ${d(r,6)}`, inr(p*r)],
+      ['Growth over all the months (1+r)<sup>n</sup>', `${d(1+r,6)} multiplied by itself ${d(n,2)} times`, d(g,k)],
+      ['Put it all together', `${inr(p*r)} × ${d(g,k)} ÷ (${d(g,k)} − 1)`, inr(e) + ' a month']];
+    H('em-h', st(a) + `<div class="say"><b>In simple words:</b> you pay ${inr(e)} every month for ${d(n,2)} months.<div class="bar"><i style="width:${w}%"></i></div><div class="lg"><span><i></i>Loan you took<b>${inr(p)}</b></span><span><i class="k"></i>Interest<b>${inr(i)}</b></span><span>Total you pay<b>${inr(tot)}</b></span></div></div>`); };
   document.getElementById('cgpa').addEventListener('input', cg);
-  document.getElementById('ielts').addEventListener('input', ie);
   document.getElementById('emi').addEventListener('input', em);
-  cg(); ie(); em();
+  cg(); em();
 }
 </script>
 
