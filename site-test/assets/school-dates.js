@@ -638,5 +638,120 @@ window.usSchoolDates={
   "course":"Management","intake":"September 2027","url":"https://business.dcu.ie/course/management-business/","src":"business.dcu.ie, Dec 2026","checked":"2026-12-23","check":false,
   "rounds":[
    {"n": "If you are from outside the EU", "d": "2027-07-01T18:29:00Z", "day": true},
-   {"n": "If you are from the EU", "d": "2027-07-31T18:29:00Z", "day": true}]}
+   {"n": "If you are from the EU", "d": "2027-07-31T18:29:00Z", "day": true}]},
+ "indiana-kelley":{
+  "course":"MBA","intake":"Fall 2027","url":"https://kelley.iu.edu/programs/full-time-mba/admissions/process-timeline.html","src":"kelley.iu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-01T18:29:00Z", "day": true},
+   {"n": "Round 2, advised for international", "d": "2026-12-15T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-02-15T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-04-01T18:29:00Z", "day": true}]},
+ "kedge-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://student.kedge.edu/how-to-apply","src":"student.kedge.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Session 1", "d": "2026-11-08T18:29:00Z", "day": true},
+   {"n": "Session 2", "d": "2026-11-22T18:29:00Z", "day": true},
+   {"n": "Session 3", "d": "2026-12-06T18:29:00Z", "day": true},
+   {"n": "Session 4", "d": "2027-01-03T18:29:00Z", "day": true},
+   {"n": "Session 5", "d": "2027-01-17T18:29:00Z", "day": true},
+   {"n": "Session 6", "d": "2027-01-31T18:29:00Z", "day": true},
+   {"n": "Session 7", "d": "2027-02-14T18:29:00Z", "day": true},
+   {"n": "Session 8", "d": "2027-02-28T18:29:00Z", "day": true},
+   {"n": "Session 9", "d": "2027-03-14T18:29:00Z", "day": true}]},
+ "university-of-bath-school-of-management":{
+  "course":"Business Analytics","intake":"September 2027","url":"https://www.bath.ac.uk/guides/how-to-apply-for-a-school-of-management-msc/","src":"bath.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "If you apply from outside the UK", "d": "2027-06-30T18:29:00Z", "day": true},
+   {"n": "If you live in the UK", "d": "2027-08-31T18:29:00Z", "day": true}]},
+ "cardiff-business-school-cardiff-university":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.cardiff.ac.uk/study/postgraduate/taught/courses/course/digital-operations-and-logistics-management-msc","src":"cardiff.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["By end of August", "Cardiff normally closes applications at the end of August, and sooner if the course is full. Places go to those who apply first. Classes start on 27 September 2027."],
+  "rounds":[
+   ]},
+ "tbs-education":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.tbs-education.com/programs/master-of-science-programs/faq/","src":"tbs-education.com, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "TBS does not show a closing date for its MSc courses. It answers within days of your video interview. Most courses start once a year, in September."],
+  "rounds":[
+   ]},
+ "dartmouth-tuck":{
+  "course":"MBA","intake":"Fall 2027","url":"https://tuck.dartmouth.edu/admissions/important-dates","src":"tuck.dartmouth.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-09-24T21:00:00Z"},
+   {"n": "Round 2, last advised for international", "d": "2027-01-05T22:00:00Z"},
+   {"n": "Round 3", "d": "2027-03-24T21:00:00Z"}]},
+ "emory-goizueta":{
+  "course":"MBA","intake":"Fall 2027","url":"https://goizueta.emory.edu/full-time-mba/two-year-mba/admissions","src":"goizueta.emory.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-09-30T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-06T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-17T18:29:00Z", "day": true}]},
+ "strathclyde-business-school":{
+  "course":"Marketing","intake":"September 2027","url":"https://www.strath.ac.uk/studywithus/postgraduatetaught/applicationdeadlines/","src":"strath.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Strathclyde has shown closing dates only for January 2027 so far, and not yet for September 2027. Scholarships are decided until 31 July 2027, so apply early."],
+  "rounds":[
+   ]},
+ "neoma-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://neoma-bs.com/programmes/master-management","src":"neoma-bs.com, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Apply by the end of June", "d": "2027-06-30T18:29:00Z", "day": true}]},
+ "bath-school-of-management":{
+  "course":"Management","intake":"September 2027","url":"https://www.bath.ac.uk/guides/how-to-apply-for-a-school-of-management-msc/","src":"bath.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "If you apply from outside the UK", "d": "2027-06-30T18:29:00Z", "day": true},
+   {"n": "If you live in the UK", "d": "2027-08-31T18:29:00Z", "day": true}]},
+ "nottingham-university-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.nottingham.ac.uk/pgstudy/course/taught/supply-chain-and-operations-management-msc","src":"nottingham.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Until the course is full", "Nottingham shows no closing date. It can stop taking applications when the course is full, so apply early. Classes start in September 2027."],
+  "rounds":[
+   ]},
+ "trinity-college-dublin":{
+  "course":"Management","intake":"September 2027","url":"https://www.tcd.ie/business/programmes/masters-programmes/faqs/","src":"tcd.ie, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Closing date, sooner if full", "d": "2027-07-31T18:29:00Z", "day": true}]},
+ "case-western-weatherhead":{
+  "course":"Supply Chain","intake":"August 2027","url":"https://case.edu/weatherhead/academics/specialty-masters-programs/master-supply-chain-management/admission-information","src":"case.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early action", "d": "2026-11-11T18:29:00Z", "day": true},
+   {"n": "Early decision", "d": "2027-01-20T18:29:00Z", "day": true},
+   {"n": "Scholarship priority", "d": "2027-03-31T18:29:00Z", "day": true},
+   {"n": "Regular", "d": "2027-04-30T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-06-02T18:29:00Z", "day": true},
+   {"n": "Extended, if seats are left", "d": "2027-07-30T18:29:00Z", "day": true}]},
+ "sheffield-university-management-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://sheffield.ac.uk/postgraduate/deadlines","src":"sheffield.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "If you need a visa", "d": "2027-08-26T18:29:00Z", "day": true},
+   {"n": "If you do not need a visa", "d": "2027-09-03T18:29:00Z", "day": true}]},
+ "university-of-miami-business-school":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.mbs.miami.edu/graduate/graduate-how-to-apply.html","src":"mbs.miami.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-01T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Round 4, last for international", "d": "2027-04-02T18:29:00Z", "day": true},
+   {"n": "Final, US only", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "knauss-school-of-business":{
+  "course":"Supply Chain","intake":"Fall 2027","url":"https://www.sandiego.edu/business/admission-and-aid/graduate/msscm-how-to-apply.php","src":"sandiego.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-04-01T18:29:00Z", "day": true},
+   {"n": "Round 5, last for international", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "Extended, US only", "d": "2027-07-15T18:29:00Z", "day": true}]},
+ "luiss-business-school":{
+  "course":"Management","intake":"Autumn 2027","url":"https://www.luiss.it/en/orientation-and-admissions/admission-procedures/masters-degree-admissions/admission-masters-degrees-20262027-extra-eu/certified-selection-students-outside-eu-and-schengen-area","src":"luiss.it, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "If you are from outside the EU", "d": "2027-03-31T18:29:00Z", "day": true}]},
+ "lubin-school-of-business-pace-university":{
+  "course":"MBA","intake":"Fall 2027","url":"https://catalog.pace.edu/graduate/general-university/graduate-admissions/application-deadlines/","src":"catalog.pace.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Last date for international", "d": "2027-06-01T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-08-01T18:29:00Z", "day": true}]},
+ "lusem":{
+  "course":"Finance","intake":"August 2027","url":"https://www.lunduniversity.lu.se/lubas/i-uoh-lu-EAGFN","src":"lunduniversity.lu.se, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Closing date", "d": "2027-01-15T18:29:00Z", "day": true}]},
+ "american-kogod":{
+  "course":"MBA","intake":"Fall 2027","url":"https://kogod.american.edu/programs-admissions/mba/admissions/application-deadlines","src":"kogod.american.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Scholarship priority", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-03-15T18:29:00Z", "day": true}]}
 };
