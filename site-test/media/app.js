@@ -175,6 +175,22 @@ function putBack(q, dn = 1) {
   commit(patch, 'Photo is back', null, dn);
 }
 
+/* ---------- the photo each spot started with ---------- */
+const FORM0 = {'USA': 'https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=1200&q=70&auto=format&fit=crop', 'UK': 'https://images.unsplash.com/photo-1486299267070-83823f5448dd?w=1200&q=70&auto=format&fit=crop', 'Canada': 'https://lh3.googleusercontent.com/d/1dGm7ND4zkLh-zYbfkO7CGQm9f2aSylgF=w1200', 'Germany': 'https://lh3.googleusercontent.com/d/1tc9SaKrKR7Wam1yXiJPhQ2fxi871fwfM=w1200', 'France': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=70&auto=format&fit=crop', 'Italy': 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200&q=70&auto=format&fit=crop', 'Ireland': 'https://lh3.googleusercontent.com/d/1uBzleXcHq7zdEr2i9Pr6ZVH_cwaJYYfq=w1200', 'Luxembourg': 'https://lh3.googleusercontent.com/d/1wwjVwKVX3ls0WaOenlSu8hguRYqlv0q6=w1200', 'Sweden': 'https://lh3.googleusercontent.com/d/14AloV_ZDoxf8-gYXl1XjGC1beJ7cbgmO=w1200', 'Switzerland': 'https://lh3.googleusercontent.com/d/1SgWSlTmu8Nzv3l4Tkm7eeDVUjwpHbiRz=w1200', 'Dubai': 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=70&auto=format&fit=crop', 'Singapore': 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1200&q=70&auto=format&fit=crop', 'Australia': 'https://lh3.googleusercontent.com/d/1GT4wbyyhX1uGnuF2YDb2ytO2CJwmQ9k_=w1200', 'New Zealand': 'https://lh3.googleusercontent.com/d/1SNE-0MIRG9ae-Ypa4NqJ6Axd8ikBAnl4=w1200'}; // country pictures of the enquiry form as they were on 23 Dec 2026
+function orig() { // {u} a photo, {d} the built-in drawing, null for a photo the user added
+  if (tab === 'web') { const s = E.s.s, l = items(s), i = E.x ? E.x.x.i : T[s.type].add ? null : s.units.findIndex((_, q) => !l.some(y => y.i === q)); return i != null && s.units[i] ? {u: s.units[i].src, c: s.units[i].cap, s: s.units[i].sub} : null; }
+  if (tab === 'card') return {u: E.t === 'lo' ? 'card/logo.png' : 'card/founder.webp'};
+  const c = FORM0[E.k.slice(2)]; return c ? {u: c} : E.x.blank ? null : {d: E.k === 'course' ? DRAW.course : DRAW.country};
+}
+function useOrig() {
+  const o = orig(); if (!o) return; if (!o.u) { $('dlg').hidden = true; return remove(E.i, E.j); } // back to the drawing, the photo waits in Removed
+  keep(); push(); E.f = o.u; E.e = D0(); if (T[E.t].cap) { E.c = o.c || ''; E.c2 = o.s || ''; } loadImg();
+}
+function origBox() {
+  const o = orig(); if (!o) return ''; const on = o.u && E.f === o.u && same(E.e, D0());
+  return `<div class="og"><i class="${E.t === 'lo' ? 'logo' : ''}" style="${o.d ? `background-image:url(&quot;${esc(o.d)}&quot;)` : bg(o.u)}"></i><div><b>Original ${o.d ? 'drawing' : E.t === 'lo' ? 'logo' : 'photo'}</b><small>${on ? 'You are using it now' : 'What this spot started with'}</small></div>${on ? '' : '<button class="b" data-do="og">Use original</button>'}</div>`;
+}
+
 /* ---------- photo editor ---------- */
 const SH = [['fit', 'Best fit'], ['1', 'Square'], ['0.8', 'Tall'], ['1.777', 'Wide']];
 const D0 = () => ({sh: 'fit', z: 1, x: 0, y: 0, r: 0, fh: 1, fv: 1, br: 100, ct: 100, op: 100, dk: 0});
@@ -203,12 +219,12 @@ function lib() { const m = new Set(); for (const f in WEB) WEB[f].forEach(s => s
 function ed() {
   const t = T[E.t], lo = E.t === 'lo', old = E.x && !E.x.blank, n = tab === 'web' && old ? uses(idOf(E.s.s, E.x.x)) : 1, TB = [['photo', old ? 'Replace' : 'Photo']];
   if (img && !lo) TB.push(['crop', 'Crop'], ['light', 'Light']); if (img && (t.txt || E.t === 'e')) TB.push(['text', 'Behind text']); if (!TB.some(x => x[0] === E.tab) && !E.load) E.tab = 'photo';
-  const p = {photo: () => `<div class="src"><label class="b p">From this device<input type="file" id="file" accept="image/*" hidden></label>${lo ? '' : `<button class="b" data-do="lib">Website photos</button>`}</div><div class="lib" ${E.lib ? '' : 'hidden'}>${E.lib ? lib().map(f => `<button data-lib="${f}" aria-label="${esc(NM[f] || f)}" style="${bg('assets/img/' + f + '.jpg')}"></button>`).join('') : ''}</div>${t.cap ? `<label for="cap">Caption</label><input type="text" id="cap" maxlength="80" value="${esc(E.c)}">` : ''}${t.cap === 2 ? `<label for="cap2">Small line under it</label><input type="text" id="cap2" maxlength="140" value="${esc(E.c2)}">` : ''}`,
+  const p = {photo: () => `<div class="src"><label class="b p">From this device<input type="file" id="file" accept="image/*" hidden></label>${lo ? '' : `<button class="b" data-do="lib">Website photos</button>`}</div>${origBox()}<div class="lib" ${E.lib ? '' : 'hidden'}>${E.lib ? lib().map(f => `<button data-lib="${f}" aria-label="${esc(NM[f] || f)}" style="${bg('assets/img/' + f + '.jpg')}"></button>`).join('') : ''}</div>${t.cap ? `<label for="cap">Caption</label><input type="text" id="cap" maxlength="80" value="${esc(E.c)}">` : ''}${t.cap === 2 ? `<label for="cap2">Small line under it</label><input type="text" id="cap2" maxlength="140" value="${esc(E.c2)}">` : ''}`,
     crop: () => `${E.t === 'fo' ? '' : `<label>Shape</label><div class="chs">${SH.map(([k, m]) => `<button data-sh="${k}" class="${E.e.sh === k ? 'on' : ''}"><i style="aspect-ratio:${k === 'fit' ? E.as : k}"></i>${m}</button>`).join('')}</div>`}${sld('z', 'Zoom', 1, 3, E.e.z)}<label>Turn and flip</label><div class="chs"><button data-tr="l">${I.l}Left</button><button data-tr="r">${I.r}Right</button><button data-tr="h">${I.h}Mirror</button><button data-tr="v">${I.v}Flip</button></div>`,
     light: () => sld('br', 'Brightness', 50, 150, E.e.br) + sld('ct', 'Contrast', 50, 150, E.e.ct),
     text: () => E.t === 'e' ? `<p class="hint">Words sit on top of this photo, so it is kept faint.${E.k === 'course' ? '' : ' This setting is shared by all country pictures.'}</p>` + sld('st', 'Photo strength (opacity)', 5, 60, E.st) : `<p class="hint">Words sit on top of this photo. Use these so they stay easy to read.</p>` + sld('op', 'Photo strength (opacity)', 20, 100, E.e.op) + sld('dk', 'Dark layer', 0, 80, E.e.dk)}[E.tab] || (() => '');
   $('dlg').hidden = false;
-  $('dlg').innerHTML = `<div class="box edb" role="dialog" aria-modal="true" aria-label="Photo editor"><div class="edh"><h2>${old ? 'Edit this picture' : 'Add a photo'}</h2><button data-do="un" id="un">Undo</button><button data-do="rs" id="rs">Reset</button></div><div class="two"><div class="stage"><div class="cvw ${E.t === 'fo' ? 'c' : ''} ${lo ? 'lo' : ''}">${img ? `<canvas id="cv" aria-label="Photo, drag to move"></canvas>${t.cap ? `<span id="cvt">${esc(E.c)}</span>` : E.t === 'e' ? `<b id="cvt">${E.k === 'course' ? 'Courses' : 'Countries'} you like</b>` : ''}` : `<em>${E.load ? 'Opening the photo...' : esc(E.err || 'Choose a photo to start')}</em>`}</div>${img && !lo ? `<div class="cmp"><span>${E.e.sh === 'fit' ? 'Drag the photo to move it' : 'The page trims this shape to fit its spot'}</span><button id="cmp">Hold to see original</button></div>` : ''}</div><div><div class="edt">${TB.map(([k, m]) => `<button data-et="${k}" class="${k === E.tab ? 'on' : ''}">${I[k]}${m}</button>`).join('')}</div><div class="pan">${p()}</div>${n > 1 ? `<div class="allp"><span>Used on ${n} pages. Change</span><div class="sw"><button data-all="0" class="${E.all ? '' : 'on'}">Only here</button><button data-all="1" class="${E.all ? 'on' : ''}">All ${n} pages</button></div></div>` : ''}</div></div><div class="end"><button class="b" data-do="no">Cancel</button><button class="b p" data-do="ok" id="ok" ${img ? '' : 'disabled'}>${old ? 'Use this picture' : 'Add photo'}</button></div></div>`;
+  $('dlg').innerHTML = `<div class="box edb" role="dialog" aria-modal="true" aria-label="Photo editor"><div class="edh"><h2>${old ? 'Edit this picture' : 'Add a photo'}</h2><button data-do="un" id="un">Undo</button><button data-do="rs" id="rs">Reset</button></div><div class="two"><div class="stage"><div class="cvw ${E.t === 'fo' ? 'c' : ''} ${lo ? 'lo' : ''}">${img ? `<canvas id="cv" aria-label="Photo, drag to move"></canvas>${t.cap ? `<span id="cvt">${esc(E.c)}</span>` : E.t === 'e' ? `<b id="cvt">${E.k === 'course' ? 'Courses' : 'Countries'} you like</b>` : ''}` : `<em>${E.load ? 'Opening the photo...' : esc(E.err || 'Choose a photo to start')}</em>`}</div>${img && !lo ? `<div class="cmp"><span>${E.e.sh === 'fit' ? 'Drag the photo to move it' : 'The page trims this shape to fit its spot'}</span><button id="cmp">Hold to compare</button></div>` : ''}</div><div><div class="edt">${TB.map(([k, m]) => `<button data-et="${k}" class="${k === E.tab ? 'on' : ''}">${I[k]}${m}</button>`).join('')}</div><div class="pan">${p()}</div>${n > 1 ? `<div class="allp"><span>Used on ${n} pages. Change</span><div class="sw"><button data-all="0" class="${E.all ? '' : 'on'}">Only here</button><button data-all="1" class="${E.all ? 'on' : ''}">All ${n} pages</button></div></div>` : ''}</div></div><div class="end"><button class="b" data-do="no">Cancel</button><button class="b p" data-do="ok" id="ok" ${img ? '' : 'disabled'}>${old ? 'Use this picture' : 'Add photo'}</button></div></div>`;
   paint();
 }
 function render(cv, e, W, orig) {
@@ -230,7 +246,7 @@ function keep() { if ($('cap')) E.c = $('cap').value.trim(); if ($('cap2')) E.c2
 function pickf(f) { keep(); push(); E.f = f; const k = E.e.sh; E.e = D0(); E.e.sh = k; loadImg(); }
 function shrink(file, max, type) { return new Promise((ok, bad) => { const u = URL.createObjectURL(file), m = new Image(); m.onload = () => { const k = Math.min(1, max / Math.max(m.naturalWidth, m.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(m.naturalWidth * k)); c.height = Math.max(1, Math.round(m.naturalHeight * k)); const g = c.getContext('2d'); if (type === 'image/jpeg') { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); } g.imageSmoothingQuality = 'high'; g.drawImage(m, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL(type, .88)); }; m.onerror = () => { URL.revokeObjectURL(u); bad(new Error('That file is not a photo we can open. Please use JPG or PNG.')); }; m.src = u; }); }
 async function ok() {
-  keep(); const me = E, old = me.x && !me.x.blank;
+  keep(); const me = E, og = orig(), old = me.x && !me.x.blank;
   if (old && !touched()) { $('dlg').hidden = true; return; }
   const bt = $('ok'); bt.disabled = true; bt.textContent = 'Saving...'; busy++; status(); $('dlg').firstChild.classList.add('busy');
   const patch = {src: {}}; let u;
@@ -238,7 +254,8 @@ async function ok() {
     const photo = !old || me.f !== me.f0 || !same(me.e, me.e0);
     if (photo) {
       const fresh = /^data:/.test(me.f);
-      if (me.t === 'lo') u = fresh ? (await api('upload', {data: me.f})).url : me.f;
+      if (!fresh && same(me.e, D0()) && me.f === (og && og.u)) u = me.f; // the original is used as it is
+      else if (me.t === 'lo') u = fresh ? (await api('upload', {data: me.f})).url : me.f;
       else if (!fresh && same(me.e, D0()) && !T[me.t].nat && (tab === 'web' || me.t === 'fo' && /^card\//.test(me.f))) u = me.f; // an untouched website photo is used as it is
       else { const c = document.createElement('canvas'), W = me.t === 'fo' ? 520 : (me.e.sh === 'fit' ? me.as : +me.e.sh) < 1 ? 1000 : 1200; render(c, me.e, W); const data = c.toDataURL('image/jpeg', .86);
         const [a, b] = await Promise.all([api('upload', {data}), fresh ? api('upload', {data: me.f}) : {url: me.f}]); u = a.url; if (OURS.test(b.url)) patch.src[u] = {o: b.url, e: me.e}; if (fresh) cacheImg[b.url] = me.f; }
@@ -248,7 +265,8 @@ async function ok() {
   if (tab === 'web') {
     const s = me.s.s, l = items(s), tt = T[me.t], put = x => { if (u) { if (x.i != null && u === s.units[x.i].src) delete x.u; else x.u = u; } }; patch.web = {};
     if (old) { const x = l[me.j], bu = x.i != null ? s.units[x.i] : null, id = idOf(s, x); put(x); if (tt.cap) { if (bu && me.c === bu.cap) delete x.c; else x.c = me.c; if (tt.cap === 2) { if (bu && me.c2 === bu.sub) delete x.s; else x.s = me.c2; } }
-      if (me.all && u) for (const f in WEB) WEB[f].forEach(q => { if (q === s) { l.forEach(y => { if (idOf(s, y) === id) y.u = u; }); return; } const m = items(q); let hit = 0; m.forEach(y => { if (idOf(q, y) === id) { y.u = u; hit = 1; } }); if (hit) patch.web[q.key] = pack(q, m); }); }
+      const setu = (q, y) => { const b = y.i != null && q.units[y.i].src; if (b && /^assets\//.test(u) && USMedia.base(b) === USMedia.base(u)) delete y.u; else y.u = u; };
+      if (me.all && u) for (const f in WEB) WEB[f].forEach(q => { if (q === s) { l.forEach(y => { if (idOf(s, y) === id) setu(s, y); }); return; } const m = items(q); let hit = 0; m.forEach(y => { if (idOf(q, y) === id) { setu(q, y); hit = 1; } }); if (hit) patch.web[q.key] = pack(q, m); }); }
     else { const x = tt.add ? {n: 1} : {i: s.units.findIndex((_, q) => !l.some(y => y.i === q))}; x.u = u; if (tt.cap) x.c = me.c; if (tt.cap === 2) x.s = me.c2; if (tt.add) l.push(x); else { l.push(x); l.sort((a, b) => a.i - b.i); } actI = l.indexOf(x); }
     patch.web[s.key] = pack(s, l);
   } else if (tab === 'card') { patch.card = {[me.k]: u === `card/${me.k === 'logo' ? 'logo.png' : 'founder.webp'}` ? null : u}; actI = 0; }
@@ -274,7 +292,7 @@ document.addEventListener('click', e => {
   else if (d.tab || d.page) { if (d.tab) tab = d.tab; else page = d.page; act = 0; actI = -1; $('toast').hidden = true; draw(); $('list').scrollTop = 0; }
   else if (d.lib) pickf('assets/img/' + d.lib + '.jpg'); else if (d.back != null) putBack(+d.back); else if (d.du) who('deluser', d.du, 'Removed. That account can no longer make changes.');
   else if (d.do) { const it = t.closest('.it'), i = +(it || t).dataset.i, j = it ? +it.dataset.j : -1;
-    ({ch: () => edit(i, j), add: () => edit(i, -1), rm: () => remove(i, j), no: () => { $('dlg').hidden = true; }, ok, golive: goLive, lib: () => { keep(); E.lib = !E.lib; ed(); }, undo: () => { $('toast').hidden = true; const u = undo; undo = null; u && u(); },
+    ({ch: () => edit(i, j), add: () => edit(i, -1), rm: () => remove(i, j), no: () => { $('dlg').hidden = true; }, ok, golive: goLive, lib: () => { keep(); E.lib = !E.lib; ed(); }, og: useOrig, undo: () => { $('toast').hidden = true; const u = undo; undo = null; u && u(); },
       un: () => { if (!E.h.length) return; keep(); const [f, q, st] = JSON.parse(E.h.pop()); E.e = q; E.st = st; if (f !== E.f) { E.f = f; loadImg(); } else ed(); }, rs: () => { keep(); push(); const f = E.f; E.f = E.f0 || E.f; E.e = D0(); E.st = E.st0; if (f !== E.f) loadImg(); else ed(); }})[d.do]?.(); }
   else if (d.sec != null) { act = +d.sec; const it = e.target.closest('.it'); actI = it ? +it.dataset.j : -1; document.querySelectorAll('.it.sel').forEach(x => x.classList.remove('sel')); if (it) it.classList.add('sel'); preview(); }
 });
