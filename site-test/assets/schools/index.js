@@ -108,7 +108,7 @@ window.US_SCHOOLS={
 "tbs-education": "6c05b2b0",
 "dartmouth-tuck": "305838f0",
 "emory-goizueta": "5c229e4f",
-"strathclyde-business-school": "527b2ebc",
+"strathclyde-business-school": "190041b1",
 "neoma-business-school": "7773bd82",
 "bath-school-of-management": "7884542a",
 "nottingham-university-business-school": "6d6aceec",

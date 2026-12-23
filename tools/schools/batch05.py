@@ -40,8 +40,8 @@ S('maryland-smith',short='Smith',site='https://www.rhsmith.umd.edu/',route='us-d
  dates=dict(intake='Fall 2027',url='https://www.rhsmith.umd.edu/programs/full-time-mba/admissions',rounds=[('First date','2026-10-01'),('Second date','2026-11-01'),('Scholarship priority, abroad','2026-12-15'),('Scholarship priority, US','2027-01-15'),('Last date for international','2027-03-12'),('Last date, US only','2027-04-15')]))
 
 NE=dict(ielts=6.5,hard=1,note='Newcastle also needs at least 6.0 in each IELTS part.')
-N22={'10':6.3,'100':63,'low':{'10':5.8,'100':58},'h10':': 5.8 to 6.3, depending on your university.','h100':': 58% to 63%, depending on your university.','src':"Newcastle's guide for a 2:2 from India"}
-N21={'10':6.5,'100':65,'low':{'10':6,'100':60},'h10':': 6.0 to 6.5, depending on your university.','h100':': 60% to 65%, depending on your university.','src':"Newcastle's guide for a 2:1 from India"}
+N22={'10':6.3,'100':63,'low':{'10':5.8,'100':58,'t':'less for some colleges'},'h10':': 5.8 to 6.3, depending on your university.','h100':': 58% to 63%, depending on your university.','src':"Newcastle's guide for a 2:2 from India"}
+N21={'10':6.5,'100':65,'low':{'10':6,'100':60,'t':'less for some colleges'},'h10':': 6.0 to 6.5, depending on your university.','h100':': 60% to 65%, depending on your university.','src':"Newcastle's guide for a 2:1 from India"}
 S('newcastle-university-business-school',short='Newcastle',site='https://www.ncl.ac.uk/business/',route='uk-rg',main='management',
  courses=[c('mba','MBA',0,'Master of Business Administration',dict(gpa=N21,eng=NE,note='Newcastle asks for a 2:1 honours degree, and lists these marks for students from India. It also looks at your work experience, and shows no number.',src='ncl.ac.uk, Dec 2026')),
   c('management','Management',1,'Management MSc',dict(gpa=N22,eng=NE,note='Newcastle asks for a 2:2 honours degree, and lists these marks for students from India.',src='ncl.ac.uk, Dec 2026')),
@@ -51,7 +51,7 @@ S('newcastle-university-business-school',short='Newcastle',site='https://www.ncl
  aid=dict(s='Some for abroad',t="Newcastle has Vice-Chancellor's scholarships for master's students from abroad. The Excellence one closes on 8 June 2027."),
  dates=dict(intake='September 2027',url='https://www.ncl.ac.uk/postgraduate/degrees/5504f/',roll=('Ask us for the date','Newcastle does not show a closing date on its course page. Classes start in September 2027, so apply early to leave time for your visa.')))
 
-BI={'10':8,'100':70,'low':{'10':7,'100':60},'h10':': 7.0 to 8.0, depending on your university.','h100':': 60% to 70%, depending on your university.','src':"Bayes's guide for a 2:1 from India"}
+BI={'10':8,'100':70,'low':{'10':7,'100':60,'t':'less for some colleges'},'h10':': 7.0 to 8.0, depending on your university.','h100':': 60% to 70%, depending on your university.','src':"Bayes's guide for a 2:1 from India"}
 BY=dict(ielts=6.5,hard=1,note='Bayes also needs at least 6.0 in each IELTS part.')
 S('bayes-business-school',short='Bayes',site='https://www.bayes.citystgeorges.ac.uk/',route='uk-direct',main='mba',
  courses=[c('mba','MBA',0,'Full-time MBA',dict(gmat=dict(min=555),gmatOld=dict(min=600),greV=dict(min=156),greQ=dict(min=158),eng=dict(ielts=7,hard=1,note='Bayes also needs at least 6.5 in each IELTS part.'),work=dict(min=3),workNote='The class average is 6 years.',note='These are the lowest scores Bayes takes, in a GMAT or a GRE. It gives very few waivers.',src='bayes.citystgeorges.ac.uk, Dec 2026')),
