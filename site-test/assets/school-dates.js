@@ -973,5 +973,109 @@ window.usSchoolDates={
   "course":"Supply Chain","intake":"September 2027","url":"https://www.sussex.ac.uk/study/masters/courses/global-supply-chain-and-logistics-management-msc","src":"sussex.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
   "rounds":[
    {"n": "If you apply from outside the UK", "d": "2027-08-01T18:29:00Z", "day": true},
-   {"n": "If you live in the UK", "d": "2027-09-01T18:29:00Z", "day": true}]}
+   {"n": "If you live in the UK", "d": "2027-09-01T18:29:00Z", "day": true}]},
+ "sydney-business-school-university-of-wollongong":{
+  "course":"Marketing","intake":"August 2027","url":"https://www.uow.edu.au/study/international/apply/","src":"uow.edu.au, Dec 2026","checked":"2026-12-24","check":false,"roll":["4 months before", "Wollongong advises students from abroad to apply at least 4 months before classes start. In 2027 they start on 8 February, 17 May and 23 August."],
+  "rounds":[
+   ]},
+ "boston-college-carroll":{
+  "course":"Finance","intake":"August 2027","url":"https://www.bc.edu/bc-web/schools/carroll-school/graduate/admission.html","src":"bc.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-13T18:29:00Z", "day": true},
+   {"n": "Round 2, best for international", "d": "2027-01-12T18:29:00Z", "day": true},
+   {"n": "Round 3, best for international", "d": "2027-03-09T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-11T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-06-08T18:29:00Z", "day": true}]},
+ "brunel-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.brunel.ac.uk/study/applicants/postgraduate-courses-how-to-apply/postgraduate-courses","src":"brunel.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Date Brunel advises", "d": "2027-07-16T18:29:00Z", "day": true}]},
+ "manitoba-asper":{
+  "course":"Supply Chain","intake":"August 2027","url":"https://umanitoba.ca/graduate-studies/admissions/programs-of-study/supply-chain-management-and-logistics-mscm","src":"umanitoba.ca, Dec 2026","checked":"2026-12-24","check":false,"roll":["Apply months early", "Asper looks at applications as they come in and starts this course once a year, in August. It advises students from abroad to apply many months early."],
+  "rounds":[
+   ]},
+ "smu-cox":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.smu.edu/cox/business-degrees/masters-programs/ms-business-analytics/admissions/deadlines","src":"smu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-13T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-12T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-09T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-04-20T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-05-25T18:29:00Z", "day": true}]},
+ "worcester-polytechnic-institute-foisie":{
+  "course":"Supply Chain","intake":"Fall 2027","url":"https://www.wpi.edu/admissions/graduate/application-requirements","src":"wpi.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Advised by 15 June", "WPI takes applications all year. For business analytics it asks students from abroad to apply by 15 June for fall, or by 6 November for spring."],
+  "rounds":[
+   ]},
+ "university-of-illinois-chicago":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://business.uic.edu/graduate/admissions/","src":"business.uic.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "UIC does not show a 2027 closing date for students from abroad on its business pages yet."],
+  "rounds":[
+   ]},
+ "lehigh-university":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://business.lehigh.edu/academics/graduate/masters-programs/ms-business-analytics/admissions-information","src":"business.lehigh.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-04-01T18:29:00Z", "day": true},
+   {"n": "Round 4, last for international", "d": "2027-05-15T18:29:00Z", "day": true},
+   {"n": "Final, US only", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "rice-jones":{
+  "course":"MBA","intake":"Fall 2027","url":"https://business.rice.edu/mba-admissions/guide","src":"business.rice.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-16T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-06T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-03-31T18:29:00Z", "day": true},
+   {"n": "Round 4, US only", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "fordham-gabelli":{
+  "course":"MBA","intake":"Fall 2027","url":"https://digital.gabelli.fordham.edu/viewbooks/mba-program/","src":"digital.gabelli.fordham.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "We could not open Fordham's own page with the 2027 closing dates. Please ask us before you plan."],
+  "rounds":[
+   ]},
+ "denver-daniels":{
+  "course":"MBA","intake":"Fall 2027","url":"https://daniels.du.edu/denver-mba/admissions","src":"daniels.du.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Next deadline", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "The one after", "d": "2027-03-15T18:29:00Z", "day": true}]},
+ "hhl-leipzig-graduate-school-of-management":{
+  "course":"Management","intake":"September 2027","url":"https://www.hhl.de/application-full-time-mba-program/","src":"hhl.de, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early 1", "d": "2026-11-30T18:29:00Z", "day": true},
+   {"n": "Early 2", "d": "2027-01-31T18:29:00Z", "day": true},
+   {"n": "Early 3", "d": "2027-03-31T18:29:00Z", "day": true},
+   {"n": "Last date if you need a visa", "d": "2027-05-31T18:29:00Z", "day": true},
+   {"n": "EU students only", "d": "2027-06-30T18:29:00Z", "day": true}]},
+ "rome-business-school":{
+  "course":"Supply Chain","intake":"April 2027","url":"https://romebusinessschool.com/specialized-master-in-supply-chain-management-logistics/","src":"romebusinessschool.com, Dec 2026","checked":"2026-12-24","check":false,"roll":["Until places are full", "Rome Business School shows no closing date. Its courses start in April 2027 and places are limited, so apply early for your visa."],
+  "rounds":[
+   ]},
+ "cincinnati-lindner":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://www.business.uc.edu/future-students/admissions-requirements/graduate/application-deadlines.html","src":"business.uc.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Round 3, best for international", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-15T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-07-01T18:29:00Z", "day": true}]},
+ "emlv-business-school":{
+  "course":"Marketing","intake":"October 2027","url":"https://www.emlv.fr/en/programmes/msc-marketing-digital-communication/","src":"emlv.fr, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "EMLV shows no closing date. Its MSc courses start on 1 March and 1 October 2027."],
+  "rounds":[
+   ]},
+ "paris-school-of-business":{
+  "course":"Supply Chain","intake":"October 2027","url":"https://www.psbedu.paris/en/international/faq-future-students","src":"psbedu.paris, Dec 2026","checked":"2026-12-24","check":false,"roll":["First come, first served", "PSB has no fixed closing date and gives places in the order people apply. Its MSc courses in English start in October and February."],
+  "rounds":[
+   ]},
+ "united-international-business-schools":{
+  "course":"Management","intake":"Fall 2027","url":"https://www.uibs.org/admission/","src":"uibs.org, Dec 2026","checked":"2026-12-24","check":false,"roll":["Open all year", "UIBS has no closing date and up to 8 starts a year. If you need a visa, it advises you to apply about 3 months before."],
+  "rounds":[
+   ]},
+ "tasmanian-school-of-business-and-economics":{
+  "course":"Supply Chain","intake":"Semester 2, 2027","url":"https://www.utas.edu.au/study/apply/international-students","src":"utas.edu.au, Dec 2026","checked":"2026-12-24","check":false,"roll":["5 months before", "Most courses here have no closing date. Tasmania advises you to apply at least 5 months before the semester starts if you live abroad."],
+  "rounds":[
+   ]},
+ "universite-paris-dauphine-psl":{
+  "course":"Management","intake":"September 2027","url":"https://dauphine.psl.eu/en/training/masters-degrees/management-and-organization/2nd-year-of-masters-degree-international-business-and-nct-projects/admissions","src":"dauphine.psl.eu, Dec 2026","checked":"2026-12-24","check":false,"roll":["By 23 February", "Dauphine shows two dates for 2027, 14 January and 23 February, and does not say what each one means. Be ready by 14 January and finish before 23 February."],
+  "rounds":[
+   ]},
+ "brighton-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.brighton.ac.uk/international/applying-here/how-to-apply/application-process/index.aspx","src":"brighton.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["2 months before", "Brighton asks students from abroad to apply at least 2 months before the course starts. Courses start in September and January."],
+  "rounds":[
+   ]}
 };
