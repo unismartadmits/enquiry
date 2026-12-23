@@ -41,12 +41,12 @@ for bf in sorted(glob.glob(H+'/batch*.py')):
         js=f'/* Built by tools/schools/build.py: edit the batch file, not this one. */\n(window.usSchoolData=window.usSchoolData||{{}})[{json.dumps(k)}]={t};\n'
         open(f'{O}/{k}.js','w',encoding='utf-8').write(js);IX[k]=hashlib.md5(js.encode()).hexdigest()[:8]
         if 'dates' in d and k not in DT:
-            D=d['dates'];rs=[]
-            for i,r in enumerate(D['rounds'],1):
+            D=d['dates'];rs=[];roll=dict(roll=list(D['roll'])) if 'roll' in D else {}
+            for i,r in enumerate(D.get('rounds',[]),1):
                 n,r=r if isinstance(r,tuple) else (f"{D.get('name','Round')} {i}",r)
                 if ' ' in r:rs.append(dict(n=n,d=datetime.strptime(r,'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo(D['tz'])).astimezone(ZoneInfo('UTC')).strftime('%Y-%m-%dT%H:%M:00Z')))
                 else:rs.append(dict(n=n,d=r+'T18:29:00Z',day=True)) # no closing time given: last minute of that day in India
-            DT[k]=dict(course=x['course'],intake=D['intake'],url=D['url'],src=re.sub(r'^https://(www\.)?|/.*$','',D['url'])+', Dec 2026',checked=b.__dict__.get('READ','2026-12-22'),check=False,rounds=rs)
+            DT[k]=dict(course=x['course'],intake=D['intake'],url=D['url'],src=re.sub(r'^https://(www\.)?|/.*$','',D['url'])+', Dec 2026',checked=b.__dict__.get('READ','2026-12-22'),check=False,**roll,rounds=rs)
 open(O+'/index.js','w').write('/* Finished detailed university pages: slug -> version of its data file. Built by tools/schools/build.py */\nwindow.US_SCHOOLS='+json.dumps(IX,indent=0)+';\n')
 f=A+'/school-dates.js';head=open(f,encoding='utf-8').read().split('window.usSchoolDates=')[0]
 J=lambda o:json.dumps(o,ensure_ascii=False)

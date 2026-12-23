@@ -2,6 +2,7 @@
 // d = exact closing moment in UTC, copied from the school's own page (url). The site shows it in IST.
 // checked = the day (IST) the school's page was last really read and matched; shown to students.
 // day:true = the school gives no closing time. check:true = its page was unclear or unreadable, so the site says "Check the official website".
+// roll = [short line, sentence]: the school gives no dated rounds, so rounds stays empty and this is shown instead.
 window.usSchoolDates={
  "harvard-business-school":{
   "course":"MBA","intake":"Fall 2027","url":"https://www.hbs.edu/mba/admissions/application-dates","src":"hbs.edu, Dec 2026","checked":"2026-12-22","check":false,
@@ -139,5 +140,128 @@ window.usSchoolDates={
   "rounds":[
    {"n": "Round 1", "d": "2026-09-15T18:29:00Z", "day": true},
    {"n": "Round 2", "d": "2027-01-06T18:29:00Z", "day": true},
-   {"n": "Round 3", "d": "2027-04-07T18:29:00Z", "day": true}]}
+   {"n": "Round 3", "d": "2027-04-07T18:29:00Z", "day": true}]},
+ "imperial-business-school":{
+  "course":"MBA","intake":"September 2027","url":"https://www.imperial.ac.uk/business-school/study/mba/full-time-mba/","src":"imperial.ac.uk, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-09-22T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-12T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-16T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-11T18:29:00Z", "day": true}]},
+ "usc-marshall":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.marshall.usc.edu/programs/graduate-programs/mba-programs/full-time-mba/admissions","src":"marshall.usc.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-05T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-04-15T18:29:00Z", "day": true}]},
+ "emlyon-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://em-lyon.com/en/master-in-management","src":"em-lyon.com, Dec 2026","checked":"2026-12-23","check":false,"roll":["Open until April", "emlyon takes applications for the 2027 class from September 2026 to April 2027, while places last."],
+  "rounds":[
+   ]},
+ "duke-fuqua":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.fuqua.duke.edu/programs/daytime-mba/admissions-facts-dates","src":"fuqua.duke.edu, Dec 2026","checked":"2026-12-22","check":false,
+  "rounds":[
+   {"n": "Early action", "d": "2026-09-03T03:59:00Z"},
+   {"n": "Round 1", "d": "2026-10-01T03:59:00Z"},
+   {"n": "Round 2", "d": "2027-01-06T04:59:00Z"},
+   {"n": "Round 3", "d": "2027-03-26T03:59:00Z"}]},
+ "london-school-of-economics":{
+  "course":"Management","intake":"September 2027","url":"https://www.lse.ac.uk/study-at-lse/graduate/masters-in-management","src":"lse.ac.uk, Dec 2026","checked":"2026-12-23","check":false,"roll":["Open until full", "LSE takes applications all through the year and closes a course when it is full, so earlier is better. To be considered for LSE funding, apply by 22 April 2027."],
+  "rounds":[
+   ]},
+ "alliance-manchester-business-school":{
+  "course":"MBA","intake":"September 2027","url":"https://www.alliancembs.manchester.ac.uk/study/mba/full-time-mba/how-to-apply/","src":"alliancembs.manchester.ac.uk, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-01T16:00:00Z"},
+   {"n": "Round 2", "d": "2026-11-01T17:00:00Z"},
+   {"n": "Round 3", "d": "2026-12-01T17:00:00Z"},
+   {"n": "Round 4", "d": "2027-01-04T17:00:00Z"},
+   {"n": "Round 5", "d": "2027-02-01T17:00:00Z"},
+   {"n": "Round 6", "d": "2027-03-01T17:00:00Z"},
+   {"n": "Round 7", "d": "2027-04-01T16:00:00Z"},
+   {"n": "Round 8, last for international", "d": "2027-05-09T16:00:00Z"}]},
+ "chicago-booth":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.chicagobooth.edu/mba/full-time/admissions/how-to-apply","src":"chicagobooth.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-09-16T04:59:00Z"},
+   {"n": "Round 2", "d": "2027-01-08T05:59:00Z"},
+   {"n": "Round 3", "d": "2027-04-02T04:59:00Z"}]},
+ "carnegie-mellon-tepper":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.cmu.edu/tepper/programs/mba/admissions/apply-full-time-mba","src":"cmu.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-09-30T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-08T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-03-03T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-05T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-06-15T18:29:00Z", "day": true}]},
+ "nyu-stern":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.stern.nyu.edu/programs-admissions/full-time-mba/admissions/deadlines","src":"stern.nyu.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-09-16T03:59:00Z"},
+   {"n": "Round 2", "d": "2026-10-16T03:59:00Z"},
+   {"n": "Round 3", "d": "2027-01-16T04:59:00Z"},
+   {"n": "Round 4", "d": "2027-04-16T03:59:00Z"}]},
+ "cornell-johnson":{
+  "course":"MBA","intake":"Fall 2027","url":"https://business.cornell.edu/admissions/graduate/mba/application-guide/important-dates/","src":"business.cornell.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-09-18T03:59:00Z"},
+   {"n": "Round 2", "d": "2027-01-06T04:59:00Z"},
+   {"n": "Round 3", "d": "2027-04-07T03:59:00Z"}]},
+ "edhec-business-school":{
+  "course":"MBA","intake":"September 2027","url":"https://www.edhec.edu/en/programmes/mba-emba/global-mba","src":"edhec.edu, Dec 2026","checked":"2026-12-23","check":false,"roll":["Open until 30 June", "EDHEC takes MBA applications all through the year. Apply before 30 June to start in September, and by 31 January for a scholarship."],
+  "rounds":[
+   ]},
+ "washington-foster":{
+  "course":"MBA","intake":"Fall 2027","url":"https://foster.uw.edu/academics/degree-programs/full-time-mba/admissions/","src":"foster.uw.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-02T06:59:00Z"},
+   {"n": "Round 2, last for international", "d": "2027-01-06T07:59:00Z"},
+   {"n": "Round 3", "d": "2027-03-24T06:59:00Z"}]},
+ "bocconi-university":{
+  "course":"Management","intake":"September 2027","url":"https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions","src":"unibocconi.it, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-29T14:00:00Z"},
+   {"n": "Round 2", "d": "2027-01-26T14:00:00Z"},
+   {"n": "Round 3", "d": "2027-03-11T14:00:00Z"},
+   {"n": "Round 4", "d": "2027-04-29T13:00:00Z"}]},
+ "texas-mccombs":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/admissions/application-process/","src":"mccombs.utexas.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-04-01T18:29:00Z", "day": true}]},
+ "leeds-university-business-school":{
+  "course":"MBA","intake":"September 2027","url":"https://courses.leeds.ac.uk/a992/full-time-mba","src":"courses.leeds.ac.uk, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "International students", "d": "2027-07-30T18:29:00Z", "day": true}]},
+ "university-of-st-gallen":{
+  "course":"Finance","intake":"Autumn 2027","url":"https://www.unisg.ch/en/studying/admission/application-deadlines/","src":"unisg.ch, Dec 2026","checked":"2026-12-23","check":false,"roll":["Apply by 30 April", "For the autumn start, St.Gallen takes Banking and Finance applications from 1 October to 30 April. Some other courses, such as Marketing Management, close on 31 March."],
+  "rounds":[
+   ]},
+ "polimi-graduate-school-of-management":{
+  "course":"MBA","intake":"October 2027","url":"https://www.gsom.polimi.it/en/course/international-full-time-mba","src":"gsom.polimi.it, Dec 2026","checked":"2026-12-23","check":false,"roll":["Open until full", "The school takes applications all through the year and can close early when the class is full. It tells students from outside the EU to apply at least 3 months before the October start."],
+  "rounds":[
+   ]},
+ "toronto-rotman":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.rotman.utoronto.ca/programs/mba-programs/full-time-mba/","src":"rotman.utoronto.ca, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-09-16T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-11-11T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-01-13T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-03-10T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-05-05T18:29:00Z", "day": true}]},
+ "daniels-school-of-business-purdue-university":{
+  "course":"Supply Chain","intake":"August 2027","url":"https://business.purdue.edu/graduate-programs/residential/ms-global-supply-chain-management/application.php","src":"business.purdue.edu, Dec 2026","checked":"2026-12-23","check":false,"roll":["Apply by 1 April", "For the August start, early applications close on 15 December and international applications close on 1 April."],
+  "rounds":[
+   ]},
+ "university-of-edinburgh-business-school":{
+  "course":"MBA","intake":"September 2027","url":"https://www.business-school.ed.ac.uk/mba/full-time/apply/application-deadlines","src":"business-school.ed.ac.uk, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-14T22:59:00Z"},
+   {"n": "Round 2", "d": "2026-11-25T23:59:00Z"},
+   {"n": "Round 3", "d": "2027-01-27T23:59:00Z"},
+   {"n": "Round 4", "d": "2027-03-03T23:59:00Z"},
+   {"n": "Round 5", "d": "2027-04-21T22:59:00Z"},
+   {"n": "Round 6", "d": "2027-06-09T22:59:00Z"}]}
 };

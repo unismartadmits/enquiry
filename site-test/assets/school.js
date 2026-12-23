@@ -23,14 +23,15 @@ function ist(d){var t=new Date(Date.parse(d.d)+198e5),h=t.getUTCHours(),m=t.getU
 function left(d){var day=function(ms){return Math.floor((ms+198e5)/864e5)},n=day(Date.parse(d.d))-day(Date.now());return n<1?'closes today':n===1?'1 day left':n+' days left'}
 // Intake + Deadlines lines, from assets/school-dates.js. States: next date known / not announced yet / check the official website
 function dates(x){var D=(window.usSchoolDates||{})[key(x)];if(!D)return '';
- var now=Date.now(),nx=D.rounds.filter(function(d){return Date.parse(d.d)>now})[0],n=nx&&ist(nx),ck=D.check,
+ var now=Date.now(),nx=D.rounds.filter(function(d){return Date.parse(d.d)>now})[0],n=nx&&ist(nx),ck=D.check,ro=!ck&&D.roll,
  go='<a class="xgo" href="'+D.url+'" target="_blank" rel="noopener">Check the official website</a>',
+ note='<p class="xnote">We took '+(ro?'this':'these dates')+' from the <a class="xgo" href="'+D.url+'" target="_blank" rel="noopener">official website</a> on '+ist({d:D.checked+'T00:00:00Z'}).t+'. Please recheck there before you apply.</p>',
  box=function(b,s,r){return '<div class="xnx"><div>'+b+'<span>'+s+'</span></div>'+(r||'')+'</div>'};
- return fd('in','cal','Intake',ck||nx?D.intake:D.intake+' closed','<p>'+(ck?'Please check the intake on the official website.':nx?'The next '+D.course+' class to apply for starts in '+D.intake.replace(/^F/,'f')+'.':'Applications for '+D.intake.replace(/^F/,'f')+' have closed. The next intake is not announced yet.')+'</p>',D.src)+
- fd('dl','clk','Deadlines',ck?'Check official site':nx?'<span class="xdl">'+n.t+'<b>'+left(nx)+'</b></span>':'Not announced yet',
-  ck?box('<b>Check the official website</b>','We could not confirm the current dates.')+'<p>'+go+'</p>':
+ return fd('in','cal','Intake',ck||nx||ro?D.intake:D.intake+' closed','<p>'+(ck?'Please check the intake on the official website.':nx||ro?'The next '+D.course+' class to apply for starts in '+D.intake.replace(/^F/,'f')+'.':'Applications for '+D.intake.replace(/^F/,'f')+' have closed. The next intake is not announced yet.')+'</p>',D.src)+
+ fd('dl','clk','Deadlines',ck?'Check official site':ro?ro[0]:nx?'<span class="xdl">'+n.t+'<b>'+left(nx)+'</b></span>':'Not announced yet',
+  ck?box('<b>Check the official website</b>','We could not confirm the current dates.')+'<p>'+go+'</p>':ro?box('<b>'+ro[0]+'</b>',ro[1])+note:
   (nx?box('<small>Next: '+nx.n+'</small><b>'+n.t+'</b>',n.x,'<strong>'+left(nx)+'</strong>'):box('<b>Next dates not announced yet</b>','The last dates were:'))+
-  '<dl>'+D.rounds.map(function(d){var i=ist(d);return '<dt>'+d.n+'</dt><dd>'+i.t+' <em>'+(Date.parse(d.d)>now?i.x:'closed')+'</em></dd>'}).join('')+'</dl><p class="xnote">We took these dates from the <a class="xgo" href="'+D.url+'" target="_blank" rel="noopener">official website</a> on '+ist({d:D.checked+'T00:00:00Z'}).t+'. Please recheck there before you apply.</p>','')}
+  '<dl>'+D.rounds.map(function(d){var i=ist(d);return '<dt>'+d.n+'</dt><dd>'+i.t+' <em>'+(Date.parse(d.d)>now?i.x:'closed')+'</em></dd>'}).join('')+'</dl>'+note,'')}
 function key(x){var d=window.usSchoolData;return Object.keys(d).filter(function(k){return d[k]===x})[0]}
 // One number: r = usual range, avg = class average or median, min = advised or required
 function val1(m){return m.r?rg(m.r):m.avg!=null?m.avg:m.min+'+'}
@@ -38,7 +39,7 @@ function sub1(m){return m.r?'most students':m.avg!=null?m.m||'average':'advised'
 function engl(E){return tile('IELTS',E.ielts+'+',E.hard?'needed':E.usual?'most admitted':'advised by school')+(E.toefl?tile('TOEFL',E.toefl+'+',E.toeflNew?'or '+E.toeflNew+'+ on new scale':E.hard?'needed':'out of 120'):E.toeflNew?tile('TOEFL',E.toeflNew+'+','new scale, out of 6'):'')}
 function years(f){var w=f.work,t=!w?'':w.r?w.r[0]+' to '+w.r[1]+' years for most students.':w.avg!=null?'about '+w.avg+' years on average.':'at least '+w.min+' years.';return (t+' '+(f.workNote||'')).trim()}
 function entry(x,f){if(!f)return x.facts?'<p>'+x.facts+'</p>':'';var t='',g=f.gpa,y=years(f),en=f.engNote||(f.eng&&f.eng.note);
- if(g)t+=g.avg4?tile('CGPA',g.avg4+'<i>/4</i>',(g.m||'average')+', US colleges'):g[10]?tile('CGPA',g[10]+'<i>/10</i>','guide for India')+tile('Percentage',g[100]+'%',g.low?'less for IITs and similar':'guide for India'):tile('GPA',g[4]+'+<i>/4</i>','needed');
+ if(g)t+=g.avg4?tile('CGPA',g.avg4+'<i>/4</i>',(g.m||'average')+', US colleges'):g[10]?tile('CGPA',g[10]+'<i>/10</i>','guide for India')+tile('Percentage',g[100]+'%',g.low?g.low.t||'less for IITs and similar':'guide for India'):tile('GPA',g[4]+'+<i>/4</i>','needed');
  if(f.gmat||f.gmatOld)t+=tile(f.gmat?'GMAT':'GMAT (older)',val1(f.gmat||f.gmatOld),sub1(f.gmat||f.gmatOld));if(f.greV)t+=tile('GRE Verbal',val1(f.greV),sub1(f.greV));if(f.greQ)t+=tile('GRE Quant',val1(f.greQ),sub1(f.greQ));if(f.eng)t+=engl(f.eng);
  return '<p>'+(x.facts?x.facts+' ':'')+f.note+'</p>'+(t?'<div class="xsc">'+t+'</div>':'')+(y?'<p><b>Work experience:</b> '+y+'</p>':'')+(en?'<p><b>English:</b> '+en+'</p>':'')}
 function folds(x){var f=crs(x,x.main).fit,e=entry(x,f),c=x.career,h=dates(x)+
@@ -99,7 +100,7 @@ function fitPage(){
  if(f)sec.innerHTML=head+'<div class="fg"><form class="fc" id="fit-f" autocomplete="off"><h2>Your scores</h2>'+
  (f.gpa?'<div class="fr"><p>College marks</p>'+seg('gpa',[['10','CGPA /10'],['100','%'],['4','GPA /4']],'Marks scale')+num('f-gpa','Your CGPA','e.g. 8.2',100,'any')+'</div>':'')+
  (tst?'<div class="fr"><p>Entrance test</p>'+seg('test',[['gmat','GMAT'],['gre','GRE'],['none','Not taken yet']],'Entrance test')+'<div data-show="gmat">'+num('f-gmat','GMAT total',f.gmat?'e.g. 655':'e.g. 740',805,'any')+'</div><div data-show="gre" class="'+(f.greV?'f2':'')+'" hidden>'+(f.greV?num('f-grev','Verbal','e.g. 158',170,1):'')+num('f-greq',f.greV?'Quant':'GRE Quant','e.g. 165',170,1)+'</div></div>':'')+
- (f.eng?'<div class="fr"><p>English test</p>'+seg('eng',[['ielts','IELTS'],['toefl','TOEFL'],['none','Not taken yet']],'English test')+'<div data-show="ielts">'+num('f-ielts','IELTS overall','e.g. 7.5',9,.5)+'</div><div data-show="toefl" hidden>'+num('f-toefl','TOEFL total',f.eng.toefl?'e.g. 110':'e.g. 5',f.eng.toefl?120:6,'any')+'</div></div>':'')+
+ (f.eng?'<div class="fr"><p>English test</p>'+seg('eng',[['ielts','IELTS'],['toefl','TOEFL'],['none','Not taken yet']],'English test')+'<div data-show="ielts">'+num('f-ielts','IELTS overall','e.g. 7.5',9,.5)+'</div><div data-show="toefl" hidden>'+num('f-toefl','TOEFL total',f.eng.toefl||!f.eng.toeflNew?'e.g. 110':'e.g. 5',f.eng.toefl||!f.eng.toeflNew?120:6,'any')+'</div></div>':'')+
  (f.work?'<div class="fr">'+num('f-work','Full-time work experience, in years','e.g. 3',45,'any')+'</div>':'')+
  '<p class="fpriv">Your scores stay on this screen. We don\'t save or send them.</p><div class="fb"><button type="button" class="fsee">See my comparison</button><button type="reset" class="fre">Clear all</button></div></form>'+
  '<div class="fc fres" id="fit-r"><h2>You and '+x.short+'\'s numbers for '+co.n+'</h2><p class="fsum" id="fit-s" aria-live="polite"></p><div id="fit-rows"></div><div class="fkey"><span><i class="k1"></i>'+x.short+'\'s numbers</span><span><i class="k2"></i>You</span></div><p class="fnote">This is a comparison, not a prediction. '+[f.note,f.workNote,f.engNote].filter(Boolean).join(' ')+' Source: '+f.src+'.</p><a class="b1" href="contact.html#call" data-call>Talk to a counsellor about my fit</a></div></div>'+tail;
@@ -135,7 +136,8 @@ function fitPage(){
    else if(st.test==='gre'){if(f.greV)R.push(met('GRE Verbal',val('f-grev',130,170),f.greV,140,170));if(f.greQ)R.push(met('GRE Quant',val('f-greq',130,170),f.greQ,140,170));else R.push(miss('GRE Quant',val('f-greq',130,170),x.short+' gives GMAT numbers only.'))}
    else{var q=f.gmat||f.gmatOld;R.push({h:row('Entrance test','Not yet',q?'GMAT '+(q.avg!=null&&!q.r?q.avg+' <span>'+(q.m||'average')+'</span>':val1(q)):'GRE Quant '+val1(f.greQ),0,1,null,null,'ask','Still to do','You need a GMAT or GRE score.')})}}
   if(f.eng){var E=f.eng;if(st.eng==='none')R.push({h:row('English test','Not yet','IELTS '+E.ielts+'+',0,1,null,null,'ask','Still to do',E.note)});
-   else{var ie=st.eng==='ielts',e=ie?val('f-ielts',0,9,function(v){return v*2%1?'IELTS scores go in steps of 0.5':''}):val('f-toefl',0,120,function(v){return !E.toeflNew&&v<=6?'Enter your total out of 120':!E.toefl&&v>6?'Enter your total on the new scale, 1 to 6':''}),nw=!ie&&(e!=null?e<=6:!E.toefl),need=ie?E.ielts:nw?E.toeflNew:E.toefl,mx=ie?9:nw?6:120,ec=e==null?'':e>=need?'in':'lo';
+   else if(st.eng==='toefl'&&!E.toefl&&!E.toeflNew)R.push(miss('TOEFL',val('f-toefl',0,120),x.short+' lists an IELTS score. A counsellor checks which TOEFL score matches it.'));
+   else{var ie=st.eng==='ielts',e=ie?val('f-ielts',0,9,function(v){return v*2%1?'IELTS scores go in steps of 0.5':''}):val('f-toefl',0,120,function(v){return !E.toefl&&!E.toeflNew?'':!E.toeflNew&&v<=6?'Enter your total out of 120':!E.toefl&&v>6?'Enter your total on the new scale, 1 to 6':''}),nw=!ie&&(e!=null?e<=6:!E.toefl),need=ie?E.ielts:nw?E.toeflNew:E.toefl,mx=ie?9:nw?6:120,ec=e==null?'':e>=need?'in':'lo';
     R.push({c:ec,h:row(ie?'IELTS':'TOEFL',e==null?'–':e,need+'+',ie?5:nw?1:60,mx,[need,mx],e,ec,ec==='in'?(E.hard?'Meets the requirement':E.usual?'In line with admitted students':'Meets the advised score'):(E.hard?'Below the requirement':E.usual?'Below most admitted students':'Below the advised score'),(ec==='lo'?'You can retake the test. ':'')+(E.hard?E.note:''))})}}
   if(f.work)R.push(met('Work years',val('f-work',0,45),f.work,0,12,'',1));
   $('fit-rows').innerHTML=R.map(function(r){return r.h}).join('');
