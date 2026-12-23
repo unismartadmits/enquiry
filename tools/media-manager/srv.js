@@ -1,6 +1,6 @@
 // local test: serves the test site and runs the real Apps Script code with small stand-ins for Google's services
 const http=require('http'),fs=require('fs'),path=require('path'),vm=require('vm');
-const ROOT='/home/user/enquiry/site-test',files={},folders={},props={MEDIA_CLIENT_ID:'815892404036-ele4doejrvrtk3451dt70rc35nomom55.apps.googleusercontent.com'},cache={};let id=0;const nid=()=>'FAKEFILEID'+String(++id).padStart(16,'0');
+const ROOT='/home/user/enquiry/site-test',files={},folders={},props={MEDIA_USERS:'{"main":"main@test.com","users":[]}',MEDIA_CLIENT_ID:'815892404036-ele4doejrvrtk3451dt70rc35nomom55.apps.googleusercontent.com'},cache={};let id=0;const nid=()=>'FAKEFILEID'+String(++id).padStart(16,'0');
 const rows=[['Courses picture',''],['Countries picture',''],['Courses picture strength',22],['Countries picture strength',22],...['USA','UK','Canada','Germany','France','Italy','Ireland','Luxembourg','Sweden','Switzerland','Dubai','Singapore','Australia','New Zealand'].map(c=>['Picture: '+c,''])];
 const sheet={getLastRow:()=>rows.length,getRange:(r,c,n,m)=>({getValues:()=>rows.slice(r-1,r-1+n).map(x=>x.slice(c-1,c-1+m)),setValue:v=>{rows[r-1][c-1]=v}})};
 const F=(i)=>({getId:()=>i,getBlob:()=>({getDataAsString:()=>files[i].d,getContentType:()=>files[i].t,getBytes:()=>files[i].d}),setContent:t=>{files[i].d=t},setSharing(){},getParents:()=>{let k=0;return{hasNext:()=>k<1,next:()=>(k++,folders[files[i].p])}}});

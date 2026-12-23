@@ -92,3 +92,12 @@ span#cvt{align-self:end;color:#fff;font-weight:700;pointer-events:none;margin-bo
 .testing{background:#fff6dc;color:#5d4500;font-weight:700;font-size:13.5px;text-align:center;padding:7px 12px;flex:none}
 .it .im{border:0;padding:0;cursor:pointer}.it.sel .im{box-shadow:0 0 0 3px var(--red)}.lib{max-height:196px;overflow:auto;padding:3px}
 @media(max-width:860px){.top small span{display:none}.top small{gap:6px}.top small button{padding:6px 10px;font-size:12.5px}.top b{font-size:15px!important}.addu{flex-wrap:wrap}.addu input{flex:1 0 100%}}
+/* short laptop screens: the preview uses the full height, so a change is easy to see */
+@media(min-width:861px) and (max-height:760px){
+body{--pw:330px}body:has(.main.lap){--pw:min(46vw,680px)}
+.top{padding-top:5px;padding-bottom:5px}.top img{height:38px;width:auto}.testing{padding:3px 12px;font-size:13px;margin-right:0}
+.tabs{margin-right:calc(var(--pw) + 18px);padding-top:10px}.tabs button{padding:8px 10px}.tabs span{display:none}
+.bar{margin-right:calc(var(--pw) + 18px);padding-top:8px;padding-bottom:8px}.main{padding-top:10px}
+.pv{position:fixed;right:22px;top:88px;bottom:10px;width:var(--pw);z-index:3}.pv h4{margin:0 0 6px}.sw button{padding-top:6px;padding-bottom:6px}
+.lap .ph{flex:1;aspect-ratio:auto;max-height:calc(var(--pw)*.72)}
+}

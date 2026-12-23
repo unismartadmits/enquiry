@@ -63,7 +63,7 @@ function mediaGoogle_(cred) {
 /** Only our own uploads (Google picture links) or photos that already ship with the website. */
 function mediaUrl_(u) {
   u = String(u || '');
-  if (/^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]{20,80}=w\d{2,4}$/.test(u) || /^assets\/img\/[\w-]+\.(jpg|png|webp)$/.test(u) || /^card\/(founder|logo)\.(webp|png)$/.test(u)) return u;
+  if (/^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]{20,80}=w\d{2,4}$/.test(u) || /^https:\/\/images\.unsplash\.com\/photo-[\w-]{10,80}(\?[\w=&.,-]{0,120})?$/.test(u) || /^assets\/img\/[\w-]+\.(jpg|png|webp)$/.test(u) || /^card\/(founder|logo)\.(webp|png)$/.test(u)) return u;
   throw new Error('That picture link is not allowed.');
 }
 function mediaText_(t, n) { return String(t == null ? '' : t).replace(/[\u0000-\u001f<>]/g, ' ').slice(0, n); }

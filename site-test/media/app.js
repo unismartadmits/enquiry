@@ -139,11 +139,12 @@ function paintFrame() {
     const row = secs()[act], it = actI >= 0 && row.ph[actI]; let t = null, a = 0;
     if (it) { const L = items(WEB[page][act]); for (let q = 0; q < actI; q++) if (L[q].n) a++; t = it.x.i != null ? s.units[it.x.i].img : (e => e && (e.tagName === 'IMG' ? e : e.querySelector('img')))((s.added || [])[a]); }
     d.documentElement.style.scrollBehavior = 'auto';
+    const hx = d.getElementById('hx'); if (hx) { if (it) hx.scrollTo = () => {}; else delete hx.scrollTo; } // the home slider waits on the slide being edited
     const top = e => e.getBoundingClientRect().top + w.scrollY;
     w.scrollTo(0, Math.max(0, act === 0 ? 0 : top(s.el) - 70));
     if (t) { const visible = t.offsetParent; t.classList.add('mm-now');
-      const rail = t.closest('#hx,.sx,.sn,.ab-pics,.pp'); if (rail && visible && rail.scrollWidth > rail.clientWidth + 5 && !rail.classList.contains('pinned-rail')) rail.scrollTo({left: rail.scrollLeft + t.getBoundingClientRect().left - rail.getBoundingClientRect().left - 20, behavior: 'instant'});
-      if (visible && act) { const r = t.getBoundingClientRect(); if (r.bottom > w.innerHeight || r.top < 70) w.scrollBy(0, r.top - Math.max(90, (w.innerHeight - r.height) / 2)); } }
+      const rail = t.closest('#hx,.sx,.sn,.ab-pics,.pp'); if (rail && visible && rail.scrollWidth > rail.clientWidth + 5 && !rail.classList.contains('pinned-rail')) w.Element.prototype.scrollTo.call(rail, {left: rail.scrollLeft + t.getBoundingClientRect().left - rail.getBoundingClientRect().left - 20, behavior: 'instant'});
+      if (visible && (act || actI >= 0)) { const r = t.getBoundingClientRect(); if (r.bottom > w.innerHeight || r.top < 70) w.scrollBy(0, r.top - Math.max(90, (w.innerHeight - r.height) / 2)); } }
     const hid = !lap && /^(deep|stk|cta|top)$/.test(row.t); $('pvn').textContent = NAME[page] + ' page' + (hid ? ' (this photo shows on laptop only)' : '');
   } catch (e) { console.warn('preview', e); }
 }
@@ -156,7 +157,7 @@ async function commit(patch, msg, back, dn = 1) {
   finally { busy--; $('main').classList.remove('busy'); if (S) draw(); }
 }
 addEventListener('beforeunload', e => { if (busy) e.preventDefault(); });
-const OURS = /^(https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+=w\d+|assets\/img\/[\w-]+\.\w+|card\/\w+\.\w+)$/;
+const OURS = /^(https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+=w\d+|https:\/\/images\.unsplash\.com\/photo-[\w-]+(\?[\w=&.,-]*)?|assets\/img\/[\w-]+\.\w+|card\/\w+\.\w+)$/;
 function remove(i, j) {
   const s = secs()[i], x = s.ph[j], b = {t: tab, j, w: tab === 'web' ? NAME[page] : tab === 'card' ? 'Smart card' : 'Enquiry form', c: x.c, u: OURS.test(x.u) ? x.u : ''}, patch = {};
   if (tab === 'web') { const l = items(s.s); b.k = s.s.key; b.x = l.splice(j, 1)[0]; patch.web = {[b.k]: pack(s.s, l)}; }
@@ -191,8 +192,8 @@ const cacheImg = {};
 async function loadImg() {
   const me = E; img = null; me.err = ''; if (!me.f) return ed(); me.load = 1; ed();
   try {
-    let u = me.f; if (/^https:/.test(u)) u = cacheImg[u] || (cacheImg[u] = OURS.test(u) ? (await api('file', {url: u})).data : u); else u = url(u);
-    const m = new Image(); await new Promise((a, b) => { m.onload = a; m.onerror = () => b(new Error('This photo could not be opened.')); m.src = u; }); if (E !== me) return; img = m;
+    let u = me.f; if (/^https:/.test(u)) u = cacheImg[u] || (cacheImg[u] = /^https:\/\/lh3\./.test(u) ? (await api('file', {url: u})).data : u); else u = url(u);
+    const m = new Image(); if (/^https:/.test(u)) m.crossOrigin = 'anonymous'; await new Promise((a, b) => { m.onload = a; m.onerror = () => b(new Error('This photo could not be opened.')); m.src = u; }); if (E !== me) return; img = m;
   } catch (e) { if (E === me) me.err = e.message; }
   me.load = 0; if (E === me && !$('dlg').hidden) ed();
 }
