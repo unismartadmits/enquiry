@@ -42,7 +42,7 @@
     return out;
   }
 
-  function ok(u) { return /^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+=w\d+$/.test(u) || /^assets\/img\/[\w-]+\.\w+$/.test(u) || /^card\/[\w-]+\.\w+$/.test(u) || (PREVIEW && /^(data:image\/|blob:)/.test(u)); }
+  function ok(u) { return /^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+=w\d+$/.test(u) || /^assets\/img\/[\w-]+\.\w+$/.test(u) || /^card\/([\w-]+\/)?[\w-]+\.\w+$/.test(u) || (PREVIEW && /^(data:image\/|blob:)/.test(u)); }
   function full(u) { return /^(assets|card)\//.test(u) ? ROOT + u : u; }
   function paint(el, img, it, orig) { // it = {u,c,s}
     if (it.u && ok(it.u)) { img.src = full(it.u); img.removeAttribute('srcset'); img.style.objectFit = 'cover'; img.onerror = function () { img.onerror = null; if (orig) img.src = orig; else el.remove(); }; }
@@ -101,7 +101,7 @@
   var CARD = null;
   function applyCard(c) {
     if (!CARD) return; c = c || {};
-    ['founder', 'logo'].forEach(function (k) {
+    Object.keys(CARD).forEach(function (k) {
       var x = CARD[k]; if (!x) return; var u = c[k];
       x.img.onerror = null; x.img.style.display = u === '' ? 'none' : '';
       if (u && ok(u)) { x.img.src = full(u); x.img.onerror = function () { x.img.onerror = null; x.img.src = x.src; }; } else if (x.img.getAttribute('src') !== x.src) x.img.src = x.src;
@@ -121,8 +121,11 @@
   css.textContent = '.mm-solo{grid-template-columns:1fr!important}';
   document.head.appendChild(css);
   secs = scan(document, location.pathname);
-  var f = document.querySelector('.profile img[src="founder.webp"]'), l = document.querySelector('header .logo[src="logo.png"]');
-  if (f && l) CARD = { founder: { img: f, src: 'founder.webp' }, logo: { img: l, src: 'logo.png' } };
+  var f = document.querySelector('.profile img[src="founder.webp"],.profile img[src="photo.webp"]'), l = document.querySelector('header .logo[src$="logo.png"]');
+  if (f && l) { // card/ is the founder's card, card/<name>/ is a team member's
+    var who = (location.pathname.match(/\/card\/([a-z]+)\//) || [])[1] || 'founder';
+    CARD = { logo: { img: l, src: l.getAttribute('src') } }; CARD[who] = { img: f, src: f.getAttribute('src') };
+  }
   if (!secs.length && !CARD) return;
 
   try { PREVIEW = window.top !== window && /[?&]mm=1/.test(location.search) && !!window.parent.USMediaManager; } catch (e) {}

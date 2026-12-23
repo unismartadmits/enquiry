@@ -63,7 +63,7 @@ function mediaGoogle_(cred) {
 /** Only our own uploads (Google picture links) or photos that already ship with the website. */
 function mediaUrl_(u) {
   u = String(u || '');
-  if (/^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]{20,80}=w\d{2,4}$/.test(u) || /^https:\/\/images\.unsplash\.com\/photo-[\w-]{10,80}(\?[\w=&.,-]{0,120})?$/.test(u) || /^assets\/img\/[\w-]+\.(jpg|png|webp)$/.test(u) || /^card\/(founder|logo)\.(webp|png)$/.test(u)) return u;
+  if (/^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]{20,80}=w\d{2,4}$/.test(u) || /^https:\/\/images\.unsplash\.com\/photo-[\w-]{10,80}(\?[\w=&.,-]{0,120})?$/.test(u) || /^assets\/img\/[\w-]+\.(jpg|png|webp)$/.test(u) || /^card\/([a-z]{2,20}\/)?(founder|logo|photo)\.(webp|png)$/.test(u)) return u;
   throw new Error('That picture link is not allowed.');
 }
 function mediaText_(t, n) { return String(t == null ? '' : t).replace(/[\u0000-\u001f<>]/g, ' ').slice(0, n); }
@@ -184,7 +184,7 @@ function mediaApi_(d) {
       if (op === 'save') {
         const web = d.web || {}, card = d.card || {}, form = d.form || {}, st = d.strength || {};
         Object.keys(web).forEach(k => { if (!/^[a-z0-9-]+#\d{1,2}$/.test(k)) throw new Error('Bad page'); if (web[k] === null) delete s.draft.web[k]; else s.draft.web[k] = mediaSection_(web[k]); });
-        ['founder', 'logo'].forEach(k => { if (!(k in card)) return; if (card[k] === null) delete s.draft.card[k]; else if (card[k] === '' && k === 'founder') s.draft.card[k] = ''; else s.draft.card[k] = mediaUrl_(card[k]); });
+        Object.keys(card).forEach(k => { if (!/^[a-z]{2,20}$/.test(k)) throw new Error('Bad card'); if (card[k] === null) delete s.draft.card[k]; else if (card[k] === '' && k !== 'logo') s.draft.card[k] = ''; else s.draft.card[k] = mediaUrl_(card[k]); });
         Object.keys(form).forEach(k => { s.draft.form[mediaFormKind_(k)] = form[k] ? mediaUrl_(form[k]) : ''; });
         ['course', 'country'].forEach(k => { if (k in st) s.draft.strength[k] = Math.max(5, Math.min(60, Math.round(Number(st[k])) || 22)); });
         Object.keys(d.src || {}).forEach(u => { s.src[mediaUrl_(u)] = { o: mediaUrl_(d.src[u].o), e: mediaEdits_(d.src[u].e) }; });

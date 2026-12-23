@@ -17,6 +17,9 @@ const GROUPS = [['Main pages', [['index', 'Home'], ['about', 'About us'], ['cont
   ['Services', [['loans', 'Education loans'], ['profile-check', 'Profile checker'], ['tools', 'Calculators']]]];
 const PAGES = GROUPS.flatMap(g => g[1]), NAME = Object.fromEntries(PAGES);
 const NM = {'office-group': 'Round table at our office', 'teach-boardroom': 'Small-group session', 'corridor-chat': 'After the talk', 'parents-session': 'Session for parents', 'lecture-podium': 'Lecture hall talk', 'lecture-hall': 'Study abroad talk', 'study-laptops': 'Application work', 'student-group': 'Counsellor with students', 'hall-audience': 'Full house', 'office-talk': 'Office session', 'seminar-hall': 'Campus seminar', 'session-ringlight': 'Counselling session', hero: 'Your own counsellor', about: 'Counsellor in the office', steps: 'One counsellor, one plan'};
+/* the smart cards: one per person, the logo is shared */
+const CARDS = [{k: 'founder', name: 'Sukrut Bhaskar', role: 'Founder', path: 'card/', u: 'card/founder.webp'}, {k: 'bhavika', name: 'Bhavika Mehta', role: 'Operations', path: 'card/bhavika/', u: 'card/bhavika/photo.webp'}];
+const cardU = k => k === 'logo' ? 'card/logo.png' : CARDS.find(c => c.k === k).u;
 /* per kind of spot: note, can add, own caption, shape (width / height), words sit on the photo */
 const T = {
   hx: {h: 'Top of the page', n: 'Slides change one after another. Removing a photo also hides the words of that slide', as: .818},
@@ -29,7 +32,7 @@ const T = {
   one: {h: 'Info picture', n: 'Picture card beside the text', nat: 1},
   fo: {as: 1}, lo: {}, e: {as: 1.15}
 };
-let token = '', S = null, WEB = {}, DRAW = {}, tab = 'web', page = 'index', act = 0, actI = -1, lap = innerWidth > 1100 ? 1 : 0, busy = 0, E = null, img = null, dg = null, sl = 0;
+let token = '', S = null, WEB = {}, DRAW = {}, tab = 'web', page = 'index', man = 0, act = 0, actI = -1, lap = innerWidth > 1100 ? 1 : 0, busy = 0, E = null, img = null, dg = null, sl = 0;
 try { token = sessionStorage.getItem(KEY) || ''; } catch (e) {}
 
 /* ---------- server ---------- */
@@ -80,8 +83,8 @@ function secs() {
   if (tab === 'web') return WEB[page].map(s => { const t = T[s.type], l = items(s), list = /^(hx|sx|gal|sn|pp|ab)$/.test(s.type);
     return {s, t: s.type, h: t.h || (s.type === 'zz' ? 'Photos beside text' : s.title), n: t.n, add: t.add || (!list && l.length < s.units.length), norm: s.type === 'hx' && l.length < 2, ph: l.map(x => ({x, u: srcOf(s, x), c: capOf(s, x), v: x.i != null && s.units[x.i].video}))}; });
   const f = k => k in S.draft.form ? S.draft.form[k] : S.formLive.form[k];
-  if (tab === 'card') { const fo = 'founder' in S.draft.card ? S.draft.card.founder : 'card/founder.webp', lo = S.draft.card.logo || 'card/logo.png';
-    return [{t: 'fo', h: 'Founder photo', n: 'The round photo at the top of the card', add: !fo, ph: fo ? [{k: 'founder', u: fo, c: 'Sukrut Bhaskar'}] : []}, {t: 'lo', h: 'Logo', n: 'Can be changed, but not removed', norm: 1, ph: [{k: 'logo', u: lo, c: 'UniSmart logo'}]}]; }
+  if (tab === 'card') { const m = CARDS[man], fo = m.k in S.draft.card ? S.draft.card[m.k] : m.u, lo = S.draft.card.logo || 'card/logo.png';
+    return [{t: 'fo', h: `${m.name.split(' ')[0]}'s photo`, n: 'The round photo at the top of this card', add: !fo, ph: fo ? [{k: m.k, u: fo, c: m.name}] : []}, {t: 'lo', h: 'Logo', n: 'The same logo shows on both cards. It can be changed, but not removed', norm: 1, ph: [{k: 'logo', u: lo, c: 'UniSmart logo'}]}]; }
   const one = (k, c) => ({k, u: f(k), c, d: f(k) ? '' : k === 'course' ? DRAW.course : DRAW.country, blank: !f(k), sub: f(k) ? '' : k[1] === ':' ? 'Uses the Country picture' : 'Built-in drawing'});
   return [{t: 'e', h: 'When a student opens Course', n: 'Picture behind the course list', ph: [one('course', 'Course')]}, {t: 'e', h: 'When a student opens Country', n: 'Shown until a country is picked', ph: [one('country', 'Country')]},
     {t: 'e', h: 'When a student picks a country', n: 'Each country can have its own picture', ph: S.countries.map(c => one('c:' + c, c))}];
@@ -92,12 +95,12 @@ function uses(id) { let n = new Set(); for (const f in WEB) WEB[f].forEach(s => 
 /* ---------- drawing ---------- */
 function draw() {
   if (!S) return;
-  const total = PAGES.reduce((a, [f]) => a + count(f), 0), names = {card: ['Smart card', 'Founder photo and logo'], form: ['Enquiry form', '16 picture spots'], web: ['Website', `${total} photos, ${PAGES.length} pages`]};
+  const total = PAGES.reduce((a, [f]) => a + count(f), 0), names = {card: ['Smart card', '2 cards: ' + CARDS.map(c => c.name.split(' ')[0]).join(' and ')], form: ['Enquiry form', '16 picture spots'], web: ['Website', `${total} photos, ${PAGES.length} pages`]};
   $('tabs').innerHTML = Object.keys(names).map(k => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}" aria-pressed="${k === tab}">${svi(ic[k])}<div><b>${names[k][0]}</b><span>${names[k][1]}</span></div></button>`).join('');
   $('main').classList.toggle('nop', tab !== 'web'); $('main').classList.toggle('lap', !!lap);
   document.querySelectorAll('[data-view]').forEach(b => { b.classList.toggle('on', +b.dataset.view === lap); b.setAttribute('aria-pressed', +b.dataset.view === lap); });
   $('pages').innerHTML = GROUPS.map(([g, ps]) => `<h4>${g}</h4>` + ps.map(([f, t]) => `<button data-page="${f}" class="${f === page ? 'on' : ''}">${esc(t)}<span>${count(f)}</span></button>`).join('')).join('');
-  $('list').innerHTML = (tab === 'web' ? `<select class="pick" id="pick" aria-label="Page">${GROUPS.map(([g, ps]) => `<optgroup label="${g}">${ps.map(([f, t]) => `<option value="${f}" ${f === page ? 'selected' : ''}>${esc(t)}</option>`).join('')}</optgroup>`).join('')}</select>` : '') +
+  $('list').innerHTML = (tab === 'web' ? `<select class="pick" id="pick" aria-label="Page">${GROUPS.map(([g, ps]) => `<optgroup label="${g}">${ps.map(([f, t]) => `<option value="${f}" ${f === page ? 'selected' : ''}>${esc(t)}</option>`).join('')}</optgroup>`).join('')}</select>` : tab === 'card' ? `<div class="sw who" role="group" aria-label="Whose card">${CARDS.map((c, i) => `<button data-man="${i}" class="${i === man ? 'on' : ''}" aria-pressed="${i === man}"><span>${esc(c.name)}<small>${c.role}</small></span></button>`).join('')}</div>` : '') +
     secs().map((s, i) => `<div class="sec" data-sec="${i}"><h3>${esc(s.h)}</h3><p>${esc(s.n)}</p><div class="g">${s.ph.map((x, j) => `<div class="it ${i === act && j === actI ? 'sel' : ''}" data-i="${i}" data-j="${j}"><button class="im ${x.d || s.t === 'one' ? 'fit' : s.t === 'lo' ? 'logo' : ''}" aria-label="Show ${esc(x.c)} in the preview" style="${x.d ? `background-image:url(&quot;${esc(x.d)}&quot;)` : bg(x.u)}">${x.v ? play : ''}</button><div class="cp">${esc(x.c)}${x.sub ? ` · ${x.sub}` : ''}</div><div class="act"><button data-do="ch">${x.blank ? 'Add photo' : 'Edit'}</button>${s.norm || x.blank ? '' : '<button class="rm" data-do="rm">Remove</button>'}</div></div>`).join('')}${s.add ? `<button class="add" data-do="add" data-i="${i}">${plus}Add photo</button>` : ''}</div></div>`).join('');
   status(); preview();
 }
@@ -112,8 +115,8 @@ function toast(t, u) { undo = u || null; $('toast').innerHTML = esc(t) + (u ? '<
 let fr = null, frk = '';
 function preview() {
   const box = $('ph'); if (!box.clientWidth) return;
-  const path = tab === 'web' ? `../${page}.html?mm=1` : tab === 'card' ? '../card/index.html?mm=1&stay=1' : '../enquiry/index.html?mm=1', k = path + lap;
-  $('pvn').textContent = tab === 'web' ? NAME[page] + ' page' : tab === 'card' ? 'Smart card' : 'Enquiry form';
+  const path = tab === 'web' ? `../${page}.html?mm=1` : tab === 'card' ? `../${CARDS[man].path}index.html?mm=1&stay=1` : '../enquiry/index.html?mm=1', k = path + lap;
+  $('pvn').textContent = tab === 'web' ? NAME[page] + ' page' : tab === 'card' ? CARDS[man].name.split(' ')[0] + "'s card" : 'Enquiry form';
   if (k !== frk) { frk = k; if (fr) fr.remove(); $('wait').hidden = false; fr = document.createElement('iframe'); fr.title = 'Preview'; fr.setAttribute('tabindex', '-1');
     const me = fr; me.onload = () => { if (me !== fr) return; me.ok = 1; const st = me.contentDocument.createElement('style'); st.textContent = 'a,button,input,select,textarea,label{pointer-events:none!important}.mm-now{outline:5px solid #AC070D!important;outline-offset:-5px}'; me.contentDocument.head.appendChild(st); $('wait').hidden = true; paintFrame(); setTimeout(() => me === fr && paintFrame(), 700); };
     fr.src = path; box.appendChild(fr); }
@@ -157,9 +160,9 @@ async function commit(patch, msg, back, dn = 1) {
   finally { busy--; $('main').classList.remove('busy'); if (S) draw(); }
 }
 addEventListener('beforeunload', e => { if (busy) e.preventDefault(); });
-const OURS = /^(https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+=w\d+|https:\/\/images\.unsplash\.com\/photo-[\w-]+(\?[\w=&.,-]*)?|assets\/img\/[\w-]+\.\w+|card\/\w+\.\w+)$/;
+const OURS = /^(https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+=w\d+|https:\/\/images\.unsplash\.com\/photo-[\w-]+(\?[\w=&.,-]*)?|assets\/img\/[\w-]+\.\w+|card\/([\w-]+\/)?\w+\.\w+)$/;
 function remove(i, j) {
-  const s = secs()[i], x = s.ph[j], b = {t: tab, j, w: tab === 'web' ? NAME[page] : tab === 'card' ? 'Smart card' : 'Enquiry form', c: x.c, u: OURS.test(x.u) ? x.u : ''}, patch = {};
+  const s = secs()[i], x = s.ph[j], b = {t: tab, j, w: tab === 'web' ? NAME[page] : tab === 'card' ? (s.t === 'lo' ? 'Smart card' : CARDS[man].name.split(' ')[0] + "'s smart card") : 'Enquiry form', c: x.c, u: OURS.test(x.u) ? x.u : ''}, patch = {};
   if (tab === 'web') { const l = items(s.s); b.k = s.s.key; b.x = l.splice(j, 1)[0]; patch.web = {[b.k]: pack(s.s, l)}; }
   else { b.k = x.k; patch[tab] = {[x.k]: ''}; }
   patch.bin = [b, ...S.bin]; act = i; actI = -1;
@@ -170,7 +173,7 @@ function putBack(q, dn = 1) {
   tab = b.t;
   if (b.t === 'web') { page = b.k.split('#')[0]; const i = WEB[page].findIndex(s => s.key === b.k), s = WEB[page][i]; if (!s) return toast('That part of the page no longer exists.'); let l = items(s);
     if (b.x.i != null) { if (b.x.i >= s.units.length) return toast('That part of the page has changed.'); l = l.filter(x => x.i !== b.x.i); } l.splice(Math.min(b.j, l.length), 0, b.x); patch.web = {[b.k]: pack(s, l)}; act = i; actI = Math.min(b.j, l.length - 1); }
-  else if (b.t === 'card') { patch.card = {[b.k]: b.u === 'card/founder.webp' ? null : b.u}; act = 0; actI = 0; }
+  else if (b.t === 'card') { man = Math.max(0, CARDS.findIndex(c => c.k === b.k)); patch.card = {[b.k]: b.u === cardU(b.k) ? null : b.u}; act = 0; actI = 0; }
   else { patch.form = {[b.k]: b.u}; act = b.k === 'course' ? 0 : b.k === 'country' ? 1 : 2; actI = act === 2 ? S.countries.indexOf(b.k.slice(2)) : 0; }
   commit(patch, 'Photo is back', null, dn);
 }
@@ -179,7 +182,7 @@ function putBack(q, dn = 1) {
 const FORM0 = {'USA': 'https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=1200&q=70&auto=format&fit=crop', 'UK': 'https://images.unsplash.com/photo-1486299267070-83823f5448dd?w=1200&q=70&auto=format&fit=crop', 'Canada': 'https://lh3.googleusercontent.com/d/1dGm7ND4zkLh-zYbfkO7CGQm9f2aSylgF=w1200', 'Germany': 'https://lh3.googleusercontent.com/d/1tc9SaKrKR7Wam1yXiJPhQ2fxi871fwfM=w1200', 'France': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=70&auto=format&fit=crop', 'Italy': 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200&q=70&auto=format&fit=crop', 'Ireland': 'https://lh3.googleusercontent.com/d/1uBzleXcHq7zdEr2i9Pr6ZVH_cwaJYYfq=w1200', 'Luxembourg': 'https://lh3.googleusercontent.com/d/1wwjVwKVX3ls0WaOenlSu8hguRYqlv0q6=w1200', 'Sweden': 'https://lh3.googleusercontent.com/d/14AloV_ZDoxf8-gYXl1XjGC1beJ7cbgmO=w1200', 'Switzerland': 'https://lh3.googleusercontent.com/d/1SgWSlTmu8Nzv3l4Tkm7eeDVUjwpHbiRz=w1200', 'Dubai': 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=70&auto=format&fit=crop', 'Singapore': 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1200&q=70&auto=format&fit=crop', 'Australia': 'https://lh3.googleusercontent.com/d/1GT4wbyyhX1uGnuF2YDb2ytO2CJwmQ9k_=w1200', 'New Zealand': 'https://lh3.googleusercontent.com/d/1SNE-0MIRG9ae-Ypa4NqJ6Axd8ikBAnl4=w1200'}; // country pictures of the enquiry form as they were on 23 Dec 2026
 function orig() { // {u} a photo, {d} the built-in drawing, null for a photo the user added
   if (tab === 'web') { const s = E.s.s, l = items(s), i = E.x ? E.x.x.i : T[s.type].add ? null : s.units.findIndex((_, q) => !l.some(y => y.i === q)); return i != null && s.units[i] ? {u: s.units[i].src, c: s.units[i].cap, s: s.units[i].sub} : null; }
-  if (tab === 'card') return {u: E.t === 'lo' ? 'card/logo.png' : 'card/founder.webp'};
+  if (tab === 'card') return {u: cardU(E.k)};
   const c = FORM0[E.k.slice(2)]; return c ? {u: c} : E.x.blank ? null : {d: E.k === 'course' ? DRAW.course : DRAW.country};
 }
 function useOrig() {
@@ -200,7 +203,7 @@ const I = {photo: svi('<rect x="3" y="4" width="18" height="16" rx="3"/><circle 
 function edit(i, j) {
   const s = secs()[i], x = j >= 0 ? s.ph[j] : null, has = x && !x.blank, t = T[s.t], src = has && S.src[x.u], u = x && x.x && x.x.i != null ? s.s.units[x.x.i] : null;
   let as = t.as; if (t.nat) { const q = (u || s.s.units[0]).img; as = (+q.getAttribute('width') || 1) / (+q.getAttribute('height') || 1); }
-  E = {i, j, s, x, t: s.t, k: x ? x.k : s.t === 'fo' ? 'founder' : '', as, f: has ? (src ? src.o : x.u) : '', c: '', c2: '', all: false, e: Object.assign(D0(), src ? src.e : {}), h: [], tab: has && s.t !== 'lo' ? 'crop' : 'photo', data: null};
+  E = {i, j, s, x, t: s.t, k: x ? x.k : s.t === 'fo' ? CARDS[man].k : '', as, f: has ? (src ? src.o : x.u) : '', c: '', c2: '', all: false, e: Object.assign(D0(), src ? src.e : {}), h: [], tab: has && s.t !== 'lo' ? 'crop' : 'photo', data: null};
   if (t.cap) { E.c = x ? (x.x.c != null ? x.x.c : u ? u.cap : '') : ''; E.c2 = x ? (x.x.s != null ? x.x.s : u ? u.sub : '') : ''; }
   if (s.t === 'e') E.st = strength(kst()); E.f0 = E.f; E.e0 = {...E.e}; E.c0 = E.c; E.c20 = E.c2; E.st0 = E.st; act = i; actI = j; draw(); loadImg();
 }
@@ -269,7 +272,7 @@ async function ok() {
       if (me.all && u) for (const f in WEB) WEB[f].forEach(q => { if (q === s) { l.forEach(y => { if (idOf(s, y) === id) setu(s, y); }); return; } const m = items(q); let hit = 0; m.forEach(y => { if (idOf(q, y) === id) { setu(q, y); hit = 1; } }); if (hit) patch.web[q.key] = pack(q, m); }); }
     else { const x = tt.add ? {n: 1} : {i: s.units.findIndex((_, q) => !l.some(y => y.i === q))}; x.u = u; if (tt.cap) x.c = me.c; if (tt.cap === 2) x.s = me.c2; if (tt.add) l.push(x); else { l.push(x); l.sort((a, b) => a.i - b.i); } actI = l.indexOf(x); }
     patch.web[s.key] = pack(s, l);
-  } else if (tab === 'card') { patch.card = {[me.k]: u === `card/${me.k === 'logo' ? 'logo.png' : 'founder.webp'}` ? null : u}; actI = 0; }
+  } else if (tab === 'card') { patch.card = {[me.k]: u === cardU(me.k) ? null : u}; actI = 0; }
   else { if (u) patch.form = {[me.k]: u}; if (me.st !== me.st0) patch.strength = {[me.k === 'course' ? 'course' : 'country']: me.st}; }
   $('dlg').hidden = true; commit(patch, old ? (me.all ? 'Changed on every page' : 'Picture updated') : 'Photo added');
 }
@@ -285,11 +288,11 @@ async function goLive() { $('dlg').hidden = true; busy++; status(); try { S = aw
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   if (e.target.id === 'dlg' && !busy) { $('dlg').hidden = true; return; }
-  const t = e.target.closest('[data-tab],[data-page],[data-lib],[data-do],[data-back],[data-view],[data-et],[data-sh],[data-tr],[data-st],[data-all],[data-du],[data-sec]'); if (!t || !S) return; const d = t.dataset;
+  const t = e.target.closest('[data-tab],[data-page],[data-man],[data-lib],[data-do],[data-back],[data-view],[data-et],[data-sh],[data-tr],[data-st],[data-all],[data-du],[data-sec]'); if (!t || !S) return; const d = t.dataset;
   if (d.view) { lap = +d.view; draw(); } else if (d.et) { keep(); E.tab = d.et; ed(); } else if (d.sh) { push(); E.e.sh = d.sh; ed(); }
   else if (d.tr) { push(); const q = E.e; if (d.tr === 'h') q.fh *= -1; else if (d.tr === 'v') q.fv *= -1; else { q.r = (q.r + (d.tr === 'r' ? 1 : 3)) % 4; q.x = q.y = 0; } paint(); }
   else if (d.st) { push(); const [k, n] = d.st.split(','); setk(k, (k === 'st' ? E.st : E.e[k]) + n * (k === 'z' ? .2 : 5)); } else if (d.all) { keep(); E.all = d.all === '1'; ed(); }
-  else if (d.tab || d.page) { if (d.tab) tab = d.tab; else page = d.page; act = 0; actI = -1; $('toast').hidden = true; draw(); $('list').scrollTop = 0; }
+  else if (d.tab || d.page || d.man) { if (d.tab) tab = d.tab; else if (d.man) man = +d.man; else page = d.page; act = 0; actI = -1; $('toast').hidden = true; draw(); $('list').scrollTop = 0; }
   else if (d.lib) pickf('assets/img/' + d.lib + '.jpg'); else if (d.back != null) putBack(+d.back); else if (d.du) who('deluser', d.du, 'Removed. That account can no longer make changes.');
   else if (d.do) { const it = t.closest('.it'), i = +(it || t).dataset.i, j = it ? +it.dataset.j : -1;
     ({ch: () => edit(i, j), add: () => edit(i, -1), rm: () => remove(i, j), no: () => { $('dlg').hidden = true; }, ok, golive: goLive, lib: () => { keep(); E.lib = !E.lib; ed(); }, og: useOrig, undo: () => { $('toast').hidden = true; const u = undo; undo = null; u && u(); },
