@@ -378,5 +378,132 @@ window.usSchoolDates={
  "grenoble-ecole-de-management":{
   "course":"MBA","intake":"September 2027","url":"https://www.grenoble-em.com/en/programs/mba/","src":"grenoble-em.com, Dec 2026","checked":"2026-12-23","check":false,"roll":["Open until full", "Grenoble takes applications all through the year, while places last. Applying early is better, above all if you need a visa."],
   "rounds":[
-   ]}
+   ]},
+ "georgetown-mcdonough":{
+  "course":"MBA","intake":"Fall 2027","url":"https://msb.georgetown.edu/mba/application-components/","src":"msb.georgetown.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Early action", "d": "2026-09-10T03:59:00Z"},
+   {"n": "Round 1", "d": "2026-10-02T03:59:00Z"},
+   {"n": "Round 2, advised for international", "d": "2027-01-07T04:59:00Z"},
+   {"n": "Round 3", "d": "2027-04-02T03:59:00Z"}]},
+ "ucd-smurfit":{
+  "course":"Management","intake":"September 2027","url":"https://www.smurfitschool.ie/admissions/masters/faqs/","src":"smurfitschool.ie, Dec 2026","checked":"2026-12-23","check":false,"roll":["Open, apply early", "UCD sets no official deadline and looks at applications as they come in. Popular courses often fill up, so it is better to apply early."],
+  "rounds":[
+   ]},
+ "wisconsin-school-of-business":{
+  "course":"MBA","intake":"Fall 2027","url":"https://business.wisc.edu/graduate/mba/full-time/admissions/","src":"business.wisc.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Early decision", "d": "2026-09-04T18:29:00Z", "day": true},
+   {"n": "Round 1", "d": "2026-10-12T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-07T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-25T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-25T18:29:00Z", "day": true}]},
+ "king-s-college-london":{
+  "course":"Management","intake":"September 2027","url":"https://www.kcl.ac.uk/study/postgraduate-taught/courses/international-management-msc","src":"kcl.ac.uk, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "First deadline", "d": "2027-03-09T23:59:00Z"},
+   {"n": "Last date for international", "d": "2027-07-25T22:59:00Z"},
+   {"n": "Last date for UK students", "d": "2027-08-25T22:59:00Z"}]},
+ "carlson-school-of-management":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://carlsonschool.umn.edu/graduate/masters/marketing/admissions/international-applicants","src":"carlsonschool.umn.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-12-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-04-01T18:29:00Z", "day": true},
+   {"n": "Round 4, US only", "d": "2027-06-01T18:29:00Z", "day": true},
+   {"n": "Round 5, US only", "d": "2027-07-01T18:29:00Z", "day": true}]},
+ "birmingham-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://www.birmingham.ac.uk/study/postgraduate/taught/apply","src":"birmingham.ac.uk, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "If you apply from outside the UK", "d": "2027-07-02T18:29:00Z", "day": true},
+   {"n": "If you live in the UK", "d": "2027-08-27T18:29:00Z", "day": true}]},
+ "unsw-agsm":{
+  "course":"MBA","intake":"May 2027","url":"https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/how-to-apply","src":"unsw.edu.au, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 5", "d": "2026-10-01T18:29:00Z", "day": true},
+   {"n": "Round 6, advised for international", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Round 7", "d": "2026-12-01T18:29:00Z", "day": true},
+   {"n": "Round 8, last from abroad", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Round 9, Australians only", "d": "2027-03-01T18:29:00Z", "day": true}]},
+ "michigan-state-eli-broad":{
+  "course":"MBA","intake":"Fall 2027","url":"https://broad.msu.edu/masters/mba/admissions/","src":"broad.msu.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-12T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-11T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-02-15T18:29:00Z", "day": true},
+   {"n": "Round 4, US only", "d": "2027-04-05T18:29:00Z", "day": true}]},
+ "ubc-sauder":{
+  "course":"MBA","intake":"2027","url":"https://www.sauder.ubc.ca/ubc-mba/application-process/ftmba-how-apply-application-deadlines","src":"sauder.ubc.ca, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Early bird", "d": "2026-08-04T18:29:00Z", "day": true},
+   {"n": "Round 1", "d": "2026-10-06T18:29:00Z", "day": true},
+   {"n": "Round 2, best for international", "d": "2027-01-08T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-03-02T18:29:00Z", "day": true},
+   {"n": "Final round, Canadians only", "d": "2027-05-04T18:29:00Z", "day": true}]},
+ "british-columbia-sauder":{
+  "course":"Management","intake":"August 2027","url":"https://www.sauder.ubc.ca/master-management/application-process/mm-application-deadlines","src":"sauder.ubc.ca, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Early bird", "d": "2026-08-04T18:29:00Z", "day": true},
+   {"n": "Round 1", "d": "2026-10-06T18:29:00Z", "day": true},
+   {"n": "Round 2, best for international", "d": "2027-01-08T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-03-02T18:29:00Z", "day": true},
+   {"n": "Final round, Canadians only", "d": "2027-05-04T18:29:00Z", "day": true}]},
+ "florida-international-university":{
+  "course":"MBA","intake":"August 2027","url":"https://business.fiu.edu/academics/graduate/international-mba/application-requirements/","src":"business.fiu.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Applications close", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "boston-questrom":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.bu.edu/questrom/graduate-programs/mba-programs/full-time-mba/admissions/","src":"bu.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-07T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-11T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-03T18:29:00Z", "day": true}]},
+ "york-schulich":{
+  "course":"MBA","intake":"September 2027","url":"https://schulich.yorku.ca/admissions/admissions-requirements/mba/","src":"schulich.yorku.ca, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-21T18:29:00Z", "day": true},
+   {"n": "Round 2, advised for international", "d": "2027-01-20T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-03-03T18:29:00Z", "day": true},
+   {"n": "Round 4, Canadians only", "d": "2027-05-26T18:29:00Z", "day": true}]},
+ "washington-olin":{
+  "course":"MBA","intake":"Fall 2027","url":"https://olin.washu.edu/programs/mbas/full-time-mba/apply.php","src":"olin.washu.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-09T04:59:00Z"},
+   {"n": "Round 2", "d": "2027-01-08T05:59:00Z"},
+   {"n": "Round 3", "d": "2027-02-26T05:59:00Z"},
+   {"n": "Round 4", "d": "2027-04-16T04:59:00Z"}]},
+ "smu-school-of-information-systems":{
+  "course":"Business Analytics","intake":"August 2027","url":"https://masters.smu.edu.sg/programme/master-of-it-in-business","src":"masters.smu.edu.sg, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Applications close", "d": "2027-05-31T18:29:00Z", "day": true}]},
+ "western-ivey":{
+  "course":"MBA","intake":"January 2028","url":"https://www.ivey.uwo.ca/mba/admissions/application-process/","src":"ivey.uwo.ca, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2027-01-25T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-04-19T18:29:00Z", "day": true},
+   {"n": "Round 3, advised for international", "d": "2027-07-12T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-09-13T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-11-01T18:29:00Z", "day": true}]},
+ "macquarie-business-school-mqbs":{
+  "course":"Management","intake":"July 2027","url":"https://www.mq.edu.au/study/find-a-course/courses/master-of-management/","src":"mq.edu.au, Dec 2026","checked":"2026-12-23","check":false,"roll":["Ask us for the date", "Macquarie does not show a closing date on its course page. Classes start on 22 February 2027 and 26 July 2027, so apply well before."],
+  "rounds":[
+   ]},
+ "uts-business-school-university-of-technology-sydney":{
+  "course":"Supply Chain","intake":"July 2027","url":"https://www.uts.edu.au/for-students/admissions-entry/application-dates","src":"uts.edu.au, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "If you apply from abroad", "d": "2027-04-30T18:29:00Z", "day": true},
+   {"n": "If you live in Australia", "d": "2027-05-31T18:29:00Z", "day": true}]},
+ "singapore-management-university":{
+  "course":"MBA","intake":"August 2027","url":"https://masters.smu.edu.sg/programme/master-of-business-administration","src":"masters.smu.edu.sg, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-30T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-02-28T18:29:00Z", "day": true},
+   {"n": "Final round", "d": "2027-05-30T18:29:00Z", "day": true}]},
+ "ut-dallas-naveen":{
+  "course":"MBA","intake":"Fall 2027","url":"https://mba.utdallas.edu/admissions/full-time-mba/","src":"mba.utdallas.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-08T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-01T18:29:00Z", "day": true}]}
 };
