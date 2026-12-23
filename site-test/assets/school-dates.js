@@ -505,5 +505,138 @@ window.usSchoolDates={
    {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
    {"n": "Round 2", "d": "2027-01-08T18:29:00Z", "day": true},
    {"n": "Round 3", "d": "2027-03-01T18:29:00Z", "day": true},
-   {"n": "Round 4", "d": "2027-05-01T18:29:00Z", "day": true}]}
+   {"n": "Round 4", "d": "2027-05-01T18:29:00Z", "day": true}]},
+ "florida-warrington":{
+  "course":"Management","intake":"Fall 2027","url":"https://warrington.ufl.edu/graduate/masters-management/","src":"warrington.ufl.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "If you apply from abroad", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "US only, early", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "US only, final", "d": "2027-05-01T18:29:00Z", "day": true}]},
+ "texas-a-m-mays":{
+  "course":"MBA","intake":"Fall 2027","url":"https://mays.tamu.edu/graduate/mba/full-time-mba/","src":"mays.tamu.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-30T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-01-28T18:29:00Z", "day": true},
+   {"n": "Last date, US only", "d": "2027-05-26T18:29:00Z", "day": true}]},
+ "maryland-smith":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.rhsmith.umd.edu/programs/full-time-mba/admissions","src":"rhsmith.umd.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "First date", "d": "2026-10-01T18:29:00Z", "day": true},
+   {"n": "Second date", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Scholarship priority, abroad", "d": "2026-12-15T18:29:00Z", "day": true},
+   {"n": "Scholarship priority, US", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-03-12T18:29:00Z", "day": true},
+   {"n": "Last date, US only", "d": "2027-04-15T18:29:00Z", "day": true}]},
+ "newcastle-university-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://www.ncl.ac.uk/postgraduate/degrees/5504f/","src":"ncl.ac.uk, Dec 2026","checked":"2026-12-23","check":false,"roll":["Ask us for the date", "Newcastle does not show a closing date on its course page. Classes start in September 2027, so apply early to leave time for your visa."],
+  "rounds":[
+   ]},
+ "bayes-business-school":{
+  "course":"MBA","intake":"September 2027","url":"https://www.bayes.citystgeorges.ac.uk/study/mba/full-time","src":"bayes.citystgeorges.ac.uk, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-09-27T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-11-08T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-01-10T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-02-21T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-04-04T18:29:00Z", "day": true},
+   {"n": "Round 6, advised if you need a visa", "d": "2027-05-09T18:29:00Z", "day": true},
+   {"n": "Round 7", "d": "2027-06-27T18:29:00Z", "day": true}]},
+ "uc-san-diego-rady":{
+  "course":"MBA","intake":"Fall 2027","url":"https://rady.ucsd.edu/programs/mba/admissions/","src":"rady.ucsd.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-04-01T18:29:00Z", "day": true},
+   {"n": "Round 4, US only", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "frankfurt-school-of-finance-management":{
+  "course":"Management","intake":"August 2027","url":"https://www.frankfurt-school.de/en/study/master/master-in-management","src":"frankfurt-school.de, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Applications close", "d": "2027-06-30T18:29:00Z", "day": true}]},
+ "colorado-boulder-leeds":{
+  "course":"MBA","intake":"July 2027","url":"https://www.colorado.edu/business/mba/mba-application-process","src":"colorado.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-05T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-11-30T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-03-03T18:29:00Z", "day": true},
+   {"n": "Last date, US only", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "georgia-tech-scheller":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.scheller.gatech.edu/explore-programs/mba-programs/full-time-mba/admissions/index.html","src":"scheller.gatech.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-05T18:29:00Z", "day": true},
+   {"n": "Round 2, advised for international", "d": "2027-01-08T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-05T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-04-30T18:29:00Z", "day": true}]},
+ "george-washington":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://business.gwu.edu/admissions/masters-application-guide","src":"business.gwu.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Applications close", "d": "2027-01-15T18:29:00Z", "day": true}]},
+ "georgia-terry":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.terry.uga.edu/mba/fulltime/admissions/","src":"terry.uga.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-11T03:59:00Z"},
+   {"n": "Round 2, advised for international", "d": "2027-01-11T04:59:00Z"},
+   {"n": "Round 3, last for international", "d": "2027-03-11T04:59:00Z"},
+   {"n": "Round 4, US only", "d": "2027-05-11T03:59:00Z"}]},
+ "bologna-university-business-school":{
+  "course":"MBA","intake":"September 2027","url":"https://www.bbs.unibo.it/en/global-mba/mba-sustainability-and-innovation/","src":"bbs.unibo.it, Dec 2026","checked":"2026-12-23","check":false,"roll":["Four rounds in 2027", "BBS opens applications for 2027/28 in December 2026. It picks MBA students in four rounds between February and July 2027, and has not shown the exact dates yet."],
+  "rounds":[
+   ]},
+ "illinois-gies":{
+  "course":"Finance","intake":"Fall 2027","url":"https://giesbusiness.illinois.edu/msf/admissions","src":"giesbusiness.illinois.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-28T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-13T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-31T18:29:00Z", "day": true},
+   {"n": "Round 4, last for international", "d": "2027-05-05T18:29:00Z", "day": true},
+   {"n": "Round 5, US only", "d": "2027-06-09T18:29:00Z", "day": true}]},
+ "nanyang-ntu-singapore":{
+  "course":"MBA","intake":"July 2027","url":"https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions","src":"ntu.edu.sg, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-31T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-31T18:29:00Z", "day": true}]},
+ "hec-montreal":{
+  "course":"MBA","intake":"September 2027","url":"https://www.hec.ca/en/programs/mba","src":"hec.ca, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "Round 4, Canadians only", "d": "2027-05-15T18:29:00Z", "day": true}]},
+ "california-davis":{
+  "course":"Business Analytics","intake":"August 2027","url":"https://gsm.ucdavis.edu/master-science-business-analytics/admissions","src":"gsm.ucdavis.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-16T07:59:00Z"},
+   {"n": "Round 2", "d": "2027-01-16T07:59:00Z"},
+   {"n": "Round 3, advised for international", "d": "2027-03-16T06:59:00Z"},
+   {"n": "Round 4", "d": "2027-05-16T06:59:00Z"}]},
+ "ieseg-school-of-management":{
+  "course":"Management","intake":"September 2027","url":"https://www.ieseg.fr/en/programs/grande-ecole-program/admission/","src":"ieseg.fr, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Session 1", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Session 2", "d": "2026-12-01T18:29:00Z", "day": true},
+   {"n": "Session 3", "d": "2027-01-01T18:29:00Z", "day": true},
+   {"n": "Session 4", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Session 5", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Session 6", "d": "2027-04-01T18:29:00Z", "day": true},
+   {"n": "Session 7", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "Session 8", "d": "2027-06-01T18:29:00Z", "day": true},
+   {"n": "Session 9", "d": "2027-06-15T18:29:00Z", "day": true}]},
+ "syracuse-whitman":{
+  "course":"MBA","intake":"Fall 2027","url":"https://whitman.syracuse.edu/graduate-programs/full-time-mba-program/mba-application-requirements","src":"whitman.syracuse.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2026-11-16T04:59:00Z"},
+   {"n": "Early, advised for international", "d": "2027-01-16T04:59:00Z"},
+   {"n": "Regular", "d": "2027-03-16T03:59:00Z"},
+   {"n": "Final", "d": "2027-04-16T03:59:00Z"}]},
+ "university-of-bristol-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://www.bristol.ac.uk/study/postgraduate/taught/msc-management/","src":"bristol.ac.uk, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "If you apply from outside the UK", "d": "2027-08-12T18:29:00Z", "day": true},
+   {"n": "If you live in the UK", "d": "2027-09-09T18:29:00Z", "day": true}]},
+ "dublin-city-university-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://business.dcu.ie/course/management-business/","src":"business.dcu.ie, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "If you are from outside the EU", "d": "2027-07-01T18:29:00Z", "day": true},
+   {"n": "If you are from the EU", "d": "2027-07-31T18:29:00Z", "day": true}]}
 };
