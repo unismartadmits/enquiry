@@ -868,5 +868,110 @@ window.usSchoolDates={
  "texas-at-dallas-naveen-jindal":{
   "course":"Marketing","intake":"Fall 2027","url":"https://jindal.utdallas.edu/ms-marketing-faq/","src":"jindal.utdallas.edu, Dec 2026","checked":"2026-12-24","check":false,
   "rounds":[
-   {"n": "Fall deadline", "d": "2027-05-01T18:29:00Z", "day": true}]}
+   {"n": "Fall deadline", "d": "2027-05-01T18:29:00Z", "day": true}]},
+ "rutgers-business-school-newark":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.business.rutgers.edu/full-time-mba/application-deadlines","src":"business.rutgers.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-15T18:29:00Z", "day": true}]},
+ "university-of-strathclyde-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://www.strath.ac.uk/studywithus/postgraduatetaught/applicationdeadlines/","src":"strath.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Strathclyde has shown closing dates only for January 2027 so far, and not yet for September 2027. Scholarships are decided until 31 July 2027, so apply early."],
+  "rounds":[
+   ]},
+ "north-carolina-kenan-flagler":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.kenan-flagler.unc.edu/programs/mba/full-time-mba/admissions/requirements-deadlines/","src":"kenan-flagler.unc.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-09-30T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-06T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-03-03T18:29:00Z", "day": true},
+   {"n": "Round 4, US only", "d": "2027-04-21T18:29:00Z", "day": true}]},
+ "ohio-state-fisher":{
+  "course":"Finance","intake":"Autumn 2027","url":"https://fisher.osu.edu/graduate/smf/admissions/applying-fisher","src":"fisher.osu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Scholarship priority 1", "d": "2026-12-11T18:29:00Z", "day": true},
+   {"n": "Scholarship priority 2", "d": "2027-02-19T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-05-28T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-07-19T18:29:00Z", "day": true}]},
+ "arizona-eller":{
+  "course":"Business Analytics","intake":"Summer 2027","url":"https://eller.arizona.edu/programs/masters/business-analytics/admissions","src":"eller.arizona.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-19T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-14T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Round 4, US only", "d": "2027-03-31T18:29:00Z", "day": true},
+   {"n": "Final, US only", "d": "2027-06-14T18:29:00Z", "day": true}]},
+ "excelia-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.excelia-group.com/student-services/international-students/apply/applying-5-steps","src":"excelia-group.com, Dec 2026","checked":"2026-12-24","check":false,"roll":["Open all year", "Excelia takes applications all year and 2027 is open. You hear back within 6 days of your interview. Courses start in January and September."],
+  "rounds":[
+   ]},
+ "rennes-school-of-business":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.rennes-sb.com/programmes/postgraduate/discover-masters/master-of-science-in-international-management/","src":"rennes-sb.com, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Rennes has several start dates a year, and the closing dates change every year. It does not show them on its course pages."],
+  "rounds":[
+   ]},
+ "university-of-exeter-business-school":{
+  "course":"Marketing","intake":"September 2027","url":"https://www.exeter.ac.uk/study/postgraduate/applying/applicationdeadlines/","src":"exeter.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Advised by mid-July", "Exeter has not shown its closing dates for September 2027 yet. It advises students from abroad to send a full application by mid-July."],
+  "rounds":[
+   ]},
+ "ebs-university-for-business-and-law":{
+  "course":"Management","intake":"August 2027","url":"https://www.ebs.edu/en/ebs-business-school/study-programmes/master-in-management","src":"ebs.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Advised by 30 May", "EBS has no closing date. If you need a visa, it advises you to apply by 30 May for August, or by 15 October for January."],
+  "rounds":[
+   ]},
+ "penn-state-smeal-college-of-business":{
+  "course":"MBA","intake":"Fall 2027","url":"https://oneyearmba.smeal.psu.edu/apply","src":"oneyearmba.smeal.psu.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "The first round for fall 2027 closed on 1 October 2026. Smeal does not show the later dates on its apply page."],
+  "rounds":[
+   ]},
+ "loughborough-school-of-business-and-economics":{
+  "course":"Marketing","intake":"September 2027","url":"https://www.lboro.ac.uk/study/postgraduate/apply/taught-applications/deadlines/","src":"lboro.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "If you apply from outside the UK", "d": "2027-08-23T18:29:00Z", "day": true}]},
+ "fordham-university":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://digital.gabelli.fordham.edu/viewbooks/ms-program/ms-in-marketing-intelligence/","src":"digital.gabelli.fordham.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "We could not open Fordham's own page with the 2027 closing dates. Please ask us before you plan."],
+  "rounds":[
+   ]},
+ "university-of-south-florida-muma":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.usf.edu/business/graduate/ms-supply-chain-management/application-process.aspx","src":"usf.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "USF does not show a closing date on its business course pages. Places are limited, so apply early."],
+  "rounds":[
+   ]},
+ "esmt-berlin":{
+  "course":"MBA","intake":"January 2028","url":"https://esmt.berlin/mba-programs/full-time-mba/admissions","src":"esmt.berlin, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-31T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-15T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-01-31T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-03-31T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-05-15T18:29:00Z", "day": true},
+   {"n": "Round 6", "d": "2027-06-30T18:29:00Z", "day": true},
+   {"n": "Round 7", "d": "2027-07-31T18:29:00Z", "day": true},
+   {"n": "Round 8", "d": "2027-08-31T18:29:00Z", "day": true},
+   {"n": "Round 9", "d": "2027-10-31T18:29:00Z", "day": true},
+   {"n": "Round 10", "d": "2027-12-15T18:29:00Z", "day": true}]},
+ "icn-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.icn-artem.com/en/international/","src":"icn-artem.com, Dec 2026","checked":"2026-12-24","check":false,"roll":["June 2027", "ICN closes in June 2027 for students from outside Europe, and gives no exact day. The early bird date is 30 April 2027."],
+  "rounds":[
+   ]},
+ "loyola-university-of-chicago-quinlan":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://gpem.luc.edu/portal/program?name=marketingms","src":"gpem.luc.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Open all year", "Quinlan takes applications for this course all year, for fall and spring. Apply early so that you have time for your visa."],
+  "rounds":[
+   ]},
+ "montpellier-mbs":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.mbs-education.com/international/our-programmes/programmes-master-of-science/msc-admission-process/admission-1-year-msc/","src":"mbs-education.com, Dec 2026","checked":"2026-12-24","check":false,"roll":["Around mid-May", "Montpellier has not shown its 2027 dates yet. For 2026 it closed on 19 May for students living in India, a month before others."],
+  "rounds":[
+   ]},
+ "northeastern-d-amoremckim":{
+  "course":"Management","intake":"Fall 2027","url":"https://damore-mckim.northeastern.edu/admissions/deadlines/","src":"damore-mckim.northeastern.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-05-01T18:29:00Z", "day": true}]},
+ "manchester-metropolitan-university-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://www.mmu.ac.uk/study/postgraduate/course/msc-management","src":"mmu.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Manchester Met shows no closing date for this course. It starts in January and September."],
+  "rounds":[
+   ]},
+ "the-university-of-sussex-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.sussex.ac.uk/study/masters/courses/global-supply-chain-and-logistics-management-msc","src":"sussex.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "If you apply from outside the UK", "d": "2027-08-01T18:29:00Z", "day": true},
+   {"n": "If you live in the UK", "d": "2027-09-01T18:29:00Z", "day": true}]}
 };
