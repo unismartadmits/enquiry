@@ -15,8 +15,8 @@
 .srp .xfd.on .xcv{transform:rotate(180deg)}.srp .xfd.on>button{background:#FBE6EC}.srp .xfd.on .xs{visibility:hidden}
 .srp .xbd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}.srp .xfd.on .xbd{grid-template-rows:1fr}
 .srp .xbd>div{overflow:hidden;min-height:0}.srp .xbd .xin{padding:14px 16px 16px;font-size:14.5px;line-height:1.5}
-.srp .xbd p{margin:0 0 8px}.srp .xbd dl{margin:0 0 8px;display:grid;grid-template-columns:auto 1fr;gap:7px 16px}.srp .xbd dt{color:#75666b}.srp .xbd dd{margin:0;font-weight:600}
-.srp .xbd dd em{font-style:normal;font-weight:500;color:#75666b}.srp .xsc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.srp .xsc div{background:#FBE6EC;border-radius:14px;padding:10px 12px}
+.srp .xbd p{margin:0 0 8px}.srp .xbd dl{margin:0 0 8px;display:grid;grid-template-columns:fit-content(56%) minmax(0,1fr);gap:7px 16px}.srp .xbd dt{color:#75666b}.srp .xbd dd{margin:0;font-weight:600}
+.srp .xbd dd em{white-space:nowrap;font-style:normal;font-weight:500;color:#75666b}.srp .xsc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.srp .xsc div{background:#FBE6EC;border-radius:14px;padding:10px 12px}
 .srp .xsc small{display:block;font-size:13px;font-weight:600;color:#4a3a3f}.srp .xsc b{display:block;font-size:23px;line-height:1.25;font-weight:700;color:#8C1238;white-space:nowrap}.srp .xsc b i{font-style:normal;font-size:15px}.srp .xsc span{display:block;font-size:11.5px;line-height:1.35;color:#75666b}
 .srp .xsc.xj{grid-template-columns:repeat(3,1fr)}.srp .xsc.xj div{padding:10px}.srp .xsc.xj small{font-size:12px}.srp .xsc .xw{grid-column:1/-1;display:flex;align-items:center;gap:14px;background:#8C1238}.srp .xsc .xw b{color:#fff;font-size:32px;flex:none;width:auto;min-width:max-content}.srp .xsc .xw span{color:#fff;font-size:13px}.srp .xbd .xsrc{font-size:12px;color:#75666b;margin:0}
 @media(min-width:900px){
@@ -89,7 +89,7 @@ body.us-school .toast{display:none!important}
 /* Deadlines: date + days left show on the closed line, and again on top when it opens */
 .srp .xdl{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#1d1418}.srp .xdl b{background:#8C1238;color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:4px 10px;animation:xpop .5s .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes xpop{from{transform:scale(.6);opacity:0}}
-.srp .xnx{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FBE6EC;border-radius:14px;padding:11px 14px;margin:0 0 12px}.srp .xnx small,.srp .xnx span{display:block;font-size:12.5px;color:#4a3a3f}.srp .xnx b{display:block;font-size:22px;line-height:1.3;color:#8C1238}.srp .xnx strong{flex:none;background:#8C1238;color:#fff;font-size:14px;font-weight:600;border-radius:99px;padding:7px 14px}
+.srp .xnx{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FBE6EC;border-radius:14px;padding:11px 14px;margin:0 0 12px}.srp .xnx small,.srp .xnx span{display:block;font-size:12.5px;color:#4a3a3f}.srp .xnx b{display:block;white-space:nowrap;font-size:22px;line-height:1.3;color:#8C1238}.srp .xnx strong{flex:none;background:#8C1238;color:#fff;font-size:14px;font-weight:600;border-radius:99px;padding:7px 14px}
 @media(max-width:430px){.srp .xdl{flex-direction:column;align-items:flex-end;gap:2px}.srp .xdl b{padding:2px 8px;font-size:11px}}
 @media(max-width:385px){.srp .xfd>button{gap:7px}.srp .xfd .xt{font-size:14px}.srp .xfd .xs{font-size:11.5px}.srp .xdl{font-size:12.5px}}
 @media(max-width:350px){.srp .xfd .xs{white-space:normal;line-height:1.25}.srp .xdl{white-space:nowrap}.srp .xnx{padding:10px}.srp .xnx b{font-size:18px;white-space:nowrap}.srp .xnx strong{font-size:12px;padding:6px 10px}}
@@ -100,3 +100,4 @@ body.us-school .toast{display:none!important}
 .us-school .pk{padding-bottom:28px}.us-school #pc-change,.us-school #routes{display:none}
 .srp .xph.n1{grid-template-columns:1fr;grid-template-rows:1fr}.srp .xph.n1 figure:first-child{grid-row:auto}.srp .xph.n2 figure{grid-row:1/3}.srp .xsc.xj.x1{grid-template-columns:1fr}.xlb [hidden]{display:none!important}
 @media(max-width:350px){.srp .xfd .xt{font-size:13px}.srp .xfd .xs{font-size:11.5px}.srp .xsc b{font-size:20px}.srp .xsc.xj:not(.x1) div:not(.xw){padding:10px 7px}.srp .xsc.xj:not(.x1) div:not(.xw) b{font-size:17px}}
+@media(max-width:350px){.srp .xbd dl{grid-template-columns:fit-content(48%) minmax(0,1fr);gap:7px 10px}}

@@ -263,5 +263,120 @@ window.usSchoolDates={
    {"n": "Round 3", "d": "2027-01-27T23:59:00Z"},
    {"n": "Round 4", "d": "2027-03-03T23:59:00Z"},
    {"n": "Round 5", "d": "2027-04-21T22:59:00Z"},
-   {"n": "Round 6", "d": "2027-06-09T22:59:00Z"}]}
+   {"n": "Round 6", "d": "2027-06-09T22:59:00Z"}]},
+ "nus-business-school":{
+  "course":"Business Analytics","intake":"August 2027","url":"https://msba.nus.edu.sg/programme/","src":"msba.nus.edu.sg, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Applications close", "d": "2027-01-31T18:29:00Z", "day": true}]},
+ "minnesota-carlson":{
+  "course":"MBA","intake":"Fall 2027","url":"https://carlsonschool.umn.edu/graduate/mba/full-time/admissions/international-applicants","src":"carlsonschool.umn.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-01T18:29:00Z", "day": true},
+   {"n": "Round 3, last from outside the US", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Round 4, only if you live in the US", "d": "2027-04-01T18:29:00Z", "day": true}]},
+ "sda-bocconi":{
+  "course":"MBA","intake":"September 2027","url":"https://www.sdabocconi.it/en/mba-executive-mba/full-time-mba/admissions/admission-deadlines/","src":"sdabocconi.it, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-14T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-11T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-04-28T18:29:00Z", "day": true}]},
+ "university-of-sydney-business-school":{
+  "course":"MBA","intake":"Semester 2, 2027","url":"https://www.sydney.edu.au/courses/courses/pc/master-of-business-administration-leadership-and-enterprise.html","src":"sydney.edu.au, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-08-23T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-09-27T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2026-10-25T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2026-11-29T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-01-10T18:29:00Z", "day": true},
+   {"n": "Round 6", "d": "2027-02-28T18:29:00Z", "day": true},
+   {"n": "Round 7", "d": "2027-04-04T18:29:00Z", "day": true},
+   {"n": "Final round", "d": "2027-05-30T18:29:00Z", "day": true}]},
+ "mcgill-desautels":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.mcgill.ca/desautels/programs/mba/admissions","src":"mcgill.ca, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Last for international", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "Last for Canadians", "d": "2027-05-15T18:29:00Z", "day": true}]},
+ "skema-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://www.skema.edu/programmes/master-in-management/admissions","src":"skema.edu, Dec 2026","checked":"2026-12-23","check":false,"roll":["15th of each month", "SKEMA takes applications all through the year, with a deadline on the 15th of every month. You hear back within 4 weeks of it."],
+  "rounds":[
+   ]},
+ "melbourne-business-school":{
+  "course":"MBA","intake":"2028","url":"https://mbs.edu/degree-programs/full-time-mba","src":"mbs.edu, Dec 2026","checked":"2026-12-23","check":false,"roll":["Next class: 2028", "Melbourne says its next full-time MBA class is in 2028. It has not given the application dates yet."],
+  "rounds":[
+   ]},
+ "audencia-business-school":{
+  "course":"MBA","intake":"September 2027","url":"https://www.audencia.com/en/our-programs/international-mba/overview","src":"audencia.com, Dec 2026","checked":"2026-12-23","check":false,"roll":["Open until June", "Audencia takes MBA applications until June 2027 and can close early when the class is full. It strongly advises you to apply before 31 January 2027."],
+  "rounds":[
+   ]},
+ "national-university-of-singapore-nus":{
+  "course":"MBA","intake":"August 2027","url":"https://mba.nus.edu.sg/admissions-and-funding/","src":"mba.nus.edu.sg, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-29T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-20T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-31T18:29:00Z", "day": true}]},
+ "cranfield-school-of-management":{
+  "course":"MBA","intake":"September 2027","url":"https://www.cranfield.ac.uk/som/application-information","src":"cranfield.ac.uk, Dec 2026","checked":"2026-12-23","check":false,"roll":["Open, apply early", "Cranfield sets no fixed application deadline. Places are limited, so it tells you to apply as early as possible. Classes start on 27 September 2027."],
+  "rounds":[
+   ]},
+ "whu-otto-beisheim":{
+  "course":"Management","intake":"Autumn 2027","url":"https://www.whu.edu/en/programs/master-of-science-programs/master-in-management/application-admissions/","src":"whu.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "If you need a student visa", "d": "2027-04-30T18:29:00Z", "day": true},
+   {"n": "If you need no visa", "d": "2027-05-31T18:29:00Z", "day": true}]},
+ "trinity-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.tcd.ie/media/tcd/business/pdfs/MSc-brochure-2027-28.pdf","src":"tcd.ie, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Applications close", "d": "2027-07-31T18:29:00Z", "day": true}]},
+ "mannheim-business-school":{
+  "course":"MBA","intake":"2027","url":"https://www.mannheim-business-school.com/en/mba-master-and-courses/mba-programs/mannheim-full-time-mba/admissions/","src":"mannheim-business-school.com, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-30T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-31T18:29:00Z", "day": true},
+   {"n": "Round 3, last if you need APS (India)", "d": "2027-04-30T18:29:00Z", "day": true},
+   {"n": "Round 4, last if you need a visa", "d": "2027-05-31T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-07-31T18:29:00Z", "day": true}]},
+ "lancaster-university-management-school":{
+  "course":"MBA","intake":"October 2027","url":"https://www.lancaster.ac.uk/study/postgraduate/applying-for-postgraduate-study/","src":"lancaster.ac.uk, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Applications close", "d": "2027-07-28T18:29:00Z", "day": true}]},
+ "imd":{
+  "course":"MBA","intake":"2028","url":"https://www.imd.org/degree/mba/admissions/admission-process/","src":"imd.org, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2027-01-26T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-03-16T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-05-04T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-07-13T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-09-07T18:29:00Z", "day": true},
+   {"n": "Round 6", "d": "2027-10-12T18:29:00Z", "day": true}]},
+ "johns-hopkins-carey-business-school":{
+  "course":"MBA","intake":"Fall 2027","url":"https://carey.jhu.edu/admissions/deadlines","src":"carey.jhu.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Early action", "d": "2026-09-09T18:29:00Z", "day": true},
+   {"n": "Round 1", "d": "2026-10-21T18:29:00Z", "day": true},
+   {"n": "Round 2, advised for international", "d": "2027-01-06T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-17T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-26T18:29:00Z", "day": true}]},
+ "durham-university-business-school":{
+  "course":"MBA","intake":"September 2027","url":"https://www.durham.ac.uk/business/courses/management-n2p109/","src":"durham.ac.uk, Dec 2026","checked":"2026-12-23","check":false,"roll":["Open, apply early", "Durham gives no closing date. Applications for its 2027 master's courses opened on 1 October 2026, and it tells you to apply early because places go fast."],
+  "rounds":[
+   ]},
+ "arizona-state-carey":{
+  "course":"MBA","intake":"Fall 2027","url":"https://wpcarey.asu.edu/mba-programs/full-time","src":"wpcarey.asu.edu, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-01T18:29:00Z", "day": true},
+   {"n": "Round 3, priority for international", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-04-01T18:29:00Z", "day": true}]},
+ "school-of-management-technical-university-of-munich-tum":{
+  "course":"Management","intake":"winter semester 2027","url":"https://www.mgt.tum.de/programs/master-in-management/munich/how-to-apply","src":"mgt.tum.de, Dec 2026","checked":"2026-12-23","check":false,
+  "rounds":[
+   {"n": "Applications close (they open 1 April)", "d": "2027-05-31T18:29:00Z", "day": true}]},
+ "grenoble-ecole-de-management":{
+  "course":"MBA","intake":"September 2027","url":"https://www.grenoble-em.com/en/programs/mba/","src":"grenoble-em.com, Dec 2026","checked":"2026-12-23","check":false,"roll":["Open until full", "Grenoble takes applications all through the year, while places last. Applying early is better, above all if you need a visa."],
+  "rounds":[
+   ]}
 };
