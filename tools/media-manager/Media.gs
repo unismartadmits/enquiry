@@ -126,6 +126,7 @@ function mediaView_(env, s, email) {
 
 function mediaApi_(d) {
   const cache = CacheService.getScriptCache(), op = String(d.media), env = mediaEnv_(d.env);
+  if (op === 'partners') return partnerApi_(d); // Partner.gs
   if (op === 'signin') {
     const email = mediaGoogle_(d.cred);
     if (!mediaAllowed_(email)) return { ok: false, denied: true, email: email, error: 'No access' };

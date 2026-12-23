@@ -3,7 +3,7 @@
    On a school's fit page (?school=) that school is already picked, its fit check follows, and any other pick leaves that page. */
 (function(){
 if(!window.usPC||!window.QS27)return;
-var D=QS27,C=D.courses,LG=window.US_LOGOS||{},Q=new URLSearchParams(location.search);
+var D=QS27,C=D.courses,PT=window.usPartner||{on:false,has:function(){return true}},L=D.s.map(function(s,i){return [s,i]}).filter(function(x){return PT.has(x[0])}),LG=window.US_LOGOS||{},Q=new URLSearchParams(location.search);
 var FL={'USA':'🇺🇸','UK':'🇬🇧','Canada':'🇨🇦','Germany':'🇩🇪','France':'🇫🇷','Italy':'🇮🇹','Ireland':'🇮🇪','Luxembourg':'🇱🇺','Sweden':'🇸🇪','Switzerland':'🇨🇭','Dubai / UAE':'🇦🇪','Singapore':'🇸🇬','Australia':'🇦🇺','New Zealand':'🇳🇿'};
 // Countries without a checklist of their own get these: the items our existing lists share.
 usPC.lists.push(
@@ -37,9 +37,9 @@ function draw(){
   B.innerHTML=chips('c',(lv==='med'?Object.keys(MAP.med):D.countries).map(flag),st.c,'👆 Pick a country');
   o='<div class="lv" role="group" aria-label="Study level"><span>Going for</span>'+LV.map(function(x){return btn('lv',x[0],x[1],lv===x[0])}).join('')+'</div>';
  }else if(st.tab==='university'){
-  var top=D.s.slice(0,24).map(function(x,i){return [String(i),mark(x)+esc(x[0])]});if(s&&+st.u>23)top.unshift([st.u,mark(s)+esc(s[0])]);
+  var top=L.slice(0,24).map(function(x){return [String(x[1]),mark(x[0])+esc(x[0][0])]});if(s&&!top.some(function(x){return x[0]===st.u}))top.unshift([st.u,mark(s)+esc(s[0])]);
   B.innerHTML=chips('u',top,st.u,'⭐ Top');
-  o='<input class="srch" id="pk-q" type="search" autocomplete="off" placeholder="Or type any of '+D.s.length+' universities" aria-label="Search a university"><div class="pkf" id="pk-f"></div><p class="pkt">University names and logos are trademarks of their owners, used for identification only. No affiliation with or endorsement of UniSmart is implied.</p>';
+  o='<input class="srch" id="pk-q" type="search" autocomplete="off" placeholder="Or type any of '+L.length+' universities" aria-label="Search a university"><div class="pkf" id="pk-f"></div><p class="pkt">University names and logos are trademarks of their owners, used for identification only. No affiliation with or endorsement of UniSmart is implied.</p>';
  }else{
   B.innerHTML=chips('k',C.map(function(c,i){return [String(i),c]}),st.k,'👆 Pick a course');
   if(st.k!==''){var all=D.countries,few=innerWidth<=600&&!more&&all.indexOf(st.c)<6;o='<div class="lv" role="group" aria-label="Country">'+(few?all.slice(0,6):all).map(function(c){return btn('c',c,flag(c)[1],c===st.c)}).join('')+(few?'<button type="button" data-more="1">+'+(all.length-6)+' more</button>':'')+'</div>'}
@@ -72,7 +72,7 @@ sec.addEventListener('click',function(e){var b=e.target.closest('button'),d=b&&b
  draw();if(fit){location.href='profile-check.html#pick';return}
  k=Object.keys(d)[0];var f=sec.querySelector(d.more?'#pk-opt [data-c="'+D.countries[6]+'"]':'[data-'+k+'="'+d[k]+'"]');if(f)f.focus({preventScroll:true})});
 sec.addEventListener('input',function(e){if(e.target.id!=='pk-q')return;var q=e.target.value.trim().toLowerCase(),F=document.getElementById('pk-f');if(q.length<2){F.innerHTML='';return}
- var m=D.s.map(function(s,i){return [s,i]}).filter(function(x){return (x[0][0]+' '+x[0][1]).toLowerCase().indexOf(q)>-1}).slice(0,6);
+ var m=L.filter(function(x){return (x[0][0]+' '+x[0][1]).toLowerCase().indexOf(q)>-1}).slice(0,6);
  F.innerHTML=m.map(function(x){return '<button type="button" data-u="'+x[1]+'">'+mark(x[0])+'<span>'+esc(x[0][0])+'</span><small>'+esc(x[0][1])+'</small></button>'}).join('')||'<p>No business school with this name here. <a href="contact.html#call" data-call>Ask a counsellor</a>.</p>'});
 // phone: leave room above the keyboard for the search results
 sec.addEventListener('focusin',function(e){if(e.target.id==='pk-q'&&innerWidth<=600)window.scrollTo({top:e.target.getBoundingClientRect().top+scrollY-84,behavior:'smooth'})});
