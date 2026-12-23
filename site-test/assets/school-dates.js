@@ -753,5 +753,120 @@ window.usSchoolDates={
   "rounds":[
    {"n": "Early", "d": "2026-10-15T18:29:00Z", "day": true},
    {"n": "Scholarship priority", "d": "2027-01-15T18:29:00Z", "day": true},
-   {"n": "Final", "d": "2027-03-15T18:29:00Z", "day": true}]}
+   {"n": "Final", "d": "2027-03-15T18:29:00Z", "day": true}]},
+ "school-of-business-and-economics-swansea-university":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.swansea.ac.uk/admissions/application-deadlines/","src":"swansea.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "If you apply from outside the UK", "d": "2027-07-28T18:29:00Z", "day": true}]},
+ "concordia-john-molson":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.concordia.ca/jmsb/programs/graduate/master-supply-chain-management/admissions/application-process.html","src":"concordia.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Supply Chain Management", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "MBA, for international", "d": "2027-03-01T18:29:00Z", "day": true}]},
+ "north-carolina-state-jenkins":{
+  "course":"MBA","intake":"Fall 2028","url":"https://mba.ncsu.edu/admissions-process/application-deadlines/","src":"mba.ncsu.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["2027 is closed", "NC State has closed the fall 2027 full-time MBA for students from abroad. You can plan for fall 2028. Those applications open in late spring 2027."],
+  "rounds":[
+   ]},
+ "glasgow-adam-smith":{
+  "course":"Management","intake":"September 2027","url":"https://www.gla.ac.uk/postgraduate/taught/managementmsc/","src":"gla.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-05T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-17T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-02-04T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-03-25T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-05-13T18:29:00Z", "day": true},
+   {"n": "Round 6", "d": "2027-07-08T18:29:00Z", "day": true}]},
+ "rochester-simon":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://simon.rochester.edu/programs/full-time-ms/admissions","src":"simon.rochester.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-05T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-01T18:29:00Z", "day": true}]},
+ "kent-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.kent.ac.uk/courses/postgraduate/291/kent-mba","src":"kent.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Apply before 31 July", "Kent looks at MBA applications after 31 July only if places are left. It shows no closing date for its other business courses, so apply early."],
+  "rounds":[
+   ]},
+ "wollongong-sydney":{
+  "course":"Supply Chain","intake":"August 2027","url":"https://www.uow.edu.au/study/international/apply/","src":"uow.edu.au, Dec 2026","checked":"2026-12-24","check":false,"roll":["4 months before", "Wollongong advises students from abroad to apply at least 4 months before classes start. In 2027 they start on 8 February, 17 May and 23 August."],
+  "rounds":[
+   ]},
+ "thunderbird-school-of-global-management-at-asu":{
+  "course":"Management","intake":"August 2027","url":"https://thunderbird.asu.edu/degree/graduate/master-global-management","src":"thunderbird.asu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early", "d": "2026-10-30T18:29:00Z", "day": true},
+   {"n": "Round 1", "d": "2026-11-30T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-30T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-03-30T18:29:00Z", "day": true},
+   {"n": "Final, US only", "d": "2027-06-30T18:29:00Z", "day": true}]},
+ "notre-dame-mendoza":{
+  "course":"MBA","intake":"Fall 2027","url":"https://mendoza.nd.edu/graduate/notre-dame-mba/apply","src":"mendoza.nd.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early", "d": "2026-09-10T18:29:00Z", "day": true},
+   {"n": "Round 1", "d": "2026-10-20T18:29:00Z", "day": true},
+   {"n": "Round 2, advised for international", "d": "2027-01-07T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-17T18:29:00Z", "day": true}]},
+ "vanderbilt-owen":{
+  "course":"MBA","intake":"Fall 2027","url":"https://business.vanderbilt.edu/mba/admissions/","src":"business.vanderbilt.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-06T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-10T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-04-05T18:29:00Z", "day": true},
+   {"n": "Round 4, US only", "d": "2027-05-05T18:29:00Z", "day": true}]},
+ "southampton-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.southampton.ac.uk/courses/strategic-operations-supply-chain-management-masters-msc","src":"southampton.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "If you apply from outside the UK", "d": "2027-08-18T11:00:00Z"},
+   {"n": "If you live in the UK", "d": "2027-09-01T11:00:00Z"}]},
+ "the-university-of-liverpool-management-school":{
+  "course":"Marketing","intake":"September 2027","url":"https://www.liverpool.ac.uk/courses/marketing-msc","src":"liverpool.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "If you apply from outside the UK", "d": "2027-08-23T18:29:00Z", "day": true},
+   {"n": "If you live in the UK", "d": "2027-09-17T18:29:00Z", "day": true}]},
+ "university-of-california-irvine-the-paul-merage-school-of-business":{
+  "course":"Business Analytics","intake":"Summer 2027","url":"https://merage.uci.edu/programs/masters/master-science-business-analytics/admissions.html","src":"merage.uci.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-01T18:29:00Z", "day": true},
+   {"n": "Round 3, advised for international", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Round 4, last for international", "d": "2027-04-01T18:29:00Z", "day": true},
+   {"n": "Round 5, US only", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "henley-business-school":{
+  "course":"Finance","intake":"September 2027","url":"https://www.henley.ac.uk/study/masters/msc-management","src":"henley.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Advised by 1 July", "Henley has no fixed closing date and stops when the course is full. It advises students from abroad to apply by 1 July."],
+  "rounds":[
+   ]},
+ "rensselaer-polytechnic-lally":{
+  "course":"Supply Chain","intake":"Fall 2027","url":"https://gradadmissions.rpi.edu/deadlines-and-requirements/lally-school-management-application-deadlines","src":"gradadmissions.rpi.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-15T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-04-15T18:29:00Z", "day": true}]},
+ "aston-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.aston.ac.uk/study/postgraduate/how-to-apply/application-deadlines","src":"aston.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Aston has shown closing dates only for January 2027 so far, and not yet for April or September 2027."],
+  "rounds":[
+   ]},
+ "babson-college-olin":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.babson.edu/graduate/admissions/how-to-apply/deadlines/","src":"babson.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-11T18:29:00Z", "day": true},
+   {"n": "Round 3, last advised for international", "d": "2027-03-29T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-06-10T18:29:00Z", "day": true}]},
+ "rit-saunders":{
+  "course":"Supply Chain","intake":"Fall 2027","url":"https://www.rit.edu/study/global-supply-chain-management-ms","src":"rit.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Standard", "d": "2027-03-01T18:29:00Z", "day": true}]},
+ "alabama-manderson":{
+  "course":"Supply Chain","intake":"Fall 2027","url":"https://manderson.culverhouse.ua.edu/programs/specialized-masters/operations-management/","src":"manderson.culverhouse.ua.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Open all year", "Alabama takes applications for this course all year and has no fixed closing date. You can start in fall, spring or summer."],
+  "rounds":[
+   ]},
+ "texas-at-dallas-naveen-jindal":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://jindal.utdallas.edu/ms-marketing-faq/","src":"jindal.utdallas.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Fall deadline", "d": "2027-05-01T18:29:00Z", "day": true}]}
 };
