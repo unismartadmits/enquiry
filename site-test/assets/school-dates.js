@@ -1077,5 +1077,114 @@ window.usSchoolDates={
  "brighton-business-school":{
   "course":"Supply Chain","intake":"September 2027","url":"https://www.brighton.ac.uk/international/applying-here/how-to-apply/application-process/index.aspx","src":"brighton.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["2 months before", "Brighton asks students from abroad to apply at least 2 months before the course starts. Courses start in September and January."],
   "rounds":[
-   ]}
+   ]},
+ "clermont-school-of-business":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.clermont-sb.fr/en/application-process/","src":"clermont-sb.fr, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Clermont does not show a closing date on its application page. Please ask us before you plan."],
+  "rounds":[
+   ]},
+ "kuhne-logistics-university":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.klu.org/programs/master-programs/master-in-global-logistics-and-supply-chain-management/campus-germany","src":"klu.org, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early bird ends", "d": "2027-02-15T18:29:00Z", "day": true},
+   {"n": "Last date if you need a visa", "d": "2027-05-31T18:29:00Z", "day": true},
+   {"n": "EU students only", "d": "2027-07-15T18:29:00Z", "day": true}]},
+ "university-of-connecticut-school-of-business":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://grad.business.uconn.edu/instructions/deadlines/","src":"grad.business.uconn.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Last date for fall", "d": "2027-07-28T18:29:00Z", "day": true}]},
+ "edinburgh-napier-university-the-business-school":{
+  "course":"Supply Chain","intake":"September 2027","url":"https://www.napier.ac.uk/courses/msc-global-logistics-and-supply-chain-analytics-postgraduate-fulltime","src":"napier.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Napier shows no closing date on its course pages. This course starts in January and September, so apply early for your visa."],
+  "rounds":[
+   ]},
+ "babson-olin":{
+  "course":"Finance","intake":"Fall 2027","url":"https://www.babson.edu/graduate/admissions/how-to-apply/deadlines/","src":"babson.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-11T18:29:00Z", "day": true},
+   {"n": "Round 3, best for international", "d": "2027-03-29T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-06-10T18:29:00Z", "day": true}]},
+ "university-of-cologne":{
+  "course":"Business Analytics","intake":"October 2027","url":"https://wiso.uni-koeln.de/en/studies/application/master/master-business-analytics-and-econometrics","src":"wiso.uni-koeln.de, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Double master's", "d": "2027-05-15T18:29:00Z", "day": true},
+   {"n": "Regular master's", "d": "2027-06-15T18:29:00Z", "day": true}]},
+ "uq-business-school":{
+  "course":"MBA","intake":"July 2027","url":"https://study.uq.edu.au/study-options/programs/master-business-administration-5770","src":"study.uq.edu.au, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For the 26 July start", "d": "2027-04-30T18:29:00Z", "day": true}]},
+ "alberta-school-of-business":{
+  "course":"Finance","intake":"September 2027","url":"https://www.ualberta.ca/en/business/programs/mba/admissions/deadlines.html","src":"ualberta.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "MBA, for international", "d": "2027-03-01T18:29:00Z", "day": true}]},
+ "hawaii-manoa-shidler":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://shidler.hawaii.edu/ms/marketing","src":"shidler.hawaii.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Regular date", "d": "2027-05-01T18:29:00Z", "day": true}]},
+ "liverpool-management-school":{
+  "course":"Business Analytics","intake":"September 2027","url":"https://www.liverpool.ac.uk/postgraduate-taught/applying/online/","src":"liverpool.ac.uk, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-08-23T18:29:00Z", "day": true},
+   {"n": "For UK students", "d": "2027-09-17T18:29:00Z", "day": true}]},
+ "pittsburgh-katz":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://www.business.pitt.edu/master-of-science/master-of-science-programs-admissions/","src":"business.pitt.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-01T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Round 4, last for international", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "Final, US only", "d": "2027-07-01T18:29:00Z", "day": true}]},
+ "la-trobe-business-school":{
+  "course":"Marketing","intake":"July 2027","url":"https://www.latrobe.edu.au/international/applying/how-to-apply/postgraduate","src":"latrobe.edu.au, Dec 2026","checked":"2026-12-24","check":false,"roll":["Open all year", "La Trobe looks at applications as they come in and shows no closing date on this page. Ask us for the 2027 start dates."],
+  "rounds":[
+   ]},
+ "clemson-university":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://www.clemson.edu/business/departments/marketing/graduate/admissions.html","src":"clemson.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Best by 31 December", "Clemson gives full consideration to marketing applications sent by 31 December 2026. After that it keeps looking until the class is full."],
+  "rounds":[
+   ]},
+ "institut-mines-telecom-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://www.imt-bs.eu/en/admissions/join-our-programs/admission-integrated-master-management/","src":"imt-bs.eu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "The school does not show a 2027 closing date for its Master in Management yet. Its MSc courses start in January, and that round closed on 10 November 2026."],
+  "rounds":[
+   ]},
+ "donald-g-costello-school-of-business-george-mason-university":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://business.gmu.edu/programs/graduate/admissions","src":"business.gmu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Scholarship priority", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "Final, US only", "d": "2027-08-01T18:29:00Z", "day": true}]},
+ "georgia-state-robinson":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://robinson.gsu.edu/admissions/graduate-admissions/deadlines/","src":"robinson.gsu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-26T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-25T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "Round 4, US only", "d": "2027-05-10T18:29:00Z", "day": true},
+   {"n": "Round 5, US only", "d": "2027-07-12T18:29:00Z", "day": true}]},
+ "uc-davis":{
+  "course":"MBA","intake":"Fall 2027","url":"https://gsm.ucdavis.edu/full-time-mba/admissions","src":"gsm.ucdavis.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 2", "d": "2027-01-07T18:29:00Z", "day": true},
+   {"n": "Round 3, best for international", "d": "2027-03-04T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-13T18:29:00Z", "day": true},
+   {"n": "Round 5", "d": "2027-07-08T18:29:00Z", "day": true}]},
+ "mcmaster-degroote":{
+  "course":"Finance","intake":"September 2027","url":"https://mfin.degroote.mcmaster.ca/admissions/","src":"mfin.degroote.mcmaster.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-11-25T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-03-14T18:29:00Z", "day": true},
+   {"n": "Round 4, Canada only", "d": "2027-05-31T18:29:00Z", "day": true}]},
+ "haskayne-school-of-business":{
+  "course":"Management","intake":"Fall 2027","url":"https://haskayne.ucalgary.ca/future-students/mba-programs/full-time-mba/admissions","src":"haskayne.ucalgary.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Canada only", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "william-mary-mason":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://mason.wm.edu/graduate/msba/residential/admissions/","src":"mason.wm.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-09-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-01T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-04-15T18:29:00Z", "day": true}]}
 };
