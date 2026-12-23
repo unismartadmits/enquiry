@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pay UniSmart Admits</title>
+<meta name="description" content="Pay UniSmart Admits online by UPI, card or net banking.">
+<meta name="theme-color" content="#AC070D">
+<link rel="icon" href="../assets/logo-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="pay.css?v=94ed8ca0"></head><body>
+<div class="bar" id="bar" hidden><p class="w" id="bar-t"></p></div>
+<header><div class="w"><a href="../index.html" aria-label="UniSmart Admits home"><img src="../assets/logo-red.png" alt="UniSmart Admits" width="480" height="352"></a><a class="wa" href="https://wa.me/918108772314?text=Hi%2C%20I%20have%20a%20question%20about%20a%20payment">WhatsApp us</a></div></header>
+<main>
+<section id="v-pay">
+<div class="hd"><div class="w"><h1>Pay UniSmart Admits</h1><p>Choose what you are paying for, check the total, and pay by UPI, card or net banking.</p></div></div>
+<div class="w soon" id="soon" hidden><h2>Online payment is not open yet</h2><p>Please WhatsApp us and our team will help you.</p></div>
+<form class="w cols" id="form" novalidate>
+<div class="fs">
+<fieldset><legend>What are you paying for?</legend><p class="hint">Pick the one your counsellor told you about.</p><div id="items"></div>
+<div class="own" id="own" hidden><label class="f" for="amt">Amount in rupees<input id="amt" inputmode="numeric" autocomplete="off" maxlength="7" aria-describedby="e-amt"><small>Enter the exact amount in your written fee note.</small></label><p class="err" id="e-amt"></p></div></fieldset>
+<fieldset><legend>Who is this payment for?</legend><p class="hint">So we can match the payment to the right student.</p>
+<div class="seg"><label><input type="radio" name="who" value="student" checked><span>I am the student, 18 or older</span></label><label><input type="radio" name="who" value="parent"><span>I am the parent or guardian</span></label></div>
+<div class="two">
+<label class="f wide" for="student">Student's full name<input id="student" autocomplete="off" maxlength="60" aria-describedby="e-student"><span class="err" id="e-student"></span></label>
+<label class="f wide" for="parent" id="pr" hidden>Parent or guardian's full name<input id="parent" autocomplete="name" maxlength="60" aria-describedby="e-parent"><span class="err" id="e-parent"></span></label>
+<label class="f" for="phone">WhatsApp number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="e-phone"><span class="err" id="e-phone"></span></label>
+<label class="f" for="email">Email for the receipt<input id="email" type="email" inputmode="email" autocomplete="email" maxlength="100" aria-describedby="e-email"><span class="err" id="e-email"></span></label></div>
+<p class="hint note">We use these details only to take your payment, match it to the student and send the receipt. We share them with Razorpay for this. <a href="../privacy.html">Privacy policy</a></p></fieldset>
+</div>
+<aside aria-label="Payment summary"><h2>Your payment</h2>
+<div class="sum"><span id="s-n"></span></div>
+<div class="tot"><span>Total</span><b id="s-t" aria-live="polite"></b></div>
+<label class="tick" for="ok"><input type="checkbox" id="ok"><span>I have read my written fee note, the <a href="../terms.html" target="_blank">terms</a> and the <a href="../refund-policy.html" target="_blank">refund policy</a>.</span></label>
+<p class="err" id="err" role="alert"></p>
+<button class="go" id="go" type="submit">Pay</button>
+<p class="safe">Razorpay handles the payment. UniSmart never sees your card number or UPI PIN. Nobody from UniSmart will ask you for an OTP.</p></aside>
+</form></section>
+
+<section id="v-window" hidden><div class="w"><div class="one"><h1>Razorpay takes over here</h1>
+<p>Once Razorpay is connected, its own secure window opens at this point. This test box only stands in for it.</p>
+<div class="box"><div class="tot plain"><span>UniSmart Admits</span><b class="x-t"></b></div>
+<button class="go" type="button" id="t-ok">Test: payment goes through</button><button class="go ol" type="button" id="t-no">Test: payment fails</button></div>
+<button class="go ol back" type="button">Go back</button></div></div></section>
+
+<section id="v-paid" hidden><div class="w"><div class="one"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+<div><h1>Payment received</h1><p>Thank you. Please take a screenshot of this page for your records.</p></div>
+<div class="rc"><h2>Payment details <span id="r-test" hidden>Test</span></h2><dl><div><dt>Paid to</dt><dd>UniSmart Admits</dd></div><div><dt>For</dt><dd class="x-n"></dd></div><div><dt>Student</dt><dd id="r-s"></dd></div><div><dt>Amount</dt><dd class="x-t"></dd></div><div><dt>Date</dt><dd id="r-d"></dd></div><div><dt>Payment ID</dt><dd id="r-p"></dd></div></dl></div>
+<a class="go wal" href="#">Send this to us on WhatsApp</a></div></div></section>
+
+<section id="v-check" hidden><div class="w"><div class="one"><h1>We are checking your payment</h1><p>Razorpay told this page that you paid, but we could not confirm it just now. Please do not pay again. WhatsApp us this payment ID and our team will check it.</p>
+<div class="rc"><dl><div class="nb"><dt>Payment ID</dt><dd id="c-p"></dd></div><div><dt>Amount</dt><dd class="x-t"></dd></div></dl></div>
+<a class="go wal" href="#">Send this to us on WhatsApp</a></div></div></section>
+
+<section id="v-failed" hidden><div class="w"><div class="one"><div class="ic no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></div>
+<div><h1>Payment did not go through</h1><p>Your details are still here, so you can try again. If money left your account, do not pay twice. WhatsApp us first and we will check it.</p></div>
+<div class="rc"><dl><div class="nb"><dt>For</dt><dd class="x-n"></dd></div><div><dt>Amount</dt><dd class="x-t"></dd></div></dl></div>
+<button class="go back" type="button">Try again</button><a class="go ol wal" href="#">WhatsApp us</a></div></div></section>
+</main>
+<footer><div class="w"><span>UniSmart Admits, Inspire BKC, Bandra East, Mumbai</span><span><a href="../terms.html">Terms</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy policy</a></span></div></footer>
+<script src="pay.js?v=af3d1e4a"></script></body></html>
