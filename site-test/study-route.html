@@ -41,6 +41,7 @@
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
+<script src="assets/partner.js?v=b1c6bf59"></script>
 <main>
 <section class="ph"><div class="wrap ph-in"><div class="ph-txt"><p class="crumb"><a href="index.html">Home</a> / Your Study Route</p><h1><b class="u">Your</b> study route</h1><p>Start with what you know: a country, a university, a course, or nothing yet. We show you the way in.</p><div class="ph-btns"><a class="btn btn-red" href="contact.html#call" data-call>Book a Call</a><a class="btn btn-ol" href="index.html#finder">Where can I get in?</a></div><ul class="ph-ticks"><li>1 lakh students guided since 2015</li><li>One counsellor for your whole file</li><li>6 offices across Mumbai</li></ul></div><div class="ph-pic"><div class="arch"><img src="assets/img/student-group.jpg" alt="A UniSmart counselling session" width="820" height="1002"></div><span class="chip c1">One-to-one counselling</span><span class="chip c2">14 study destinations</span></div></div></section>
 <link rel="stylesheet" href="assets/sroute.css?v=32529988">
@@ -73,7 +74,7 @@
 <script src="assets/qs2027.js?v=a6c1984d"></script>
 <script>
 (function(){
-var D=window.QS27,C=D.courses,B=document.getElementById('sr-body');
+var D=window.QS27,C=D.courses,PT=window.usPartner||{on:false,has:function(){return true}},L=D.s.filter(PT.has),LC=D.countries.filter(function(c){return !PT.on||L.some(function(s){return s[1]===c})}),B=document.getElementById('sr-body');
 var FL={'USA':'🇺🇸','UK':'🇬🇧','Canada':'🇨🇦','Germany':'🇩🇪','France':'🇫🇷','Italy':'🇮🇹','Ireland':'🇮🇪','Luxembourg':'🇱🇺','Sweden':'🇸🇪','Switzerland':'🇨🇭','Dubai / UAE':'🇦🇪','Singapore':'🇸🇬','Australia':'🇦🇺','New Zealand':'🇳🇿'};
 var PG={'USA':'usa','UK':'uk','Canada':'canada','Germany':'germany','France':'france','Italy':'italy','Ireland':'ireland','Luxembourg':'luxembourg','Sweden':'sweden','Switzerland':'switzerland','Dubai / UAE':'dubai','Singapore':'singapore','Australia':'australia','New Zealand':'new-zealand'};
 var SHORT=['MBA','Management','Finance','Business Analytics','Marketing','Supply Chain'];
@@ -90,7 +91,7 @@ function row(s,big,hk){var p='';if(hk&&s[2][hk]!=null)p+='<span class="hi">'+SHO
  return '<a class="u" href="#school/'+IDX.get(s)+'">'+(big!=null?'<i>'+lab(big)+'</i>':'')+mark(s)+'<div><b>'+esc(s[0])+'</b><small>'+FL[s[1]]+' '+esc(s[1])+'</small><div class="pills">'+p+'</div></div><em class="arr">›</em></a>'}
 // "Similar universities" for one QS list k. co = course picked on the page: {q: its QS list, n: its name}. No list for it: use the school's best-ranked course.
 function similar(s,k0,co){var hit=co&&co.q!=null&&s[2][co.q]!=null,k=hit?String(co.q):k0,r=n(s[2][k]);
- var o=D.s.filter(function(x){return x!==s&&x[1]!==s[1]&&x[2][k]!=null}).sort(function(a,b){return Math.abs(n(a[2][k])-r)-Math.abs(n(b[2][k])-r)}).slice(0,4);if(!o.length)return '';
+ var o=L.filter(function(x){return x!==s&&x[1]!==s[1]&&x[2][k]!=null}).sort(function(a,b){return Math.abs(n(a[2][k])-r)-Math.abs(n(b[2][k])-r)}).slice(0,4);if(!o.length)return '';
  var ks=Object.keys(s[2]),tie=ks.filter(function(j){return j!==k&&n(s[2][j])===r}),why;
  if(hit)why='Shown because you chose '+C[k]+', ranked '+lab(s[2][k])+' here by QS 2027';
  else if(co)why='No QS ranking for '+esc(co.n)+', so these are for '+C[k]+', this school\'s best QS 2027 rank: '+lab(s[2][k]);
@@ -102,7 +103,7 @@ function detail(i){var s=D.s[i];if(!s){go('country');return}
  var rows='';for(var k in s[2]){var a=s[2][k],b=(s[3]||{})[k]||'',ch='';
    if(/^\d+=?$/.test(a)&&/^\d+=?$/.test(b)){var d=n(b)-n(a);ch=d>0?'<span class="up">▲ '+d+'</span>':d<0?'<span class="dn">▼ '+(-d)+'</span>':'<span class="eq">same</span>'}
    rows+='<tr><td>'+C[k]+'</td><td><b>'+lab(a)+'</b></td><td>'+(b?lab(b):'new')+'</td><td>'+ch+'</td></tr>'}
- var b0=best(s),same=D.s.filter(function(x){return x!==s&&x[1]===s[1]}).sort(function(a,b){return Math.abs(best(a)-b0)-Math.abs(best(b)-b0)}).slice(0,4);
+ var b0=best(s),same=L.filter(function(x){return x!==s&&x[1]===s[1]}).sort(function(a,b){return Math.abs(best(a)-b0)-Math.abs(best(b)-b0)}).slice(0,4);
  var k0=Object.keys(s[2]).sort(function(a,b){return n(s[2][a])-n(s[2][b])})[0];
  var K=slug(s[0]),X=window.usSchool&&usSchool.get(K);document.body.classList.toggle('us-school',!!X);
  var h='<a class="back" href="#'+(st.tab||'country')+'">‹ Back to results</a>';
@@ -122,20 +123,20 @@ var st={tab:'country',c:'UK',k:0,cc:'',q:''};
 function chips(items,cur,attr){return '<div class="chips">'+items.map(function(x){return '<button data-'+attr+'="'+esc(x.v)+'" aria-pressed="'+(x.v===cur)+'">'+x.t+'</button>'}).join('')+'</div>'}
 function draw(more){document.body.classList.remove('us-school');var h='';
  if(st.tab==='country'){
-  var arr=D.s.filter(function(s){return s[1]===st.c}).sort(function(a,b){return best(a)-best(b)});
-  h=chips(D.countries.map(function(c){return{v:c,t:FL[c]+' '+c}}),st.c,'c');
-  h+='<div class="hero"><div class="fl">'+FL[st.c]+'</div><h3>Business schools in '+esc(st.c)+'</h3><p>'+arr.length+' ranked by QS in 2027 for an MBA or a business master\'s.</p><a class="more" href="'+PG[st.c]+'.html">About studying in '+esc(st.c)+' →</a></div>';
+  var arr=L.filter(function(s){return s[1]===st.c}).sort(function(a,b){return best(a)-best(b)});
+  h=chips(LC.map(function(c){return{v:c,t:FL[c]+' '+c}}),st.c,'c');
+  h+='<div class="hero"><div class="fl">'+FL[st.c]+'</div><h3>Business schools in '+esc(st.c)+'</h3><p>'+arr.length+(PT.on?' partner universities here.':' ranked by QS in 2027 for an MBA or a business master\'s.')+'</p><a class="more" href="'+PG[st.c]+'.html">About studying in '+esc(st.c)+' →</a></div>';
   h+=list(arr,function(s){return row(s)},more||8);
  }else if(st.tab==='university'){
-  h=chips([{v:'top',t:innerWidth<=600?'⭐ Top':'⭐ Top ranked'}].concat(D.s.slice(0,24).map(function(x){return{v:String(IDX.get(x)),t:mark(x).replace(' loading="lazy"','')+esc(x[0])}})),'top','u');
+  h=chips([{v:'top',t:innerWidth<=600?'⭐ Top':'⭐ Top ranked'}].concat(L.slice(0,24).map(function(x){return{v:String(IDX.get(x)),t:mark(x).replace(' loading="lazy"','')+esc(x[0])}})),'top','u');
   h+='<input class="srch" id="sr-q" type="search" placeholder="Type a school, e.g. Oxford, INSEAD, Rotman" value="'+esc(st.q)+'" aria-label="Search a university">';
-  var q=st.q.trim().toLowerCase(),arr=q.length<2?D.s.slice(0,8):D.s.filter(function(s){return (s[0]+' '+s[1]).toLowerCase().indexOf(q)>-1});
-  if(q.length<2)h+='<p class="note" style="margin:4px 0 0">Top ranked across all six QS lists. Type to search all '+D.s.length+'.</p>';
+  var q=st.q.trim().toLowerCase(),arr=q.length<2?L.slice(0,8):L.filter(function(s){return (s[0]+' '+s[1]).toLowerCase().indexOf(q)>-1});
+  if(q.length<2)h+='<p class="note" style="margin:4px 0 0">Top ranked across all six QS lists. Type to search all '+L.length+'.</p>';
   h+=list(arr,function(s){return row(s)},more||8);
  }else if(st.tab==='course'){
   h=chips(C.map(function(c,i){return{v:String(i),t:c}}),String(st.k),'k');
-  h+='<div class="row2"><label for="sr-cc" style="font-size:14px;color:#75666b">Country</label><select id="sr-cc"><option value="">All 14 countries</option>'+D.countries.map(function(c){return '<option'+(c===st.cc?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div>';
-  var arr=D.s.filter(function(s){return s[2][st.k]!=null&&(!st.cc||s[1]===st.cc)}).sort(function(a,b){return n(a[2][st.k])-n(b[2][st.k])});
+  h+='<div class="row2"><label for="sr-cc" style="font-size:14px;color:#75666b">Country</label><select id="sr-cc"><option value="">All '+LC.length+' countries</option>'+LC.map(function(c){return '<option'+(c===st.cc?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div>';
+  var arr=L.filter(function(s){return s[2][st.k]!=null&&(!st.cc||s[1]===st.cc)}).sort(function(a,b){return n(a[2][st.k])-n(b[2][st.k])});
   h+=list(arr,function(s){return row(s,s[2][st.k])},more||10);
  }else{
   h='<div class="help"><div style="font-size:44px">🧭</div><h3>No idea yet? That is normal.</h3><p>Answer 5 quick questions about your marks, budget and course. We show the countries where you are most likely to get in, then a counsellor builds your shortlist.</p></div>';

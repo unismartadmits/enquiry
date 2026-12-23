@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Team sign in | UniSmart Admits</title><link rel="icon" href="../assets/logo-red.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf7f7;font-family:Poppins,sans-serif;color:#1a1416}
+main{background:#fff;border-radius:24px;padding:44px 32px;box-shadow:0 20px 60px rgba(60,20,30,.1);text-align:center;width:min(400px,90vw);box-sizing:border-box}
+main>img{height:84px;width:auto}h1{font-size:22px;font-weight:600;margin:18px 0 22px}#g{display:flex;justify-content:center;min-height:44px}
+p{font-size:15px;line-height:1.5;margin:18px 0 0;overflow-wrap:anywhere}#in a{display:block;background:#8C1238;color:#fff;border-radius:12px;padding:14px;font-weight:600;text-decoration:none;margin-top:18px}
+#in button{all:unset;cursor:pointer;color:#8C1238;font-weight:600;padding:12px;margin-top:6px}#in button:focus-visible,#in a:focus-visible{outline:3px solid #8C1238;outline-offset:3px}[hidden]{display:none!important}</style></head>
+<body><main><img src="../assets/logo-red.png" alt="UniSmart Admits"><h1>Team sign in</h1>
+<div id="g"></div><p id="msg" role="status" hidden></p>
+<div id="in" hidden><p id="who"></p><a href="../study-route.html">Open the website</a><button type="button" id="out">Sign out</button></div></main>
+<script>
+(function(){
+var EXEC='https://script.google.com/macros/s/AKfycbzK1JJo1jJYekJ0TNVxhVmKiAj1ahdvwHWn2449Rz7pC1C_WlPsYtyl61zVexcbIJtwiA/exec',CLIENT='815892404036-ele4doejrvrtk3451dt70rc35nomom55.apps.googleusercontent.com',KEY='us_pt',$=function(i){return document.getElementById(i)};
+function say(t){$('msg').textContent=t;$('msg').hidden=!t}
+function read(){try{var s=JSON.parse(sessionStorage.getItem(KEY)||'null');return s&&s.exp>Date.now()?s:null}catch(e){return null}}
+function draw(){var s=read();$('g').hidden=!!s;$('in').hidden=!s;if(s)$('who').textContent='Signed in as '+s.email;else button()}
+function api(b){return fetch(window.PT_API||EXEC,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+var gsi=0;
+function button(){if(gsi)return;gsi=1;var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
+ s.onload=function(){google.accounts.id.initialize({client_id:CLIENT,callback:function(r){signin(r.credential)},auto_select:false});google.accounts.id.renderButton($('g'),{theme:'outline',size:'large',text:'signin_with',shape:'pill',width:280})};
+ s.onerror=function(){gsi=0;say('Google sign-in could not load. Please refresh the page.')};document.head.appendChild(s)}
+function signin(cred){say('Checking your account...');
+ api({media:'partners',cred:cred}).then(function(r){
+  if(!r.ok)return say(r.denied?'No access for '+r.email+'. Please use another account.':r.error||'Something went wrong. Please try again.');
+  if(!r.names.length)return say('The list is empty. Please tell the team.');
+  try{sessionStorage.setItem(KEY,JSON.stringify({email:r.email,names:r.names,exp:Date.now()+6*3600e3,on:false}))}catch(e){return say('This browser blocks sign-in storage. Please turn off private mode.')}
+  location.href='../study-route.html'}).catch(function(){say('No connection to the server. Please check the internet and try again.')})}
+$('out').onclick=function(){try{sessionStorage.removeItem(KEY)}catch(e){}say('');draw()};
+window.PTtest=signin;draw();
+})();
+</script></body></html>
