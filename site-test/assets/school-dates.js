@@ -1388,5 +1388,110 @@ window.usSchoolDates={
   "course":"Management","intake":"September 2027","url":"https://www.em-strasbourg.com/en/student/pge-entrance-exam-international-students","src":"em-strasbourg.com, Dec 2026","checked":"2026-12-24","check":false,
   "rounds":[
    {"n": "Best if you need a visa", "d": "2027-06-30T18:29:00Z", "day": true},
-   {"n": "Closes", "d": "2027-08-31T18:29:00Z", "day": true}]}
+   {"n": "Closes", "d": "2027-08-31T18:29:00Z", "day": true}]},
+ "esce-ecole-superieure-de-commerce-exterieur":{
+  "course":"Management","intake":"Fall 2027","url":"https://www.esce.fr/en/admissions-to-3rd-and-4th-year-master-in-management/","src":"esce.fr, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "January date", "d": "2027-01-21T18:29:00Z", "day": true},
+   {"n": "February date", "d": "2027-02-04T18:29:00Z", "day": true},
+   {"n": "March date", "d": "2027-03-04T18:29:00Z", "day": true},
+   {"n": "April date", "d": "2027-04-08T18:29:00Z", "day": true},
+   {"n": "May date", "d": "2027-05-20T18:29:00Z", "day": true},
+   {"n": "July date", "d": "2027-07-01T18:29:00Z", "day": true}]},
+ "essca-school-of-management":{
+  "course":"Management","intake":"September 2027","url":"https://www.essca.eu/en/programmes/all-programmes/master-in-management-programme/admissions/","src":"essca.eu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "The page we could read still shows 2026, when students from abroad could apply until 30 June. ESSCA answers as applications come in, so apply early."],
+  "rounds":[
+   ]},
+ "isc-paris":{
+  "course":"Management","intake":"September 2027","url":"https://www.iscparis.com/en/international-admissions/","src":"iscparis.com, Dec 2026","checked":"2026-12-24","check":false,"roll":["Monthly until July", "For students from abroad, ISC Paris holds one exam session a month from November to July. Places are limited, so apply early."],
+  "rounds":[
+   ]},
+ "ottawa-telfer":{
+  "course":"Management","intake":"September 2027","url":"https://telfer.uottawa.ca/en/mscmgt/admission/","src":"telfer.uottawa.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "First look", "d": "2026-12-01T18:29:00Z", "day": true},
+   {"n": "If you live abroad", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "If you are in Canada", "d": "2027-04-01T18:29:00Z", "day": true},
+   {"n": "Canadians only", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "stirling-management-school-university-of-stirling":{
+  "course":"Marketing","intake":"September 2027","url":"https://www.stir.ac.uk/study/postgraduate/how-to-apply/","src":"stir.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Open all year", "Stirling shows no closing date for September. It asks students from abroad to apply as soon as they can."],
+  "rounds":[
+   ]},
+ "university-of-limerick":{
+  "course":"Management","intake":"September 2027","url":"https://www.ul.ie/study/postgraduate/applying/faqs/applications","src":"ul.ie, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Limerick has not shown a 2027 date we could read. For 2026, students who need a visa had to apply by 1 July."],
+  "rounds":[
+   ]},
+ "the-university-of-texas-at-arlington":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.uta.edu/academics/schools-colleges/business/graduate-business-services/gradbiz-admissions","src":"uta.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-08-01T18:29:00Z", "day": true}]},
+ "bentley-university":{
+  "course":"Finance","intake":"August 2027","url":"https://www.bentley.edu/graduate/apply/deadlines","src":"bentley.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-14T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Advised if you live abroad", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "iit-stuart-school-of-business":{
+  "course":"Finance","intake":"Fall 2027","url":"https://www.iit.edu/admissions-aid/graduate-admission/admission-dates-and-deadlines","src":"iit.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority 1", "d": "2027-01-31T18:29:00Z", "day": true},
+   {"n": "Priority 2", "d": "2027-04-15T18:29:00Z", "day": true},
+   {"n": "If you live abroad", "d": "2027-06-15T18:29:00Z", "day": true},
+   {"n": "If you are in the US", "d": "2027-07-15T18:29:00Z", "day": true}]},
+ "iowa-tippie":{
+  "course":"Business Analytics","intake":"August 2027","url":"https://tippie.uiowa.edu/masters-business-analytics/full-time/admissions","src":"tippie.uiowa.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2026-12-15T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-06-15T18:29:00Z", "day": true}]},
+ "umass-boston":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.umb.edu/admissions/graduate-students/apply/program-requirements-contacts/","src":"umb.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For the fall start", "d": "2027-06-15T18:29:00Z", "day": true}]},
+ "albers-seattle":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.seattleu.edu/academics/all-programs/business-analytics-ms/admissions-process/","src":"seattleu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Last date for international", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-04-01T18:29:00Z", "day": true}]},
+ "the-university-of-tampa-sykes":{
+  "course":"Business Analytics","intake":"August 2027","url":"https://www.ut.edu/graduate-degrees/graduate-international-admissions","src":"ut.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["By the end of May", "There is no fixed closing date. For the August start, Tampa asks students from abroad to finish by the end of May. For January, finish by October."],
+  "rounds":[
+   ]},
+ "texas-at-arlington":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://www.uta.edu/academics/schools-colleges/business/graduate-business-services/gradbiz-admissions","src":"uta.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-08-01T18:29:00Z", "day": true}]},
+ "rmit-university-school-of-business-and-law":{
+  "course":"MBA","intake":"July 2027","url":"https://www.rmit.edu.au/study-with-us/levels-of-study/postgraduate-study/masters-by-coursework/master-of-business-administration-mc199","src":"rmit.edu.au, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "The MBA starts in February, July and October for students from abroad. Ask us for the closing date, and apply early for your visa."],
+  "rounds":[
+   ]},
+ "auburn-harbert":{
+  "course":"MBA","intake":"Fall 2028","url":"https://harbert.auburn.edu/degrees-programs/mba/full-time-mba/admissions.html","src":"harbert.auburn.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["2027 is closed", "The last date for students from abroad for fall 2027 was 15 December 2026. The next class for you is fall 2028. This time the first round closed on 15 October, so start early."],
+  "rounds":[
+   ]},
+ "howard-university":{
+  "course":"MBA","intake":"Fall 2027","url":"https://admission.howard.edu/graduate","src":"admission.howard.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Open now", "Howard says graduate applications for fall 2027 are open. We could not find the MBA closing date on its pages, so ask us."],
+  "rounds":[
+   ]},
+ "san-francisco-masagung":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.usfca.edu/management/graduate-admission-aid/deadlines","src":"usfca.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "Round 4, last for international", "d": "2027-05-15T18:29:00Z", "day": true}]},
+ "anglia-ruskin-university":{
+  "course":"MBA","intake":"September 2027","url":"https://www.aru.ac.uk/international/important-dates-and-deadlines","src":"aru.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["While places last", "The MBA starts in January, May and September. ARU takes applications while there are places and enough time for your visa."],
+  "rounds":[
+   ]},
+ "brigham-young-marriott":{
+  "course":"MBA","intake":"Fall 2027","url":"https://marriott.byu.edu/mba/admissions/at-a-glance/admission-criteria-2/","src":"marriott.byu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-02T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-11T18:29:00Z", "day": true},
+   {"n": "Round 3, last for international", "d": "2027-02-19T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-04-30T18:29:00Z", "day": true}]}
 };
