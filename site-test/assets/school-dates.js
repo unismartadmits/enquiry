@@ -1683,5 +1683,81 @@ window.usSchoolDates={
   "course":"MBA","intake":"September 2027","url":"https://sprott.carleton.ca/pmba/pmba-admissions/","src":"sprott.carleton.ca, Dec 2026","checked":"2026-12-24","check":false,
   "rounds":[
    {"n": "For international", "d": "2027-03-01T18:29:00Z", "day": true},
-   {"n": "Canadians only", "d": "2027-05-01T18:29:00Z", "day": true}]}
+   {"n": "Canadians only", "d": "2027-05-01T18:29:00Z", "day": true}]},
+ "clarkson-university":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.clarkson.edu/admissions-aid/graduate/how-to-apply","src":"clarkson.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["No fixed date", "Clarkson takes applications all year. Say yes by 1 March to be looked at for its early award."],
+  "rounds":[
+   ]},
+ "dominican-university-brennan":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.dom.edu/admission/international-students/how-apply/graduate-students","src":"dom.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For the summer start", "d": "2027-03-08T18:29:00Z", "day": true},
+   {"n": "For the fall start", "d": "2027-06-29T18:29:00Z", "day": true}]},
+ "hochschule-bremen-international-graduate-center-igc":{
+  "course":"MBA","intake":"October 2027","url":"https://www.graduatecenter.org/en/mba-master/mba-global-management.html","src":"graduatecenter.org, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Safe date", "d": "2027-03-31T18:29:00Z", "day": true},
+   {"n": "Last date on the IGC page", "d": "2027-04-30T18:29:00Z", "day": true}]},
+ "iowa-state-university-ivy":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.grad-college.iastate.edu/programs/business_administration","src":"grad-college.iastate.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Final date", "d": "2027-06-15T18:29:00Z", "day": true}]},
+ "james-cook-university-school-of-business":{
+  "course":"MBA","intake":"May 2027","url":"https://www.jcu.edu.au/courses-and-study/courses/master-of-business-administration","src":"jcu.edu.au, Dec 2026","checked":"2026-12-24","check":false,"roll":["3 starts a year", "The MBA starts in February, May and September. The course page shows no closing date, so ask us and apply early for your visa."],
+  "rounds":[
+   ]},
+ "james-cook-university-singapore":{
+  "course":"MBA","intake":"May 2027","url":"https://www.jcu.edu.sg/courses-and-study/courses/course/master-of-business-administration","src":"jcu.edu.sg, Dec 2026","checked":"2026-12-24","check":false,"roll":["3 starts a year", "The page lists February, May and September. Another line on it says March, July and November. Ask us to check before you plan."],
+  "rounds":[
+   ]},
+ "louisiana-state-university-baton-rouge-ourso":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.lsu.edu/business/mba/full-time-mba.php","src":"lsu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Last date for international", "d": "2027-04-15T18:29:00Z", "day": true}]},
+ "north-carolina-greensboro-bryan":{
+  "course":"MBA","intake":"Fall 2027","url":"https://bryan.uncg.edu/programs/masters-programs/the-uncg-mba/admissions/","src":"bryan.uncg.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-06-15T18:29:00Z", "day": true}]},
+ "oakland-university-school-of-business-administration":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.oakland.edu/grad/how-to-apply/international-students/","src":"oakland.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-05-01T18:29:00Z", "day": true}]},
+ "oregon-state":{
+  "course":"MBA","intake":"Fall 2027","url":"https://business.oregonstate.edu/programs/graduate/business-administration/faq","src":"business.oregonstate.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-06-01T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-08-15T18:29:00Z", "day": true}]},
+ "saint-louis-university-chaifetz":{
+  "course":"MBA","intake":"June 2027","url":"https://www.slu.edu/business/graduate/one-year-mba/index.php","src":"slu.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["No fixed date", "Chaifetz reads applications as they come, and answers in about 2 weeks. The course starts in June, so apply early for your visa."],
+  "rounds":[
+   ]},
+ "south-dakota-beacom":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.usd.edu/Admissions-and-Aid/International-Admissions/Applying-for-International-Graduate-Admission","src":"usd.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-08-01T18:29:00Z", "day": true}]},
+ "toronto-metropolitan-university-ted-rogers":{
+  "course":"MBA","intake":"September 2027","url":"https://www.torontomu.ca/mba/admissions/deadline/","src":"torontomu.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early", "d": "2026-11-09T18:29:00Z", "day": true},
+   {"n": "Round 1", "d": "2027-01-22T18:29:00Z", "day": true},
+   {"n": "Last for international", "d": "2027-03-08T18:29:00Z", "day": true},
+   {"n": "Canadians only", "d": "2027-06-07T18:29:00Z", "day": true}]},
+ "university-at-albany":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.albany.edu/business/programs/mba-master-business-administration","src":"albany.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "To ask for an assistantship", "d": "2027-02-15T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-06-15T18:29:00Z", "day": true}]},
+ "university-of-kansas":{
+  "course":"MBA","intake":"Fall 2027","url":"https://business.ku.edu/graduate-programs/full-time-mba/apply","src":"business.ku.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Scholarship priority", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Safe date, international", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "Last for international", "d": "2027-05-15T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-08-01T18:29:00Z", "day": true}]},
+ "university-of-new-brunswick":{
+  "course":"MBA","intake":"September 2027","url":"https://www.unb.ca/fredericton/management/grad/mba/admission.html","src":"unb.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-03-31T18:29:00Z", "day": true},
+   {"n": "Canadians only", "d": "2027-06-30T18:29:00Z", "day": true}]}
 };

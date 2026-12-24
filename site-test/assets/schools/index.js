@@ -300,5 +300,21 @@ window.US_SCHOOLS={
 "arkansas-walton": "8ba63258",
 "ashland-university": "2d9e154d",
 "california-state-university-long-beach-college-of-business": "efcb6123",
-"carleton-sprott": "9fd23069"
+"carleton-sprott": "9fd23069",
+"clarkson-university": "e84ca419",
+"dominican-university-brennan": "b7334343",
+"hochschule-bremen-international-graduate-center-igc": "c605078e",
+"iowa-state-university-ivy": "2ee55c49",
+"james-cook-university-school-of-business": "f2c63627",
+"james-cook-university-singapore": "35ecfbf5",
+"louisiana-state-university-baton-rouge-ourso": "ebf3388f",
+"north-carolina-greensboro-bryan": "ecc33117",
+"oakland-university-school-of-business-administration": "f47cab2b",
+"oregon-state": "85a2a77e",
+"saint-louis-university-chaifetz": "60130424",
+"south-dakota-beacom": "5cbd2862",
+"toronto-metropolitan-university-ted-rogers": "4c9662be",
+"university-at-albany": "e170d3c5",
+"university-of-kansas": "112d1a4a",
+"university-of-new-brunswick": "6d3ee613"
 };
