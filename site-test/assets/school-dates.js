@@ -1186,5 +1186,105 @@ window.usSchoolDates={
    {"n": "Round 1", "d": "2026-09-01T18:29:00Z", "day": true},
    {"n": "Round 2", "d": "2026-12-01T18:29:00Z", "day": true},
    {"n": "Round 3", "d": "2027-02-01T18:29:00Z", "day": true},
-   {"n": "Round 4", "d": "2027-04-15T18:29:00Z", "day": true}]}
+   {"n": "Round 4", "d": "2027-04-15T18:29:00Z", "day": true}]},
+ "ehl-hospitality-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://gs.ehl.edu/admission-fees/master-in-hospitality-management","src":"gs.ehl.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "If you need a visa", "d": "2027-05-31T18:29:00Z", "day": true},
+   {"n": "Everyone else", "d": "2027-06-15T18:29:00Z", "day": true}]},
+ "wake-forest-university":{
+  "course":"Business Analytics","intake":"July 2027","url":"https://business.wfu.edu/masters-in-business-analytics/application-process/","src":"business.wfu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Round 3, last if you need a visa", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "Round 4, already in the US", "d": "2027-05-15T18:29:00Z", "day": true},
+   {"n": "Round 5, US only", "d": "2027-06-30T18:29:00Z", "day": true}]},
+ "fsu-college-of-business-florida-state-university":{
+  "course":"Finance","intake":"June 2027","url":"https://wertheim.fsu.edu/msf","src":"wertheim.fsu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Final, earlier for some", "d": "2027-03-01T18:29:00Z", "day": true}]},
+ "brandeis-university-school-of-business-economics":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.brandeis.edu/global/academics/msba/admissions.html","src":"brandeis.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "The page we could read still shows older dates, with rounds in November, January, March and April. Ask us for the 2027 dates, and apply early."],
+  "rounds":[
+   ]},
+ "massey-university":{
+  "course":"Business Analytics","intake":"July 2027","url":"https://www.massey.ac.nz/study/admission-and-enrolment/key-admission-and-course-enrolment-dates/admission-application-due-dates/","src":"massey.ac.nz, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For Semester 1", "d": "2026-10-31T18:29:00Z", "day": true},
+   {"n": "For Semester 2", "d": "2027-05-01T18:29:00Z", "day": true}]},
+ "south-carolina-moore":{
+  "course":"Management","intake":"August 2027","url":"https://sc.edu/study/colleges_schools/moore/study/international_business/degree_programs/master_of_international_business/admission_requirements/","src":"sc.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Moore still shows its dates for 2026: 1 December, 1 February and 15 March. Ask us for the 2027 dates, and apply early."],
+  "rounds":[
+   ]},
+ "clark-university-school-of-business":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.clarku.edu/graduate-admissions/apply/","src":"clarku.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Last date for international", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "j-e-cairnes-school-of-business-economics-nui-galway":{
+  "course":"Marketing","intake":"September 2027","url":"https://www.universityofgalway.ie/courses/taught-postgraduate-courses/marketing-management.html","src":"universityofgalway.ie, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Galway shows no closing date on these course pages. The next start is September 2027, so apply early for your visa."],
+  "rounds":[
+   ]},
+ "colorado-state-university":{
+  "course":"Finance","intake":"Fall 2027","url":"https://biz.colostate.edu/academics/graduate-programs/master-of-finance/admissions","src":"biz.colostate.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Scholarship priority", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-07-01T18:29:00Z", "day": true}]},
+ "the-john-molson-school-of-business":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.concordia.ca/academics/graduate/business-analytics-and-technology-management-msc.html","src":"concordia.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For the fall start", "d": "2027-02-01T18:29:00Z", "day": true}]},
+ "cal-poly-orfalea":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://orfalea.calpoly.edu/graduate-programs/ms-business-analytics/apply","src":"orfalea.calpoly.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-04-01T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "hult-international-business-school":{
+  "course":"Business Analytics","intake":"September 2027","url":"https://www.hult.edu/masters/admissions/","src":"hult.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Apply early", "Hult shows no closing date. It gives an answer within 2 weeks, and advises you to apply early for your visa."],
+  "rounds":[
+   ]},
+ "santa-clara-leavey":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://www.scu.edu/business/ms/ms-marketing/","src":"scu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2027-04-01T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "drexel-lebow":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.lebow.drexel.edu/admissions/graduate-admissions/application-requirements/graduate-application-deadlines","src":"lebow.drexel.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Scholarship priority", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-05-01T18:29:00Z", "day": true}]},
+ "oregon-lundquist":{
+  "course":"Finance","intake":"Fall 2027","url":"https://business.uoregon.edu/programs/ms-finance/apply","src":"business.uoregon.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early decision", "d": "2026-11-15T18:29:00Z", "day": true},
+   {"n": "Scholarship priority", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "For international", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "Last scholarship date", "d": "2027-05-15T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-07-23T18:29:00Z", "day": true}]},
+ "gary-anderson-graduate-school-of-management":{
+  "course":"Finance","intake":"Fall 2027","url":"https://business.ucr.edu/graduate/admissions","src":"business.ucr.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2026-12-15T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-31T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-31T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-08-01T18:29:00Z", "day": true}]},
+ "fairfield-dolan":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://www.fairfield.edu/admission-and-aid/apply/graduate-admission/dolan-programs-admission/index.html","src":"fairfield.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["3 months before", "Dolan takes applications all year. Students from abroad must send all papers at least 3 months before the start."],
+  "rounds":[
+   ]},
+ "em-normandie":{
+  "course":"Management","intake":"September 2027","url":"https://join.em-normandie.com/Inscription","src":"join.em-normandie.com, Dec 2026","checked":"2026-12-24","check":false,"roll":["Open now", "Applications for September 2027 opened on 18 November 2026. The school shows no closing date, and takes students while places are left."],
+  "rounds":[
+   ]},
+ "school-of-business-and-management-queen-mary-university-of-london":{
+  "course":"Marketing","intake":"September 2027","url":"https://www.qmul.ac.uk/postgraduate/taught/coursefinder/courses/marketing-msc/","src":"qmul.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Queen Mary shows no closing date on its course pages. Marketing and Management start in January and September."],
+  "rounds":[
+   ]},
+ "rmit-graduate-school-of-business-and-law":{
+  "course":"Finance","intake":"July 2027","url":"https://www.rmit.edu.au/study-with-us/levels-of-study/postgraduate-study/masters-by-coursework/master-of-finance-mc201/apply-now","src":"rmit.edu.au, Dec 2026","checked":"2026-12-24","check":false,"roll":["Not announced yet", "RMIT has not set the closing date for the 19 July 2027 start. If you need a visa, it advises you to apply 4 to 8 weeks before classes. The 1 March start closes on 3 March."],
+  "rounds":[
+   ]}
 };
