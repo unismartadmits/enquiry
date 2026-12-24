@@ -1286,5 +1286,107 @@ window.usSchoolDates={
  "rmit-graduate-school-of-business-and-law":{
   "course":"Finance","intake":"July 2027","url":"https://www.rmit.edu.au/study-with-us/levels-of-study/postgraduate-study/masters-by-coursework/master-of-finance-mc201/apply-now","src":"rmit.edu.au, Dec 2026","checked":"2026-12-24","check":false,"roll":["Not announced yet", "RMIT has not set the closing date for the 19 July 2027 start. If you need a visa, it advises you to apply 4 to 8 weeks before classes. The 1 March start closes on 3 March."],
   "rounds":[
-   ]}
+   ]},
+ "american-university-of-sharjah":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.aus.edu/admissions/masters-degrees/deadlines-and-important-dates-for-masters-admissions","src":"aus.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For a paid assistant job", "d": "2027-05-27T18:29:00Z", "day": true},
+   {"n": "Everyone else", "d": "2027-07-22T18:29:00Z", "day": true}]},
+ "baylor-university":{
+  "course":"MBA","intake":"Summer 2027","url":"https://hankamer.baylor.edu/mba/full-time/admissions","src":"hankamer.baylor.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early decision", "d": "2026-11-15T18:29:00Z", "day": true},
+   {"n": "Round 1", "d": "2027-02-15T18:29:00Z", "day": true},
+   {"n": "Round 2, last for international", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-05-15T18:29:00Z", "day": true}]},
+ "college-of-business-abu-dhabi-university":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.adu.ac.ae/study/colleges/college-of-business/ProgramDetail/master-of-business-administration","src":"adu.ac.ae, Dec 2026","checked":"2026-12-24","check":false,"roll":["4 starts a year", "The MBA starts in fall, winter, spring and summer. The page shows no closing dates, so ask us for the next one."],
+  "rounds":[
+   ]},
+ "the-university-of-western-australia-business-school":{
+  "course":"MBA","intake":"2027","url":"https://www.uwa.edu.au/study/courses/master-of-business-administration-flexible-mba","src":"uwa.edu.au, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For Trimester 1", "d": "2027-01-11T18:29:00Z", "day": true},
+   {"n": "For Trimester 2", "d": "2027-04-19T18:29:00Z", "day": true},
+   {"n": "For Trimester 3", "d": "2027-08-02T18:29:00Z", "day": true}]},
+ "chapman-argyros":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.chapman.edu/admission/graduate/apply/deadlines.aspx","src":"chapman.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early action", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Priority", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "simon-fraser-beedie":{
+  "course":"Finance","intake":"Fall 2027","url":"https://www.sfu.ca/beedie/programs/graduate/master-of-science-in-finance/admissions.html","src":"sfu.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early round", "d": "2026-10-05T18:29:00Z", "day": true},
+   {"n": "Round 1", "d": "2026-11-16T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-01-25T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-03-22T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-05-03T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-06-07T18:29:00Z", "day": true}]},
+ "suffolk-sawyer":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.suffolk.edu/graduate-admission","src":"suffolk.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Advised for international", "d": "2027-06-15T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-08-15T18:29:00Z", "day": true}]},
+ "tampa-sykes":{
+  "course":"Finance","intake":"August 2027","url":"https://www.ut.edu/graduate-degrees/graduate-international-admissions","src":"ut.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["By the end of May", "There is no fixed closing date. For the August start, Tampa asks students from abroad to finish by the end of May. For January, finish by October."],
+  "rounds":[
+   ]},
+ "utah-eccles":{
+  "course":"Finance","intake":"Fall 2027","url":"https://eccles.utah.edu/programs/master-of-science-in-finance/admissions/","src":"eccles.utah.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "The page we could read still shows 2026. Last time, students from abroad had to apply by 1 April for finance and 23 January for the MBA. Ask us for the 2027 dates."],
+  "rounds":[
+   ]},
+ "bentley-mccallum":{
+  "course":"Business Analytics","intake":"August 2027","url":"https://www.bentley.edu/graduate/apply/deadlines","src":"bentley.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2026-12-14T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Advised if you live abroad", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "bournemouth-university-business-school":{
+  "course":"Marketing","intake":"September 2027","url":"https://www.bournemouth.ac.uk/study/courses/msc-marketing-management","src":"bournemouth.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "The course page shows no closing date. It starts in January and September, and applying early is advised."],
+  "rounds":[
+   ]},
+ "hofstra-zarb":{
+  "course":"Marketing","intake":"Fall 2027","url":"https://www.hofstra.edu/graduate/programs/business/ms-programs/","src":"hofstra.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Open all year", "Zarb takes MS applications at any time. For a fall start, visa papers usually begin around 1 March, so apply early."],
+  "rounds":[
+   ]},
+ "kent-state-university-ambassador-crawford":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.kent.edu/business/msba","src":"kent.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-06-15T18:29:00Z", "day": true}]},
+ "queen-s-business-school-belfast":{
+  "course":"Marketing","intake":"September 2027","url":"https://www.qub.ac.uk/courses/postgraduate-taught/marketing-msc/","src":"qub.ac.uk, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Queen's has not shown a 2027 date we could read. For 2026 it advised mid-August for its business courses, but they can close early."],
+  "rounds":[
+   ]},
+ "stevens-institute-of-technology":{
+  "course":"Business Analytics","intake":"Fall 2027","url":"https://www.stevens.edu/school-business-masters-programs-business-intelligence-analytics-admission-requirements","src":"stevens.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Full-time", "d": "2027-04-15T18:29:00Z", "day": true}]},
+ "university-of-louisville":{
+  "course":"Business Analytics","intake":"August 2027","url":"https://business.louisville.edu/admission/graduate-programs-admissions","src":"business.louisville.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-06-01T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-08-01T18:29:00Z", "day": true}]},
+ "victoria-gustavson":{
+  "course":"Management","intake":"September 2027","url":"https://www.uvic.ca/graduate/programs/graduate-programs/credential-pages/business-cred/management-mm.php","src":"uvic.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For September 2027", "d": "2027-04-15T18:29:00Z", "day": true},
+   {"n": "For January 2028", "d": "2027-07-15T18:29:00Z", "day": true}]},
+ "american-institute-of-applied-sciences-in-switzerland-aus":{
+  "course":"Management","intake":"2027","url":"https://www.aus.swiss/admissions-masters","src":"aus.swiss, Dec 2026","checked":"2026-12-24","check":false,"roll":["4 starts a year", "The course starts in January, April, July and October. The school takes applications all year. An older page asks for them at least 10 weeks before the start."],
+  "rounds":[
+   ]},
+ "burgundy-school-of-business-bsb":{
+  "course":"Management","intake":"September 2027","url":"https://bsb-education.com/en/programme/master-grande-ecole","src":"bsb-education.com, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "The 18-month course starts in March 2027 and the 24-month one in September 2027. For 2026, the last date for students from abroad was mid-July."],
+  "rounds":[
+   ]},
+ "em-strasbourg":{
+  "course":"Management","intake":"September 2027","url":"https://www.em-strasbourg.com/en/student/pge-entrance-exam-international-students","src":"em-strasbourg.com, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Best if you need a visa", "d": "2027-06-30T18:29:00Z", "day": true},
+   {"n": "Closes", "d": "2027-08-31T18:29:00Z", "day": true}]}
 };
