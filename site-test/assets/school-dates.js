@@ -1493,5 +1493,107 @@ window.usSchoolDates={
    {"n": "Round 1", "d": "2026-10-02T18:29:00Z", "day": true},
    {"n": "Round 2", "d": "2026-12-11T18:29:00Z", "day": true},
    {"n": "Round 3, last for international", "d": "2027-02-19T18:29:00Z", "day": true},
-   {"n": "US only", "d": "2027-04-30T18:29:00Z", "day": true}]}
+   {"n": "US only", "d": "2027-04-30T18:29:00Z", "day": true}]},
+ "houston-bauer":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.bauer.uh.edu/mba/professional/apply/","src":"bauer.uh.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-07-01T18:29:00Z", "day": true}]},
+ "mib-trieste-school-of-management":{
+  "course":"MBA","intake":"September 2027","url":"https://mib.edu/en/programs/mba-master-programs/mba-in-international-business/admissions/how-to-apply","src":"mib.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "From outside the EU", "d": "2027-08-05T18:29:00Z", "day": true},
+   {"n": "From the EU", "d": "2027-09-15T18:29:00Z", "day": true}]},
+ "missouri-trulaske":{
+  "course":"MBA","intake":"Fall 2027","url":"https://business.missouri.edu/graduate-admissions/crosby-mba-admissions","src":"business.missouri.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Scholarship priority", "d": "2027-01-01T18:29:00Z", "day": true},
+   {"n": "Final, online MBA", "d": "2027-08-14T18:29:00Z", "day": true}]},
+ "otago-business-school":{
+  "course":"MBA","intake":"March 2027","url":"https://www.otago.ac.nz/mba","src":"otago.ac.nz, Dec 2026","checked":"2026-12-24","check":false,"roll":["Until seats are full", "The campus MBA starts each March. Otago takes students until the class is full. If you still need a visa, ask us if March 2028 is safer for you."],
+  "rounds":[
+   ]},
+ "pepperdine-graziadio":{
+  "course":"MBA","intake":"August 2027","url":"https://bschool.pepperdine.edu/admission/deadlines/","src":"bschool.pepperdine.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Last date for international", "d": "2027-05-27T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-07-29T18:29:00Z", "day": true}]},
+ "school-of-management-university-at-buffalo":{
+  "course":"MBA","intake":"Fall 2027","url":"https://management.buffalo.edu/degree-programs/master-of-business-mba/admissions/process-deadlines.html","src":"management.buffalo.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early", "d": "2026-10-15T18:29:00Z", "day": true},
+   {"n": "Scholarship priority", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "Already in the US", "d": "2027-04-15T18:29:00Z", "day": true},
+   {"n": "Last, in the US", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "telfer-school-of-management":{
+  "course":"MBA","intake":"September 2027","url":"https://telfer.uottawa.ca/en/mba/admission/","src":"telfer.uottawa.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Last date for international", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Canadians only", "d": "2027-05-15T18:29:00Z", "day": true}]},
+ "temple-university-fox-school-of-business":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.fox.temple.edu/admissions/graduate-admissions/admissions-calendar","src":"fox.temple.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Early", "d": "2026-12-15T18:29:00Z", "day": true},
+   {"n": "Last date for international", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-06-30T18:29:00Z", "day": true}]},
+ "texas-christian-neely":{
+  "course":"MBA","intake":"August 2027","url":"https://www.neeley.tcu.edu/Graduate-Programs/MBA/Requirements","src":"neeley.tcu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2026-11-01T18:29:00Z", "day": true},
+   {"n": "Round 2, last if you need a visa", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "Round 4, if seats are left", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "willamette-atkinson":{
+  "course":"MBA","intake":"August 2027","url":"https://willamette.edu/admissions/international/mba","src":"willamette.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-05-15T18:29:00Z", "day": true}]},
+ "claremont-drucker":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.cgu.edu/news/2026/08/drucker-school-application-deadlines-for-2027-how-to-apply/","src":"cgu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Priority", "d": "2027-02-01T18:29:00Z", "day": true},
+   {"n": "Finance, international", "d": "2027-06-01T18:29:00Z", "day": true},
+   {"n": "MBA, international", "d": "2027-07-05T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-08-01T18:29:00Z", "day": true}]},
+ "rowan-university":{
+  "course":"Finance","intake":"Fall 2027","url":"https://www.rowan.edu/academics/degrees-programs/ms-in-finance/","src":"rowan.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For the fall start", "d": "2027-07-01T18:29:00Z", "day": true}]},
+ "baruch-college-zicklin":{
+  "course":"Finance","intake":"Fall 2027","url":"https://zicklin.baruch.cuny.edu/academic-programs/graduate/grad-admissions/application-process/application-deadlines/","src":"zicklin.baruch.cuny.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Round 1", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Round 2", "d": "2027-04-01T18:29:00Z", "day": true},
+   {"n": "Round 3", "d": "2027-05-01T18:29:00Z", "day": true},
+   {"n": "Round 4", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "kentucky-gatton":{
+  "course":"Finance","intake":"Fall 2027","url":"https://gatton.uky.edu/prc/msf","src":"gatton.uky.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "MBA, international", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Finance, international", "d": "2027-04-15T18:29:00Z", "day": true},
+   {"n": "Finance, US only", "d": "2027-07-23T18:29:00Z", "day": true}]},
+ "sobey-school-of-business-saint-mary-s-university":{
+  "course":"Finance","intake":"September 2027","url":"https://www.smu.ca/academics/sobey/mba-apply.html","src":"smu.ca, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "For 2026, students from abroad had to apply by 1 April for finance and by the middle or end of May for the MBA. Ask us for the 2027 dates."],
+  "rounds":[
+   ]},
+ "university-of-massachusetts-dartmouth":{
+  "course":"Finance","intake":"Fall 2027","url":"https://www.umassd.edu/charlton/programs/graduate/faq/","src":"umassd.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "bhms-business-hotel-management-school":{
+  "course":"Management","intake":"August 2027","url":"https://www.bhms.ch/admissions/requirements-intakes","src":"bhms.ch, Dec 2026","checked":"2026-12-24","check":false,"roll":["3 starts in 2027", "Classes start on 22 February, 16 August and 15 November 2027. BHMS shows no closing date, but says a visa can take up to 12 weeks."],
+  "rounds":[
+   ]},
+ "esdes-business-school":{
+  "course":"Management","intake":"September 2027","url":"https://www.esdes.fr/en/welcome/programs/master-in-management/","src":"esdes.fr, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "ESDES shows no closing date on its course pages. Ask us, and apply early for your visa."],
+  "rounds":[
+   ]},
+ "inseec-grande-ecole":{
+  "course":"Management","intake":"September 2027","url":"https://www.inseec.com/en/international-registration-admission/","src":"inseec.com, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "INSEEC shows no closing date. Its Grande Ecole starts in September, so apply early for your visa."],
+  "rounds":[
+   ]},
+ "jonkoping-international-business-school":{
+  "course":"Management","intake":"Autumn 2027","url":"https://ju.se/en/study-at-ju/application-and-admission.html","src":"ju.se, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Direct application", "d": "2027-05-02T18:29:00Z", "day": true}]}
 };
