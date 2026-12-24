@@ -1595,5 +1595,93 @@ window.usSchoolDates={
  "jonkoping-international-business-school":{
   "course":"Management","intake":"Autumn 2027","url":"https://ju.se/en/study-at-ju/application-and-admission.html","src":"ju.se, Dec 2026","checked":"2026-12-24","check":false,
   "rounds":[
-   {"n": "Direct application", "d": "2027-05-02T18:29:00Z", "day": true}]}
+   {"n": "Direct application", "d": "2027-05-02T18:29:00Z", "day": true}]},
+ "venice-school-of-management":{
+  "course":"Management","intake":"Autumn 2027","url":"https://apply.unive.it/courses/course/651-ma-international-management","src":"apply.unive.it, Dec 2026","checked":"2026-12-24","check":false,"roll":["Opens in March", "Venice opens one call in March 2027 and one in June 2027 for the 2027/28 year. The closing dates are not out yet. The March call is safer for your visa."],
+  "rounds":[
+   ]},
+ "goethe-business-school":{
+  "course":"Finance","intake":"Next class","url":"https://www.goethe-business-school.de/en/master-programs/master-in-finance/application","src":"goethe-business-school.de, Dec 2026","checked":"2026-12-24","check":false,"roll":["Closed for India", "The date for students from India was 30 November 2026. Ask us about the next class, and be ready to apply early."],
+  "rounds":[
+   ]},
+ "griffith-business-school":{
+  "course":"Finance","intake":"July 2027","url":"https://www.griffith.edu.au/apply/international","src":"griffith.edu.au, Dec 2026","checked":"2026-12-24","check":false,"roll":["Apply by mid-April", "Griffith takes applications all year. It advises mid-April for the July start, mid-July for the November start and mid-November for the March start."],
+  "rounds":[
+   ]},
+ "west-texas-a-m-university":{
+  "course":"Finance","intake":"Fall 2027","url":"https://www.wtamu.edu/student-support/international-student-services/Applicants/international-application-dates.html","src":"wtamu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Last date for international", "d": "2027-06-15T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-08-01T18:29:00Z", "day": true}]},
+ "ajman-university":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.ajman.ac.ae/en/admissions/graduate/admissions-requirements","src":"ajman.ac.ae, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Ajman shows no closing date on its admission pages. Ask us, and start early because your degree needs UAE papers."],
+  "rounds":[
+   ]},
+ "brock-goodman":{
+  "course":"MBA","intake":"September 2027","url":"https://brocku.ca/programs/graduate/mba/","src":"brocku.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-03-01T18:29:00Z", "day": true}]},
+ "curtin-business-school":{
+  "course":"MBA","intake":"Trimester 2, 2027","url":"https://www.curtin.edu.au/study/offering/course-pg-master-of-business-administration--mc-busadm/","src":"curtin.edu.au, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Trimester 1", "d": "2026-12-31T18:29:00Z", "day": true},
+   {"n": "Trimester 2", "d": "2027-04-15T18:29:00Z", "day": true},
+   {"n": "Trimester 3", "d": "2027-08-12T18:29:00Z", "day": true}]},
+ "dalhousie-university":{
+  "course":"MBA","intake":"June 2028","url":"https://www.dal.ca/program-guides/masters-business-administration-corporate-residency.html","src":"dal.ca, Dec 2026","checked":"2026-12-24","check":false,"roll":["2027 is closed", "The last date for students from abroad for June 2027 was 12 December 2026. The next class for you is June 2028, so start by autumn 2027."],
+  "rounds":[
+   ]},
+ "international-business-academy-of-switzerland-ibas":{
+  "course":"MBA","intake":"Any month","url":"https://ibas.edu.eu/masters-programs/mba-master-of-business-administration-program-in-collaboration-with-aeu/","src":"ibas.edu.eu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Starts every month", "The MBA starts every month, so there is no single closing date. A Swiss student visa takes at least 2 to 3 months."],
+  "rounds":[
+   ]},
+ "saskatchewan-edwards":{
+  "course":"MBA","intake":"September 2027","url":"https://edwards.usask.ca/mba/","src":"edwards.usask.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-03-31T18:29:00Z", "day": true},
+   {"n": "Canadians only", "d": "2027-06-15T18:29:00Z", "day": true}]},
+ "texas-tech-rawls":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.depts.ttu.edu/rawlsbusiness/graduate/mba/on-campus/","src":"depts.ttu.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "Advised if you live abroad", "d": "2027-01-15T18:29:00Z", "day": true},
+   {"n": "Final", "d": "2027-07-01T18:29:00Z", "day": true}]},
+ "university-of-sharjah":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.sharjah.ac.ae/Admissions/Masters-Degree","src":"sharjah.ac.ae, Dec 2026","checked":"2026-12-24","check":false,"roll":["Fall is not open yet", "The last window ran from 5 October to 12 November 2026 and is closed. The MBA also starts in fall. Ask us when that window opens."],
+  "rounds":[
+   ]},
+ "wilfrid-laurier-lazaridis":{
+  "course":"MBA","intake":"September 2027","url":"https://www.wlu.ca/programs/business-and-economics/graduate/business-administration-mba/index.html","src":"wlu.ca, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "We could not read a clear closing date on its MBA pages. Ask us, and apply early for your visa."],
+  "rounds":[
+   ]},
+ "al-ain-university":{
+  "course":"MBA","intake":"Fall 2027","url":"https://aau.ac.ae/en/admission/graduate/graduate-admissions","src":"aau.ac.ae, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Al Ain shows no closing date on its admission page. Ask us, and start early because your degree needs UAE papers."],
+  "rounds":[
+   ]},
+ "american-university-in-dubai":{
+  "course":"MBA","intake":"May 2027","url":"https://www.aud.edu/admissions/graduate/graduate-admissions/","src":"aud.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Classes start on 11 January, 11 May and 7 July 2027, and again in fall. We could not find a closing date for master’s students."],
+  "rounds":[
+   ]},
+ "american-university-of-ras-al-khaimah-aurak":{
+  "course":"MBA","intake":"Fall 2027","url":"https://aurak.ac.ae/admissions/entry-criteria/important-dates","src":"aurak.ac.ae, Dec 2026","checked":"2026-12-24","check":false,"roll":["Starts in fall", "The MBA starts in fall and in January. The 2027 dates are not out yet. For fall 2025 the last date was 15 September."],
+  "rounds":[
+   ]},
+ "arkansas-walton":{
+  "course":"MBA","intake":"Fall 2027","url":"https://walton.uark.edu/graduate-programs/apply.php","src":"walton.uark.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-02-15T18:29:00Z", "day": true},
+   {"n": "Final, if seats are left", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "ashland-university":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.ashland.edu/international-admissions","src":"ashland.edu, Dec 2026","checked":"2026-12-24","check":false,"roll":["Ask us for the date", "Ashland shows no closing date for its MBA. It says to check your visa waiting time first, so apply early."],
+  "rounds":[
+   ]},
+ "california-state-university-long-beach-college-of-business":{
+  "course":"MBA","intake":"Fall 2027","url":"https://www.csulb.edu/cob-graduate-programs/application-deadlines","src":"csulb.edu, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-03-15T18:29:00Z", "day": true},
+   {"n": "US only", "d": "2027-06-01T18:29:00Z", "day": true}]},
+ "carleton-sprott":{
+  "course":"MBA","intake":"September 2027","url":"https://sprott.carleton.ca/pmba/pmba-admissions/","src":"sprott.carleton.ca, Dec 2026","checked":"2026-12-24","check":false,
+  "rounds":[
+   {"n": "For international", "d": "2027-03-01T18:29:00Z", "day": true},
+   {"n": "Canadians only", "d": "2027-05-01T18:29:00Z", "day": true}]}
 };
