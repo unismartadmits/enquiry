@@ -36,7 +36,7 @@
     const mark = () => { const i = Math.round(hx.scrollLeft / Math.max(1, hx.clientWidth)); cur = i; [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i)); };
     hx.addEventListener('scroll', () => requestAnimationFrame(mark), {passive: true});
     [...dots.children].forEach((d, k) => d.addEventListener('click', () => { go(k); restart(); }));
-    const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 6000); };
+    const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => window.usHold || go(cur + 1), 6000); };
     hx.addEventListener('pointerdown', restart); restart();
     addEventListener('keydown', e => { if (e.target.closest('input,select,textarea')) return; const r = hx.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; if (e.key === 'ArrowRight') { go(cur + 1); restart(); } if (e.key === 'ArrowLeft') { go(cur - 1); restart(); } });
   }

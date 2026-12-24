@@ -1,0 +1,23 @@
+// interaction checks: node pv.js <lap 0|1>
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const lap=+process.argv[2],b=await chromium.launch();const cred=eval(fs.readFileSync('t.js','utf8').match(/const cred=([\s\S]*?);\nconst mk/)[1]);const jpg=fs.readFileSync('/home/user/enquiry/site-test/assets/img/reach.jpg');
+const c=await b.newContext({viewport:{width:1366,height:650}});let posts=[];await c.addInitScript(()=>{window.MM_API='/api'});await c.route(/^https?:\/\/(?!localhost)/,r=>{const q=r.request();if(q.method()==='POST')posts.push(q.url());return /lh3/.test(q.url())?r.fulfill({body:jpg,contentType:'image/jpeg',headers:{'access-control-allow-origin':'*'}}):r.abort()});
+const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));const T=(n,v)=>console.log(v?'PASS':'FAIL',n);
+await p.goto('http://localhost:8099/media/');await p.evaluate(x=>MMtest.signin(x),cred('main@test.com'));await p.waitForSelector('.sec',{timeout:9000});await p.click(`[data-view="${lap}"]`);await p.waitForTimeout(3000);
+const F=re=>p.frames().find(f=>re.test(f.url())&&f!==p.mainFrame()),slide=()=>F(/./).evaluate(()=>{const h=document.getElementById('hx');return h.scrollLeft/h.clientWidth});
+for(const i of[2,0,1]){await p.locator('.sec').nth(0).locator('.im').nth(i).click();await p.waitForTimeout(700);T('shows slide '+i,Math.abs(await slide()-i)<.02)}
+await p.waitForTimeout(7000);T('stays on slide 1',Math.abs(await slide()-1)<.02);
+await F(/index/).locator('#hx-dots button, #hx-dots>*').nth(2).click();await p.waitForTimeout(1200);T('dot opens slide 2',Math.abs(await slide()-2)<.02);
+const bx=await p.locator('#ph').boundingBox();await p.mouse.move(bx.x+bx.width/2,bx.y+bx.height/2);await p.mouse.wheel(0,900);await p.waitForTimeout(1800);const y=await F(/./).evaluate(()=>scrollY);T('wheel scrolls '+Math.round(y),y>300);
+await p.screenshot({path:`/tmp/pv${lap}a.png`});
+await p.click('#full');await p.waitForTimeout(900);const y2=await F(/./).evaluate(()=>scrollY);const fb=await p.locator('#ph iframe').boundingBox();T(`full screen ${Math.round(fb.width)}x${Math.round(fb.height)} keeps place ${Math.round(y2)}`,fb.width===(lap?1366:390)&&y2>200);
+await F(/./).evaluate(()=>{document.querySelector('a[href^="https://wa.me"]').click()});await p.waitForTimeout(300);T('WhatsApp blocked: '+await p.textContent('#toast'),/WhatsApp/.test(await p.textContent('#toast'))&&await p.isVisible('#toast')&&c.pages().length===1);
+await p.screenshot({path:`/tmp/pv${lap}b.png`});
+await F(/./).evaluate(()=>document.querySelector('a[href="tel:+919819107882"]').click());await p.waitForTimeout(200);T('call blocked',/call/.test(await p.textContent('#toast')));
+T('POST faked',await F(/./).evaluate(async()=>(await fetch('https://script.google.com/x',{method:'POST',body:'a'})).ok));
+await F(/./).evaluate(()=>setTimeout(()=>document.querySelector('a[href="usa.html"]').click(),20));await p.waitForTimeout(2500);T('menu opens USA page, list follows',!!F(/usa\.html\?mm=1/)&&/USA/.test(await p.textContent('#pvn'))&&await p.locator('[data-page=usa].on').count()===1);
+await F(/./).evaluate(()=>document.querySelector('a[href="privacy.html"]').click());await p.waitForTimeout(400);T('page without photos stays',!!F(/usa\.html\?mm=1/));
+await F(/./).evaluate(()=>{setTimeout(()=>{location.href='profile-check.html#pick'},20)});await p.waitForTimeout(2500);T('script leaving comes back',!!F(/usa\.html\?mm=1/)&&await p.isHidden('#wait'));
+await p.keyboard.press('Escape');await p.click('#full').catch(()=>{});await p.waitForTimeout(300);if(await p.locator('.pv.big').count())await p.click('#full');await p.waitForTimeout(400);T('full screen closes',!await p.locator('.pv.big').count());
+await p.click('[data-tab=form]');await p.waitForTimeout(2500);const f=F(/enquiry/);await f.locator('#csheetok').click();T('form list closes',await f.isHidden('#csheet'));await f.locator('#country').click();await f.locator('#countries button',{hasText:'Germany'}).click();T('form list opens and picks',await f.isVisible('#sheet'));await p.screenshot({path:`/tmp/pv${lap}c.png`});await f.locator('#sheetok').click();await f.locator('#name').fill('Test');T('can type',await f.inputValue('#name')==='Test');
+await p.click('[data-tab=card]');await p.waitForTimeout(2000);await F(/card/).evaluate(()=>{const a=[...document.querySelectorAll('a[href^=http]')].pop();a.click()});await p.waitForTimeout(300);T('card link blocked: '+await p.textContent('#toast'),!!F(/card/)&&c.pages().length===1);
+await p.screenshot({path:`/tmp/pv${lap}d.png`});T('no POST left the page '+posts,!posts.length);await b.close()})().catch(e=>{console.log('STOP',e.message.slice(0,500));process.exit(1)})

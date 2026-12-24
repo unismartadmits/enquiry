@@ -1,0 +1,11 @@
+// interaction checks: node pv.js <lap 0|1>
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const lap=+process.argv[2],b=await chromium.launch();const cred=eval(fs.readFileSync('t.js','utf8').match(/const cred=([\s\S]*?);\nconst mk/)[1]);const jpg=fs.readFileSync('/home/user/enquiry/site-test/assets/img/reach.jpg');
+const c=await b.newContext({viewport:{width:1366,height:650}});let posts=[];await c.addInitScript(()=>{window.MM_API='/api'});await c.route(/^https?:\/\/(?!localhost)/,r=>{const q=r.request();if(q.method()==='POST')posts.push(q.url());return /lh3/.test(q.url())?r.fulfill({body:jpg,contentType:'image/jpeg',headers:{'access-control-allow-origin':'*'}}):r.abort()});
+const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));const T=(n,v)=>console.log(v?'PASS':'FAIL',n);
+await p.goto('http://localhost:8099/media/');await p.evaluate(x=>MMtest.signin(x),cred('main@test.com'));await p.waitForSelector('.sec',{timeout:9000});await p.click(`[data-view="${lap}"]`);await p.waitForTimeout(3000);
+const F=re=>p.frames().find(f=>re.test(f.url())&&f!==p.mainFrame()),slide=()=>F(/./).evaluate(()=>{const h=document.getElementById('hx');return h.scrollLeft/h.clientWidth});
+
+const pg=await p.$$eval('[data-page]',a=>a.map(x=>x.dataset.page)),mine=pg.filter((_,i)=>i%3===+process.argv[3]);let n=0,bad=[];
+for(const g of mine){await p.click(`[data-page="${g}"]`);await p.waitForFunction(()=>document.getElementById('wait').hidden,null,{timeout:9000});await p.waitForTimeout(950);const c=await p.locator('.it').count();
+for(let i=0;i<c;i++){await p.locator('.it .im').nth(i).click();await p.waitForTimeout(g==='index'&&(i===6||i>8)||g==='about'?1300:130);n++;const r=await F(/./).evaluate(()=>{const t=document.querySelector('.mm-now');if(!t)return'none';if(!t.offsetParent)return'hidden';const r=t.getBoundingClientRect(),x=(r.left+r.right)/2;return x>0&&x<innerWidth&&r.top<innerHeight-40&&r.bottom>60?'ok':[r.left,r.top,r.right,r.bottom].map(Math.round).join()});if(r!=='ok')bad.push(g+'/'+i+':'+r)}}
+console.log('pages',mine.length,'photos',n,'not in view:',bad.join(' ')||'none');await b.close()})().catch(e=>{console.log('STOP',e.message.slice(0,500));process.exit(1)})

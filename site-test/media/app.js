@@ -113,45 +113,87 @@ function toast(t, u) { undo = u || null; $('toast').innerHTML = esc(t) + (u ? '<
 
 /* ---------- preview: the real page in a frame, with the saved draft on top ---------- */
 let fr = null, frk = '';
-function preview() {
+const root = new URL('../', location.href).href;
+function preview(focus = true) {
   const box = $('ph'); if (!box.clientWidth) return;
   const path = tab === 'web' ? `../${page}.html?mm=1` : tab === 'card' ? `../${CARDS[man].path}index.html?mm=1&stay=1` : '../enquiry/index.html?mm=1', k = path + lap;
   $('pvn').textContent = tab === 'web' ? NAME[page] + ' page' : tab === 'card' ? CARDS[man].name.split(' ')[0] + "'s card" : 'Enquiry form';
-  if (k !== frk) { frk = k; if (fr) fr.remove(); $('wait').hidden = false; fr = document.createElement('iframe'); fr.title = 'Preview'; fr.setAttribute('tabindex', '-1');
-    const me = fr; me.onload = () => { if (me !== fr) return; me.ok = 1; const st = me.contentDocument.createElement('style'); st.textContent = 'a,button,input,select,textarea,label{pointer-events:none!important}.mm-now{outline:5px solid #AC070D!important;outline-offset:-5px}'; me.contentDocument.head.appendChild(st); $('wait').hidden = true; paintFrame(); setTimeout(() => me === fr && paintFrame(), 700); };
-    fr.src = path; box.appendChild(fr); }
-  const w = lap ? 1280 : 390, z = box.clientWidth / w; fr.style.width = w + 'px'; fr.style.height = Math.ceil(box.clientHeight / z) + 'px'; fr.style.transform = `scale(${z})`;
-  if (fr.ok) paintFrame();
+  if (k !== frk) { frk = k; if (fr) fr.remove(); $('wait').hidden = false; fr = document.createElement('iframe'); fr.title = 'Preview'; fr.src = path;
+    const me = fr, want = new URL(path, location.href).pathname; me.onload = () => { if (me !== fr) return;
+      if (me.contentWindow.location.pathname !== want) { toast('That button opens another page for visitors.'); frk = ''; preview(); return; } // a script on the page tried to leave
+      me.ok = 1; me.used = 0; const st = me.contentDocument.createElement('style'); st.textContent = '.mm-now{outline:5px solid #AC070D!important;outline-offset:-5px}'; me.contentDocument.head.appendChild(st);
+      playable(me); $('wait').hidden = true; paintFrame(); for (const t of [300, 900]) setTimeout(() => me === fr && paintFrame(!me.used), t); };
+    box.appendChild(fr); }
+  const big = $('pv').classList.contains('big'), W = $('pv').clientWidth, w = lap ? (big ? Math.max(1280, W) : 1280) : 390;
+  box.style.width = big && !lap ? Math.min(W, 390) + 'px' : '';
+  const z = box.clientWidth / w; fr.style.width = w + 'px'; fr.style.height = Math.ceil(box.clientHeight / z) + 'px'; fr.style.transform = `scale(${z})`;
+  if (fr.ok) { if (focus) fr.used = 0; paintFrame(focus); }
 }
-function paintFrame() {
+/* the page in the preview works like the real one (scroll, sliders, dots, menus), but it can't send anything or lead away */
+function playable(me) {
+  const w = me.contentWindow, d = me.contentDocument, get = w.fetch.bind(w);
+  w.fetch = (u, o) => o && o.method && o.method.toUpperCase() !== 'GET' ? Promise.resolve(new w.Response('{}')) : get(u, o);
+  w.navigator.sendBeacon = () => true; w.open = () => null;
+  for (const n of ['pointerdown', 'wheel', 'touchstart', 'keydown']) w.addEventListener(n, () => { me.used = 1; }, {capture: true, passive: true});
+  w.addEventListener('keydown', e => { if (e.key === 'Escape') full(false); });
+  w.addEventListener('pagehide', () => { if (me === fr) $('wait').hidden = false; });
+  w.addEventListener('submit', e => { if (!e.target.querySelector('input[type=tel]')) return; e.preventDefault(); e.stopImmediatePropagation(); toast('This is a preview, so the form was not sent.'); }, true);
+  w.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.href, u = h.split('#')[0].split('?')[0];
+    if (a.getAttribute('href')[0] === '#' || (u === w.location.href.split('?')[0].split('#')[0] && a.hash)) return;
+    e.preventDefault(); const f = u === root ? 'index' : u.startsWith(root) ? u.slice(root.length).replace(/\.html$/, '') : '';
+    if (NAME[f] && tab === 'web') { setTimeout(() => { page = f; act = 0; actI = -1; draw(); $('list').scrollTop = 0; }); return; }
+    toast(/^tel:/.test(h) ? 'Visitors can call from here. The preview does not call.' : /wa\.me|whatsapp/.test(h) ? 'Visitors open WhatsApp from here. The preview stays on the page.' : /^mailto:/.test(h) ? 'Visitors can write an email from here.' : a.download ? 'Visitors save the contact from here.' : 'Visitors open another page from here. The preview stays on this one.');
+  }, true);
+  if (tab === 'form') d.addEventListener('click', () => formPics(d));
+}
+/* full screen: the whole window (and the whole monitor where the browser allows it), laptop pages at their real size */
+function full(on) {
+  const pv = $('pv'); if (on === pv.classList.contains('big')) return;
+  pv.classList.toggle('big', on); $('full').lastChild.textContent = on ? (innerWidth > 860 ? 'Close full screen' : 'Close') : 'Full screen'; (on ? pv : document.body).appendChild($('toast'));
+  if (on) pv.requestFullscreen && pv.requestFullscreen().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  preview(!(fr && fr.used));
+}
+/* the draft pictures behind the form's course and country lists */
+function formPics(d) {
+  const all = secs(), on = [...d.querySelectorAll('#sheet button.on')].map(b => b.textContent.trim());
+  const own = all[2].ph.filter(x => !x.blank && on.some(t => t.endsWith(x.c))).pop();
+  [['csheet', 'course', all[0].ph[0]], ['sheet', 'country', own || all[1].ph[0]]].forEach(([id, n, x]) => {
+    const el = d.getElementById(id).querySelector('.sh'), k = (S.draft.strength && n in S.draft.strength ? S.draft : S.formLive).strength[n];
+    el.style.backgroundImage = x.u ? `url("${url(x.u)}")` : ''; el.classList.toggle('custom', !!x.u); el.style.setProperty('--fade', String(1 - k / 100)); });
+}
+function paintFrame(focus = true) {
   const w = fr && fr.contentWindow, d = fr && fr.contentDocument; if (!S || !d || !d.body) return;
   try {
     if (tab === 'form') {
-      const all = secs(), cs = d.getElementById('csheet'), sh = d.getElementById('sheet'), co = act === 0, x = co ? all[0].ph[0] : act === 2 && actI >= 0 && !all[2].ph[actI].blank ? all[2].ph[actI] : all[1].ph[0], pick = act === 2 && actI >= 0 ? all[2].ph[actI].c : '';
-      cs.hidden = !co; sh.hidden = co; const el = (co ? cs : sh).querySelector('.sh'), k = 'strength' in S.draft && (co ? 'course' : 'country') in S.draft.strength ? S.draft.strength[co ? 'course' : 'country'] : S.formLive.strength[co ? 'course' : 'country'];
-      el.style.backgroundImage = x.u ? `url("${url(x.u)}")` : ''; el.classList.toggle('custom', !!x.u); el.style.setProperty('--fade', String(1 - k / 100));
-      sh.querySelectorAll('button').forEach(b => { if (!/^go/.test(b.className)) b.classList.toggle('on', !!pick && b.textContent.trim().endsWith(pick)); });
-      return;
+      if (focus) { const co = act === 0, pick = act === 2 && actI >= 0 ? secs()[2].ph[actI].c : '', sh = d.getElementById('sheet'); d.getElementById('csheet').hidden = !co; sh.hidden = co;
+        sh.querySelectorAll('button').forEach(b => { if (!/^go/.test(b.className)) b.classList.toggle('on', !!pick && b.textContent.trim().endsWith(pick)); }); }
+      formPics(d); return;
     }
     if (!w.USMedia) return;
     w.USMedia.apply({web: S.draft.web, card: S.draft.card});
+    if (tab !== 'web' || !focus) return;
     d.querySelectorAll('.mm-now').forEach(e => e.classList.remove('mm-now'));
-    if (tab !== 'web') return;
     const s = w.USMedia.sections()[act]; if (!s) return;
-    if (w.usLenis) { w.usLenis.stop(); }
     const row = secs()[act], it = actI >= 0 && row.ph[actI]; let t = null, a = 0;
     if (it) { const L = items(WEB[page][act]); for (let q = 0; q < actI; q++) if (L[q].n) a++; t = it.x.i != null ? s.units[it.x.i].img : (e => e && (e.tagName === 'IMG' ? e : e.querySelector('img')))((s.added || [])[a]); }
+    w.usHold = !!it; // the home slider waits on the slide being edited; its dots still work
     d.documentElement.style.scrollBehavior = 'auto';
-    const hx = d.getElementById('hx'); if (hx) { if (it) hx.scrollTo = () => {}; else delete hx.scrollTo; } // the home slider waits on the slide being edited
+    const go = y => { y = Math.max(0, y); if (w.usLenis) w.usLenis.scrollTo(y, {immediate: true, force: true}); w.scrollTo(0, y); };
     const top = e => e.getBoundingClientRect().top + w.scrollY;
-    w.scrollTo(0, Math.max(0, act === 0 ? 0 : top(s.el) - 70));
+    go(act === 0 ? 0 : top(s.el) - 70);
     if (t) { const visible = t.offsetParent; t.classList.add('mm-now');
-      const rail = t.closest('#hx,.sx,.sn,.ab-pics,.pp'); if (rail && visible && rail.scrollWidth > rail.clientWidth + 5 && !rail.classList.contains('pinned-rail')) w.Element.prototype.scrollTo.call(rail, {left: rail.scrollLeft + t.getBoundingClientRect().left - rail.getBoundingClientRect().left - 20, behavior: 'instant'});
-      if (visible && (act || actI >= 0)) { const r = t.getBoundingClientRect(); if (r.bottom > w.innerHeight || r.top < 70) w.scrollBy(0, r.top - Math.max(90, (w.innerHeight - r.height) / 2)); } }
+      const rail = t.closest('#hx,.sx,.sn,.ab-pics,.pp');
+      if (rail && visible && rail.scrollWidth > rail.clientWidth + 5 && !rail.classList.contains('pinned-rail')) { // a home slide is lined up by the whole slide: its photo sits on the right half, and lining up the photo snapped to the next slide
+        const x = rail.scrollLeft + (t.closest('.hx-slide') || t).getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.id === 'hx' ? 0 : 20);
+        rail.style.scrollSnapType = 'none'; rail.style.scrollBehavior = 'auto'; w.Element.prototype.scrollTo.call(rail, {left: x, behavior: 'instant'});
+        w.requestAnimationFrame(() => w.requestAnimationFrame(() => { rail.style.scrollSnapType = rail.style.scrollBehavior = ''; })); }
+      const pin = rail && rail.classList.contains('pinned-rail') && w.ScrollTrigger && w.ScrollTrigger.getAll().find(x => x.pin && x.trigger.contains(rail)); // this rail moves sideways while the page scrolls down
+      if (pin) { const q = [...rail.children].findIndex(c => c.contains(t)); go(pin.start + (pin.end - pin.start) * q / Math.max(1, rail.children.length - 1)); }
+      else if (visible && (act || actI >= 0)) { const r = t.getBoundingClientRect(); if (r.bottom > w.innerHeight || r.top < 70) go(w.scrollY + r.top - Math.max(90, (w.innerHeight - r.height) / 2)); } }
     const hid = !lap && /^(deep|stk|cta|top)$/.test(row.t); $('pvn').textContent = NAME[page] + ' page' + (hid ? ' (this photo shows on laptop only)' : '');
   } catch (e) { console.warn('preview', e); }
 }
-
 /* ---------- saving ---------- */
 async function commit(patch, msg, back, dn = 1) {
   busy++; status(); $('main').classList.add('busy');
@@ -309,9 +351,10 @@ document.addEventListener('pointerdown', e => { if (e.target.id === 'cmp') { pai
 document.addEventListener('pointermove', e => { if (!dg || !$('cv')) return; const q = 560 / $('cv').offsetWidth, k = v => Math.min(1, Math.max(-1, v)), [a, b] = E.sl; if (a > 1) E.e.x = k(dg[2] + (e.clientX - dg[0]) * q / a); if (b > 1) E.e.y = k(dg[3] + (e.clientY - dg[1]) * q / b); paint(); });
 for (const n of ['pointerup', 'pointercancel']) document.addEventListener(n, () => { if (dg && E.h.length && E.h.at(-1) === JSON.stringify([E.f, E.e, E.st])) E.h.pop(); dg = null; if ($('cv') && !$('dlg').hidden) paint(); });
 document.addEventListener('input', e => { const k = e.target.dataset.k; if (k) { if (!sl) { push(); sl = 1; } setk(k, +e.target.value); } if (e.target.id === 'cap' && $('cvt')) $('cvt').textContent = e.target.value; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !busy) { if (!$('dlg').hidden) $('dlg').hidden = true; else $('pv').classList.remove('open'); } });
-addEventListener('resize', () => S && preview());
-$('see').onclick = () => { $('toast').hidden = true; $('pv').classList.add('open'); preview(); }; $('x').onclick = () => $('pv').classList.remove('open');
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !busy) { if (!$('dlg').hidden) $('dlg').hidden = true; else if ($('pv').classList.contains('big')) full(false); else $('pv').classList.remove('open'); } });
+addEventListener('resize', () => S && preview(!(fr && fr.used)));
+$('full').onclick = () => full(!$('pv').classList.contains('big')); document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) full(false); });
+$('see').onclick = () => { $('toast').hidden = true; $('pv').classList.add('open'); preview(); }; $('x').onclick = () => { full(false); $('pv').classList.remove('open'); };
 $('bin').onclick = binDlg; $('live').onclick = liveDlg; $('who').onclick = () => { dlg('<p>Opening the list...</p>'); who('users'); };
 $('out').onclick = async () => { api('signout').catch(() => {}); try { google.accounts.id.disableAutoSelect(); } catch (e) {} gate('You are signed out.'); };
 

@@ -130,7 +130,7 @@
 
   try { PREVIEW = window.top !== window && /[?&]mm=1/.test(location.search) && !!window.parent.USMediaManager; } catch (e) {}
   if (PREVIEW) {
-    css.textContent += 'a,button,input,select,textarea,label{pointer-events:none!important}#toast,.wa-float,.toast{display:none!important}[data-a]{opacity:1!important;transform:none!important;transition:none!important}';
+    css.textContent += '#toast,.wa-float,.toast{display:none!important}[data-a]{opacity:1!important;transform:none!important;transition:none!important}';
     return;
   }
   var c = null; try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
